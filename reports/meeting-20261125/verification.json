@@ -15,5 +15,11 @@
   },
   "video_frame_counts_match_sources": true,
   "pdf_pages_visually_reviewed": 8,
-  "note": "Document and asset checks only; no Minecraft episode was run or policy updated during packaging."
+  "note": "Document and asset checks only; no Minecraft episode was run or policy updated during packaging.",
+  "submission_cleanup": {
+    "date": "2026-11-30",
+    "included_videos": 3,
+    "retained_checkpoints": 23,
+    "note": "Original verification fields describe the full historical packet. The trimmed packet has a regenerated SHA256SUMS and filtered current asset index; the archived 24-kill video was not re-decoded during cleanup."
+  }
 }

@@ -65,44 +65,6 @@
       "game_seconds": 196.25
     },
     {
-      "name": "batch-24-kills",
-      "title": "Batch survival: 24 zombies",
-      "path": "media/batch-24-kills.mp4",
-      "poster": "media/batch-24-kills.jpg",
-      "bytes": 22405151,
-      "sha256": "80a04b34fb309bd87f4b429c9c00b1373432be73657259028eedf39b78af9d97",
-      "source": "cs557-batch-finish-20261122b/videos/selected-batch-52000/episode-annotated.mp4",
-      "source_sha256": "07d65f82586eb469751d3a5408ff3fdc34d67d7fe0bb384e68b235ff492ca14f",
-      "selection": "Another fixed development recording; eight batches cleared.",
-      "metrics": {
-        "kills": 24,
-        "damage_dealt": 518.0,
-        "damage_taken": 21.0,
-        "waves_completed": 0,
-        "success": false,
-        "wave_target": 0,
-        "elapsed_steps": 618,
-        "elapsed_seconds": 123.5,
-        "terminal_reason": "death",
-        "task": "endless_batch",
-        "mode": "batch",
-        "batch_size": 3,
-        "batches_completed": 8,
-        "observation_wave": 3,
-        "spawn_interval_seconds": 2.0,
-        "recording_limit_seconds": 300.0,
-        "spawn_commands_issued": 27,
-        "active_enemies": 3,
-        "peak_active_enemies": 3,
-        "final_health": 0.0,
-        "kills_per_minute": 11.65991902834008
-      },
-      "scenario_seed": 52000,
-      "model_sha256": "5758584a0e8aa07d667ed039caa5165c8ec1c2b54925146fd8e7f39ab4c0076f",
-      "video_seconds": 125.55,
-      "game_seconds": 123.5
-    },
-    {
       "name": "timed-spawn-comparison",
       "title": "Timed arrivals: 5 zombies defeated",
       "path": "media/timed-spawn-comparison.mp4",
@@ -141,5 +103,47 @@
       "game_seconds": 30.3
     }
   ],
-  "note": "These are full development demonstrations, not reserved-test episodes or typical-performance estimates. No manual play or policy updates."
+  "note": "These are full development demonstrations, not reserved-test episodes or typical-performance estimates. No manual play or policy updates.",
+  "archived_clips": [
+    {
+      "name": "batch-24-kills",
+      "title": "Batch survival: 24 zombies",
+      "bytes": 22405151,
+      "sha256": "80a04b34fb309bd87f4b429c9c00b1373432be73657259028eedf39b78af9d97",
+      "source": "cs557-batch-finish-20261122b/videos/selected-batch-52000/episode-annotated.mp4",
+      "source_sha256": "07d65f82586eb469751d3a5408ff3fdc34d67d7fe0bb384e68b235ff492ca14f",
+      "selection": "Another fixed development recording; eight batches cleared.",
+      "metrics": {
+        "kills": 24,
+        "damage_dealt": 518.0,
+        "damage_taken": 21.0,
+        "waves_completed": 0,
+        "success": false,
+        "wave_target": 0,
+        "elapsed_steps": 618,
+        "elapsed_seconds": 123.5,
+        "terminal_reason": "death",
+        "task": "endless_batch",
+        "mode": "batch",
+        "batch_size": 3,
+        "batches_completed": 8,
+        "observation_wave": 3,
+        "spawn_interval_seconds": 2.0,
+        "recording_limit_seconds": 300.0,
+        "spawn_commands_issued": 27,
+        "active_enemies": 3,
+        "peak_active_enemies": 3,
+        "final_health": 0.0,
+        "kills_per_minute": 11.65991902834008
+      },
+      "scenario_seed": 52000,
+      "model_sha256": "5758584a0e8aa07d667ed039caa5165c8ec1c2b54925146fd8e7f39ab4c0076f",
+      "video_seconds": 125.55,
+      "game_seconds": 123.5,
+      "archive_video_url": "https://github.com/jrubow/cs557-project/blob/c6f2552c6cc1aef65a4f9138967caf3b50a33fbd/reports/meeting-20261125/media/batch-24-kills.mp4",
+      "archive_poster_url": "https://github.com/jrubow/cs557-project/blob/c6f2552c6cc1aef65a4f9138967caf3b50a33fbd/reports/meeting-20261125/media/batch-24-kills.jpg",
+      "episode_record": "media/batch-24-kills.episode.json"
+    }
+  ],
+  "submission_note": "Three viewing clips are included. The 24-kill result is retained; its redundant viewing assets remain at the pinned archive commit. The 42-kill showcase was selected from fixed 12/24/42-kill recordings."
 }

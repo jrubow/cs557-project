@@ -11,7 +11,7 @@ Human performance data are still pending; the poster labels that gap explicitly.
 
 **Collaborator meeting, November 25:** [Start here](reports/meeting-20261125/README.md)
 for the plain-English [project walkthrough](reports/meeting-20261125/PROJECT_WALKTHROUGH.md),
-[printable PDF](reports/meeting-20261125/PROJECT_WALKTHROUGH.pdf), four full demo videos,
+[printable PDF](reports/meeting-20261125/PROJECT_WALKTHROUGH.pdf), three full demo videos,
 the result graphs, portable checkpoints and detailed evidence. The packet includes
 the original 800-episode test, final 350-episode test and 170 behavior episodes.
 
@@ -244,17 +244,17 @@ spawn rules. An empty list (the default) preserves the original environment.
 Evaluation always uses the original 4–10 block spawn radius and random initial
 orientation, regardless of this curriculum.
 
-The experimental `calibration-encounter*.json` configs progressively relax starts
-at 0/50k/100k steps and restore the original geometry/orientation at 200k. A live
-Minecraft check verified close/aligned early starts, full initial health and zero
-setup rewards, plus identical unassisted late-training/evaluation starts. The
-same curriculum must be used for A, B, and C if selected. The reward-5 candidate
-only increases damage-dealt shaping from 1 to 5; A's outcome rewards are unchanged.
-These files are calibration candidates, not a declaration that learning succeeds.
+The final `configs/comparison.json` progressively relaxes starts at 0/50k/100k
+steps and restores the original geometry/orientation at 200k. A live Minecraft
+check verified close/aligned early starts, full initial health and zero setup
+rewards, plus identical unassisted late-training/evaluation starts. The same
+curriculum is used for A, B and C. Damage-dealt shaping has weight 5 for B/C;
+A's outcome rewards are unchanged. Preliminary calibration override files are
+retained in the archived `codex/windows-validation` branch.
 
 `training.initial_action_bias` optionally initializes a fresh PPO policy's action
 logits to favor standing still, neutral yaw/pitch, no jump/sprint, and attack.
-The default is zero; `calibration-steady.json` uses 2.5 to reduce unproductive
+The default is zero; the final comparison uses 2.5 to reduce unproductive
 initial camera drift. Every action remains available, sampled during training,
 and learned normally. This is a common initialization prior, not scripted control
 or a change to observations/rewards. It is applied only to new models, never when
@@ -513,7 +513,7 @@ aiming as the current learning failure; it does not establish a best remedy.
 Four fresh B/seed-0 calibrations then tested stronger damage-dealt shaping,
 easier early encounters, both together, and both plus steady-action initialization.
 The first three still produced zero validation kills at 100,352 steps. The last
-candidate (`calibration-steady.json`) made 340 kills in 791 completed training
+combined calibration candidate made 340 kills in 791 completed training
 episodes and cleared at least one wave in 8/10 ordinary validation episodes.
 It averaged 0.9 waves, 1.1 kills, and 33.1 damage dealt; all episodes ended in death.
 Its trace spent 54.82% of decisions within three blocks of an enemy and only

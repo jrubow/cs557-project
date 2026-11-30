@@ -655,18 +655,6 @@
       "sha256": "a78138cf1d3f05b4e812a1908520d70bd14ccc0b07caa7639620604e440f1968"
     },
     {
-      "path": "evidence/cs557-endless-calibration-recovery/critical-controls.json",
-      "source": "cs557-endless-calibration-recovery/critical-controls.json",
-      "bytes": 4651,
-      "sha256": "9d91890f1948c48f3705882e2d78bf1ceef55862b5379925ce5bc12195d27b17"
-    },
-    {
-      "path": "evidence/cs557-endless-calibration-recovery/critical-history.json",
-      "source": "cs557-endless-calibration-recovery/critical-history.json",
-      "bytes": 9280,
-      "sha256": "a17106d1c0667bc9b27a39d72fd4b9bcdc8120903e04c8398475faf048743807"
-    },
-    {
       "path": "evidence/cs557-endless-calibration-recovery/manifest.json",
       "source": "cs557-endless-calibration-recovery/manifest.json",
       "bytes": 1942,
@@ -1267,106 +1255,10 @@
       "sha256": "2b927bcd432b61531896eec07b371ae40c057aad694def9345c69545462e3b91"
     },
     {
-      "path": "evidence/cs557-reserved-test-20261122/manifest.json",
-      "source": "cs557-reserved-test-20261122/manifest.json",
-      "bytes": 6753,
-      "sha256": "6e48a8913a378bc3c0cc4fa59e6e39c76307d96fc4a2f145234a12dc20686325"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/results.json",
-      "source": "cs557-reserved-test-20261122/results.json",
-      "bytes": 9861,
-      "sha256": "d825c66d64fe17d0bab4a0c018691cc2dddea29a641eef004b1f071cccef3ab2"
-    },
-    {
       "path": "evidence/cs557-reserved-test-20261122/status.json",
       "source": "cs557-reserved-test-20261122/status.json",
       "bytes": 322,
       "sha256": "3d91c3a8934265ed66dfc957618e0df66a242de8a3f4dd7359a2a93efe20dad8"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.csv",
-      "bytes": 12693,
-      "sha256": "a4126269152f4c30d54603374bdcf328a003d723c928a744e6137f11f44b7073"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.json",
-      "source": "cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.json",
-      "bytes": 2183,
-      "sha256": "771b2031ad7adf85c6918bcd9550f7df8772ee2227895e51e6dea61e8b75eaba"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed0.csv",
-      "bytes": 11784,
-      "sha256": "203813adcbd1d542316f8be3c91d7fb3176b882c9e929efbc98235873fc2b12e"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.json",
-      "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed0.json",
-      "bytes": 2165,
-      "sha256": "8e4a9efd4271f578b75c252a323c3e41279a3074eab269cc88a24b1e037f63d6"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed1.csv",
-      "bytes": 11743,
-      "sha256": "1d62d83c2d00a86c935b7370d86c1399eeb097a921dbc37e587e2cd49f068809"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.json",
-      "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed1.json",
-      "bytes": 2164,
-      "sha256": "703595f226fa3a734322f1fab34ca44f91c93e8eb1002406e7438906a6029df4"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed2.csv",
-      "bytes": 11722,
-      "sha256": "5edf18ee6bc42a97cf4edab9cc88083604f3b82390ca55ebee6515463dc97951"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.json",
-      "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed2.json",
-      "bytes": 2164,
-      "sha256": "2e966a53bd139213dfb88d046579aeb98164cc19c018fb76c9250c48139e984f"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.csv",
-      "bytes": 12135,
-      "sha256": "66bce6038ce0ae30b675481f2ca78972b50e9e82a78a955bb63563f822d950fd"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.json",
-      "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.json",
-      "bytes": 2169,
-      "sha256": "a06cbd757d106d4e8084601f56dac2a4835fa2bea9f33fec29c23eb0fe2193b6"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.csv",
-      "bytes": 12046,
-      "sha256": "85fea6e281f55c95f5a60b07afe36cf715df3b9fef243e3a2e84c668851bd32a"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.json",
-      "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.json",
-      "bytes": 2169,
-      "sha256": "d48789a0b883627fd4802dc37d4988b306b627f759e3224c6994a6d46c68416d"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.csv",
-      "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.csv",
-      "bytes": 11909,
-      "sha256": "4a2cf6415013b2e513c29ee8817f37fea6de6612c6486d3f1c542c0d792a6015"
-    },
-    {
-      "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.json",
-      "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.json",
-      "bytes": 2169,
-      "sha256": "3a6ec9f104c366f481b3e6c5575e5f507691123ad44316a9758ab6d28559e90e"
     },
     {
       "path": "evidence/cs557-live/A_seed0/validation.csv",
@@ -2197,12 +2089,6 @@
       "sha256": "0e459d283dda4963d15444609533f4a946b5ff9ef81ba587482c0c2f116ce72c"
     },
     {
-      "path": "media/batch-24-kills.frames.csv",
-      "source": "cs557-batch-finish-20261122b/videos/selected-batch-52000/frames.csv",
-      "bytes": 356625,
-      "sha256": "cc7cdb50279e13364fb11648adc09e28767b8a2a97568e996c5500c76bcd9c33"
-    },
-    {
       "path": "media/timed-spawn-comparison.episode.json",
       "source": "cs557-batch-finish-20261122b/videos/selected-timed2-52000/episode.json",
       "bytes": 8784,
@@ -2219,5 +2105,161 @@
   "behavior_episodes": 170,
   "reserved_test_episodes": 350,
   "original_test_episodes": 800,
-  "omitted": "Intermediate checkpoint duplicates, full PNG frame sequences, runtime caches and raw duplicate videos remain local."
+  "omitted": "Intermediate checkpoint duplicates, full PNG frame sequences, runtime caches and raw duplicate videos remain local.",
+  "submission_cleanup": {
+    "date": "2026-11-30",
+    "branch": "submission-ready",
+    "approved_items": "1-6 only",
+    "archive_commit": "c6f2552c6cc1aef65a4f9138967caf3b50a33fbd",
+    "removed_paths": [
+      "configs/calibration-encounter-reward5.json",
+      "configs/calibration-encounter.json",
+      "configs/calibration-reward5.json",
+      "configs/calibration-steady.json",
+      "reports/meeting-20261125/evidence/cs557-endless-calibration-recovery/critical-controls.json",
+      "reports/meeting-20261125/evidence/cs557-endless-calibration-recovery/critical-history.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/manifest.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/results.json",
+      "reports/meeting-20261125/media/batch-24-kills.export.json",
+      "reports/meeting-20261125/media/batch-24-kills.frames.csv",
+      "reports/meeting-20261125/media/batch-24-kills.jpg",
+      "reports/meeting-20261125/media/batch-24-kills.mp4",
+      "reports/poster-20261129/figures/abc-test.svg",
+      "reports/poster-20261129/figures/equipment-transfer.svg",
+      "reports/poster-20261129/figures/learning-curves.svg",
+      "reports/poster-20261129/figures/reserved-test.svg",
+      "reports/poster-20261129/layout-check.json"
+    ],
+    "note": "No unique evaluation results, checkpoints, training logs, behavior traces or human-session files were removed.",
+    "archived_source_copies": [
+      {
+        "path": "evidence/cs557-endless-calibration-recovery/critical-controls.json",
+        "source": "cs557-endless-calibration-recovery/critical-controls.json",
+        "bytes": 4651,
+        "sha256": "9d91890f1948c48f3705882e2d78bf1ceef55862b5379925ce5bc12195d27b17"
+      },
+      {
+        "path": "evidence/cs557-endless-calibration-recovery/critical-history.json",
+        "source": "cs557-endless-calibration-recovery/critical-history.json",
+        "bytes": 9280,
+        "sha256": "a17106d1c0667bc9b27a39d72fd4b9bcdc8120903e04c8398475faf048743807"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/manifest.json",
+        "source": "cs557-reserved-test-20261122/manifest.json",
+        "bytes": 6753,
+        "sha256": "6e48a8913a378bc3c0cc4fa59e6e39c76307d96fc4a2f145234a12dc20686325"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/results.json",
+        "source": "cs557-reserved-test-20261122/results.json",
+        "bytes": 9861,
+        "sha256": "d825c66d64fe17d0bab4a0c018691cc2dddea29a641eef004b1f071cccef3ab2"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.csv",
+        "bytes": 12693,
+        "sha256": "a4126269152f4c30d54603374bdcf328a003d723c928a744e6137f11f44b7073"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.json",
+        "source": "cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.json",
+        "bytes": 2183,
+        "sha256": "771b2031ad7adf85c6918bcd9550f7df8772ee2227895e51e6dea61e8b75eaba"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed0.csv",
+        "bytes": 11784,
+        "sha256": "203813adcbd1d542316f8be3c91d7fb3176b882c9e929efbc98235873fc2b12e"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.json",
+        "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed0.json",
+        "bytes": 2165,
+        "sha256": "8e4a9efd4271f578b75c252a323c3e41279a3074eab269cc88a24b1e037f63d6"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed1.csv",
+        "bytes": 11743,
+        "sha256": "1d62d83c2d00a86c935b7370d86c1399eeb097a921dbc37e587e2cd49f068809"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.json",
+        "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed1.json",
+        "bytes": 2164,
+        "sha256": "703595f226fa3a734322f1fab34ca44f91c93e8eb1002406e7438906a6029df4"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed2.csv",
+        "bytes": 11722,
+        "sha256": "5edf18ee6bc42a97cf4edab9cc88083604f3b82390ca55ebee6515463dc97951"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.json",
+        "source": "cs557-reserved-test-20261122/evaluations/parent_2M_seed2.json",
+        "bytes": 2164,
+        "sha256": "2e966a53bd139213dfb88d046579aeb98164cc19c018fb76c9250c48139e984f"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.csv",
+        "bytes": 12135,
+        "sha256": "66bce6038ce0ae30b675481f2ca78972b50e9e82a78a955bb63563f822d950fd"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.json",
+        "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.json",
+        "bytes": 2169,
+        "sha256": "a06cbd757d106d4e8084601f56dac2a4835fa2bea9f33fec29c23eb0fe2193b6"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.csv",
+        "bytes": 12046,
+        "sha256": "85fea6e281f55c95f5a60b07afe36cf715df3b9fef243e3a2e84c668851bd32a"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.json",
+        "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.json",
+        "bytes": 2169,
+        "sha256": "d48789a0b883627fd4802dc37d4988b306b627f759e3224c6994a6d46c68416d"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.csv",
+        "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.csv",
+        "bytes": 11909,
+        "sha256": "4a2cf6415013b2e513c29ee8817f37fea6de6612c6486d3f1c542c0d792a6015"
+      },
+      {
+        "path": "evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.json",
+        "source": "cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.json",
+        "bytes": 2169,
+        "sha256": "3a6ec9f104c366f481b3e6c5575e5f507691123ad44316a9758ab6d28559e90e"
+      },
+      {
+        "path": "media/batch-24-kills.frames.csv",
+        "source": "cs557-batch-finish-20261122b/videos/selected-batch-52000/frames.csv",
+        "bytes": 356625,
+        "sha256": "cc7cdb50279e13364fb11648adc09e28767b8a2a97568e996c5500c76bcd9c33"
+      }
+    ]
+  }
 }

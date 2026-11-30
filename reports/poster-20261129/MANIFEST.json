@@ -240,10 +240,6 @@
       "bytes": 60304,
       "sha256": "37b15356938b9b3de3a579ee7edc35a887acc25379797a57e0e6d12ca6ef67ec"
     },
-    "figures/abc-test.svg": {
-      "bytes": 10485,
-      "sha256": "39da134b1fb01f769f169b9d2b5098ea5103d1acb59e5cf61850a3859fe8f2ad"
-    },
     "figures/equipment-transfer.pdf": {
       "bytes": 14330,
       "sha256": "b3c789c3e50a8941819d5d0d901fa717a6cc75d84552f9bc0dcd9db8469b3ba3"
@@ -251,10 +247,6 @@
     "figures/equipment-transfer.png": {
       "bytes": 68066,
       "sha256": "f43b1d5c43fa31f1531d9dbab4a3f12d428a39c72f34b6784f886b1079130c66"
-    },
-    "figures/equipment-transfer.svg": {
-      "bytes": 12612,
-      "sha256": "977c87ab602287e466dd285ab54f39028501ec11ac4df0c17abfbcabbbe8220e"
     },
     "figures/learning-curves.pdf": {
       "bytes": 13128,
@@ -264,10 +256,6 @@
       "bytes": 92855,
       "sha256": "e7d38fadc283bb73b0b3cc986d6e1192717d3c5dc55bcf73a75d3c40a851d489"
     },
-    "figures/learning-curves.svg": {
-      "bytes": 15790,
-      "sha256": "44794eb9bb130435fef755dc049fdc72cb139941b94ded1e73b1d88e02796da7"
-    },
     "figures/reserved-test.pdf": {
       "bytes": 12465,
       "sha256": "d2762921aa3d606125ca6bb9fdd6e17ec663710167b037143683fc7a1ce73e51"
@@ -276,17 +264,9 @@
       "bytes": 61185,
       "sha256": "0e87f68e7588e54f5abaa994a5f60632bab9809380afcba02107b8c78a9c8e4a"
     },
-    "figures/reserved-test.svg": {
-      "bytes": 9504,
-      "sha256": "d86cb9e06a782843b53e8dbafbebd666fd9bf32e7162771857fec862fb66dbcb"
-    },
     "HUMAN_SESSION.md": {
       "bytes": 4016,
       "sha256": "664b30ec0747d3372e80a237b9e63ba1749d85f82d84d495bf5ac71938fd9feb"
-    },
-    "layout-check.json": {
-      "bytes": 4271,
-      "sha256": "944c0b18b231522b3c73d83171ed4e7a961661ac8e372a8fdcc9c095bcab201d"
     },
     "learning-curve-bins.csv": {
       "bytes": 9018,
@@ -305,9 +285,49 @@
       "sha256": "09171cc545cf9d9ebad924e632dc52ed5381734bcf9a1c326c62d8b2da4e6273"
     },
     "README.md": {
-      "bytes": 6464,
-      "sha256": "5e58c82da3bdf3613a88abc074ed9d058b872ce7de6c138d65e5bd07a2247d37"
+      "bytes": 6886,
+      "sha256": "5df88c0d6f6e8737b95cbf2637fa9e88cc9aea91bb714127b2675f18793c60f1"
     }
   },
-  "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes"
+  "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes",
+  "submission_cleanup": {
+    "date": "2026-11-30",
+    "branch": "submission-ready",
+    "approved_items": "1-6 only",
+    "archive_commit": "c6f2552c6cc1aef65a4f9138967caf3b50a33fbd",
+    "removed_paths": [
+      "configs/calibration-encounter-reward5.json",
+      "configs/calibration-encounter.json",
+      "configs/calibration-reward5.json",
+      "configs/calibration-steady.json",
+      "reports/meeting-20261125/evidence/cs557-endless-calibration-recovery/critical-controls.json",
+      "reports/meeting-20261125/evidence/cs557-endless-calibration-recovery/critical-history.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/batch_plus1M_seed0.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed0.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed1.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/parent_2M_seed2.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed0.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed1.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.csv",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/evaluations/survival10_4M_seed2.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/manifest.json",
+      "reports/meeting-20261125/evidence/cs557-reserved-test-20261122/results.json",
+      "reports/meeting-20261125/media/batch-24-kills.export.json",
+      "reports/meeting-20261125/media/batch-24-kills.frames.csv",
+      "reports/meeting-20261125/media/batch-24-kills.jpg",
+      "reports/meeting-20261125/media/batch-24-kills.mp4",
+      "reports/poster-20261129/figures/abc-test.svg",
+      "reports/poster-20261129/figures/equipment-transfer.svg",
+      "reports/poster-20261129/figures/learning-curves.svg",
+      "reports/poster-20261129/figures/reserved-test.svg",
+      "reports/poster-20261129/layout-check.json"
+    ],
+    "note": "No unique evaluation results, checkpoints, training logs, behavior traces or human-session files were removed."
+  }
 }

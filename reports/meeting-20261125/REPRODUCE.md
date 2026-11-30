@@ -4,7 +4,7 @@ You can watch the included MP4s and read the PDF without installing Minecraft or
 
 ## Find the right files
 
-Clone or download branch `codex/windows-validation` of `jrubow/cs557-project`. Commands below start in the repository root, with the project Python environment active. Follow the root [README](../../README.md#native-windows) for native Windows setup and the pinned dependencies. The original runs used Python 3.11, Java 21, CraftGround 2.7.4, runtime-mc121 0.1.0 and Stable Baselines3 2.7.1.
+Clone or download branch `submission-ready` of `jrubow/cs557-project` for the trimmed submission. The original complete packet remains on `codex/windows-validation`. Commands below start in the repository root, with the project Python environment active. Follow the root [README](../../README.md#native-windows) for native Windows setup and the pinned dependencies. The original runs used Python 3.11, Java 21, CraftGround 2.7.4, runtime-mc121 0.1.0 and Stable Baselines3 2.7.1.
 
 Keep each `final.zip` beside its `final.json`. The ZIP contains the policy; the JSON supplies its settings. Original absolute paths in metadata are provenance, not paths you need to recreate. The [checkpoint index](checkpoint-index.json) gives portable paths relative to this meeting directory, hashes, training seeds and actual decision counts.
 
@@ -40,7 +40,7 @@ Recording needs the optional video dependencies used by the project, including P
 
 ## Inspect or recompute existing results
 
-The original test CSV is [here](../study-20261121/episodes.csv), and each reserved-test model has its own CSV in [the final report directory](../final-study-20261122/). Exact byte-preserving source copies are also in `evidence/cs557-test/evaluations` and `evidence/cs557-reserved-test-20261122/evaluations`.
+The original test CSV is [here](../study-20261121/episodes.csv), and each reserved-test model has its own CSV and metadata in [the final report directory](../final-study-20261122/). Original-test per-model source copies remain in `evidence/cs557-test/evaluations`. The submission omits the duplicate reserved-test exports: use `reserved-test-results.json` and `test-manifest.json` in the final report directory, along with its seven model CSV/JSON pairs. The canonical critical-sensor files are also there: `critical-controls.json` and `critical-history.json`.
 
 Each directory under `evidence/behavior` contains `episodes.json`, `metadata.json` and `ticks.csv.gz`. The compressed CSV has the passive per-tick observations. `combat_rl.behavior.aggregate` recomputes the behavior summary from the episode records. Definitions and measurement limits are in [the protocol](../../docs/behavior-observations.md).
 
@@ -62,4 +62,4 @@ Both test sets, 100000-100049 and 200000-200049, are now observed. Use new devel
 | `scripts/package_meeting_assets.py` | Build portable copies and video encodes from original local outputs |
 | `scripts/render_project_walkthrough.py` | Render the editable Markdown guide as PDF |
 
-The packaging script uses the original local output tree. Collaborators only need the exported evidence to inspect results, and the portable model/metadata pairs to run the selected policies.
+The packaging script rebuilds the complete historical meeting packet from the original local output tree; it intentionally predates submission trimming. Collaborators only need the exported evidence to inspect results, and the portable model/metadata pairs to run the selected policies.
