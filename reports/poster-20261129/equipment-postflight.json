@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-11-30T04:25:43.5919338Z",
+  "evaluator_complete": true,
+  "original_supervisor_reported_remaining_pids": [
+    7368,
+    31988,
+    29660
+  ],
+  "current_identities": [
+    {
+      "pid": 31988,
+      "current_name": "python.exe",
+      "is_project_runtime": false,
+      "observed_creation_utc": "2026-11-30T04:18:09.6061230Z"
+    },
+    {
+      "pid": 29660,
+      "current_name": "sleep.exe",
+      "is_project_runtime": false,
+      "observed_creation_utc": "2026-11-30T04:24:15.2693640Z"
+    }
+  ],
+  "project_runtime_count": 0,
+  "port8000_listener_count": 0,
+  "note": "The original supervisor receipt is preserved and is not a clean-shutdown receipt. The reported PIDs were subsequently observed as unrelated processes, consistent with PID reuse; they were left untouched. No active project runtime or listener remained at this independent check. Completed evaluation data did not require a rerun."
+}

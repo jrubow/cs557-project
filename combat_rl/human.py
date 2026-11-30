@@ -8,7 +8,7 @@ from pathlib import Path
 import time
 
 from combat_rl.config import load_config
-from combat_rl.evaluate import METRICS
+from combat_rl.evaluate import METRICS, scenario_start
 from combat_rl.policies import latest_frame
 from combat_rl.task import NO_OP_ACTION
 
@@ -58,6 +58,30 @@ def keyboard_action(keys, pygame):
     return action
 
 
+def wait_until_ready(screen, font, episode, total, pygame):
+    """Pause before reset; no scored simulator time passes on this screen."""
+    screen.fill((22, 26, 32))
+    lines = [f"Episode {episode + 1} of {total}",
+             "W/S: forward/back | A/D: strafe | arrows: aim",
+             "CTRL + left/right: faster turn | SPACE: jump | SHIFT: sprint",
+             "F: attack (hold to repeat) | ESC: stop session",
+             "Red circles: visible zombies; green bars: their health.",
+             "The triangle points forward. This diagram is your observation.",
+             "Use only this window; do not watch Minecraft for hidden enemies.",
+             "There is no pause during a scored episode.",
+             "Press ENTER when ready. The arena may take a moment to reset."]
+    for index, line in enumerate(lines):
+        screen.blit(font.render(line, True, (230, 234, 240)), (20, 140 + index * 32))
+    pygame.display.flip()
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
+                return False
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
+                return True
+        pygame.time.wait(20)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config")
@@ -67,13 +91,18 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--participant", default="anonymous", help="Use an anonymous participant ID")
+    parser.add_argument("--first-seed", type=int, help="Predeclared scenario range within the chosen split")
+    parser.add_argument("--ready-screen", action="store_true", help="Wait for ENTER before each episode reset")
     args = parser.parse_args()
-    if args.episodes < 1 or args.output.exists():
+    if args.episodes < 1 or args.output.exists() or args.output.with_suffix(".json").exists():
         parser.error("Episodes must be positive and output must not already exist")
     import pygame
     from combat_rl.env import CombatEnv
     config = load_config(args.config)
-    first_seed = config["evaluation"][args.split + "_seed"]
+    try:
+        first_seed = scenario_start(config, args.split, args.episodes, args.first_seed)
+    except ValueError as error:
+        parser.error(str(error))
     pygame.init()
     screen = pygame.display.set_mode((700, 650))
     pygame.display.set_caption("CS557 structured-observation human baseline")
@@ -90,6 +119,8 @@ def main():
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             for episode in range(args.episodes):
+                if args.ready_screen and not wait_until_ready(screen, font, episode, args.episodes, pygame):
+                    return
                 observation, _ = env.reset(seed=first_seed + episode)
                 episode_return = 0.0
                 while True:
@@ -123,6 +154,8 @@ def main():
         args.output.with_suffix(".json").write_text(json.dumps({
             "policy": "human", "participant": args.participant, "condition": args.condition,
             "split": args.split, "first_seed": first_seed, "episodes_completed": completed,
+            "episodes_requested": args.episodes, "complete": completed == args.episodes,
+            "ready_screen": args.ready_screen,
             "config": config, "interface": "Structured observations, heading-up diagram; contextual baseline."}, indent=2) + "\n")
 
 

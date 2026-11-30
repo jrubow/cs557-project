@@ -1,0 +1,313 @@
+{
+  "created_utc": "2026-11-30T04:28:49.363183+00:00",
+  "page_mm": [
+    594.0001666666666,
+    840.9999972222221
+  ],
+  "pages": 1,
+  "text_fonts": [
+    {
+      "resource": "/F1-0",
+      "name": "/FJUHIJ+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "resource": "/F1-1",
+      "name": "/GVIKQY+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "resource": "/F1-2",
+      "name": "/LOPQNE+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "resource": "/F1-3",
+      "name": "/EZBLEE+DejaVuSans",
+      "embedded": true
+    },
+    {
+      "resource": "/F2",
+      "name": "/DEOYWI+DejaVuSans-Bold",
+      "embedded": true
+    },
+    {
+      "resource": "/F2+0",
+      "name": "/AAAAAA+Arial-BoldMT",
+      "embedded": true
+    },
+    {
+      "resource": "/F3+0",
+      "name": "/AAAAAA+ArialMT",
+      "embedded": true
+    }
+  ],
+  "unit_tests": {
+    "run": 94,
+    "passed": 94,
+    "skipped": 0
+  },
+  "visual_qa": "Final full page rendered at 2400 pixels; inspected for alignment, clipping, legibility and chart/caption placement.",
+  "human_data": "Pending; preparation and interface tests only",
+  "equipment_episodes": 300,
+  "equipment_cleanup": "Original supervisor receipt is not clean; independent postflight found no project runtime. See both receipts and README. PID-reuse guard was fixed afterward.",
+  "source_sha256": {
+    "combat_rl/human.py": "ea5770b8afb471c426c02f64e812aac4dd83395385eeef6978c48ad65a831ef5",
+    "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
+    "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
+    "scripts/analyze_poster.py": "65622c4f65da86fe7e9dc67e572ddc17a4e6bbe590259bb5e3b615b03e8447b9",
+    "scripts/build_a1_poster.py": "f56c8df61ce2692a3a214ece1f311ddbaee1c97f2e17898b06f05599ed308395",
+    "scripts/start_human_session.ps1": "ada07984cb312780c3f6b25948f807b1d7a56d8b8bed1f95f8f8201e693db7e2",
+    "scripts/windows_run.py": "7e4addb82800cf7d15ee0fae23094e5875a99486cc64fbb8b7faa1384b10223a",
+    "tests/test_equipment_eval.py": "73df35d32c43839a9fb4c50d4b560775c35de6353f2711dceb6c55cc9538e835",
+    "tests/test_human_session.py": "f9092428450da414ae5d25aee64bd889b7566d8bd2ad7012a243c3b65c6aa7a1",
+    "tests/test_windows_supervisor.py": "14cefed38090d128ffa6f1a0e6c978a5da6d62dd846d53129cbcf390610cf541"
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 68,
+      "sha256": "d5e63a8bb2a4afc3bc47b014693d66b7f56a33f70473f71fa8347c82b8ec711a"
+    },
+    "analysis-summary.json": {
+      "bytes": 11435,
+      "sha256": "311da358b404269a59455abd739df4466feb73b9d15c3a767ed5c15f2ce19b71"
+    },
+    "arena-frame.jpg": {
+      "bytes": 36313,
+      "sha256": "bd39401617b251c948a9d491f15bf51529118fa645635b0ec025ae60ad9f9b43"
+    },
+    "completion-times.csv": {
+      "bytes": 388,
+      "sha256": "6c5cd2af661d1b69037182cd5aa752dcb74ab9a1cfb9b25192c256a2ad25caff"
+    },
+    "completion-times.json": {
+      "bytes": 1849,
+      "sha256": "c4b9b08c4a58fe1ec3ae9bfd6d636471dd5c0d623695738a0891d4daa08f80db"
+    },
+    "CS557_A1_Research_Poster.pdf": {
+      "bytes": 231947,
+      "sha256": "f34bec05ad2d51ce08660a1293d3fab179e3658c47f26d175300b180f9cea49a"
+    },
+    "equipment/diamond_armor_seed0.csv": {
+      "bytes": 2197,
+      "sha256": "ff850ff17dad9529aca0c1acc20d62d4c8030287d6a999f7e7c69ba13001f7f3"
+    },
+    "equipment/diamond_armor_seed0.json": {
+      "bytes": 2040,
+      "sha256": "e66a13410091e514299f83b8f535d65e698361ddb4d74aacc949c4fe777db2ef"
+    },
+    "equipment/diamond_armor_seed1.csv": {
+      "bytes": 2220,
+      "sha256": "0904081d998a87d597b49b648dd871040ae7a3802970ad2d236980ebb3a4b925"
+    },
+    "equipment/diamond_armor_seed1.json": {
+      "bytes": 2040,
+      "sha256": "625a12f330fe1e1aecc36dd21d7db7a9539d40e523c3c194c406f9cd104c1700"
+    },
+    "equipment/diamond_armor_seed2.csv": {
+      "bytes": 2208,
+      "sha256": "fae70edff4ec8dfe5fea1acc5289f20b25ab9550a7a5f7aa8a4c8ff3fcc37965"
+    },
+    "equipment/diamond_armor_seed2.json": {
+      "bytes": 2040,
+      "sha256": "0c383bd55f35ee5d4c01e08fc945b63c39ae0ccebdf94f4828e2fafca05e7fa0"
+    },
+    "equipment/diamond_sword_seed0.csv": {
+      "bytes": 2093,
+      "sha256": "dcc31c7e06d240c9dcdf80538f10c35223ecd557ef1e67e5241fc1aabb55d7db"
+    },
+    "equipment/diamond_sword_seed0.json": {
+      "bytes": 2040,
+      "sha256": "30cdbed48b35974979a65aecc5fd08e25103311583900b2fb6214c55172018f1"
+    },
+    "equipment/diamond_sword_seed1.csv": {
+      "bytes": 2106,
+      "sha256": "b98e462b3be26b0144d4aed68d239db73d3e4ce7ca9e66e0c5d472a14d71038e"
+    },
+    "equipment/diamond_sword_seed1.json": {
+      "bytes": 2040,
+      "sha256": "a5f4ac8901ab8cbbae3a26ce9d31c7c1f7e8c5fb604d1367d376e7394119fba8"
+    },
+    "equipment/diamond_sword_seed2.csv": {
+      "bytes": 2041,
+      "sha256": "3c2b32d54263073652c2c7a575c2b5aa80ff242f104b05b7456ff8b03965a456"
+    },
+    "equipment/diamond_sword_seed2.json": {
+      "bytes": 2040,
+      "sha256": "eba4dca82d2e77633a64735336568d2d00505eb9d2537ad86a667d61f5066165"
+    },
+    "equipment/iron_reference_seed0.csv": {
+      "bytes": 2103,
+      "sha256": "02fd63da13db123a843faa1340e0042c38cb1749940bbe760de680d615fb9eb7"
+    },
+    "equipment/iron_reference_seed0.json": {
+      "bytes": 2038,
+      "sha256": "05c8a6706150a4fa1d4b51048dd8c3959ace5b8843b02a4ddb8d02bf85575c71"
+    },
+    "equipment/iron_reference_seed1.csv": {
+      "bytes": 2080,
+      "sha256": "8e643dea801f5961204572d7ca201bdae3fda0cbce1c86e2de4a684d8ba211e6"
+    },
+    "equipment/iron_reference_seed1.json": {
+      "bytes": 2038,
+      "sha256": "e689bcf7320959f585369cc7be12af6a067a0e53d09c382cc9fbad59d8dfcdf8"
+    },
+    "equipment/iron_reference_seed2.csv": {
+      "bytes": 2031,
+      "sha256": "1fe57c966bf2d993c719e175e6464ba5cc0ac92660304fed579a1650b5e0b8bc"
+    },
+    "equipment/iron_reference_seed2.json": {
+      "bytes": 2038,
+      "sha256": "9296aace6030a5b1e7d82030a4a0546c4573ac9ec5e76c457222e1903df01a08"
+    },
+    "equipment/leather_armor_seed0.csv": {
+      "bytes": 2213,
+      "sha256": "10649888ea58710704ac6573004b1ab70dfb8b9532d89ebc6fe8e0a3f8279150"
+    },
+    "equipment/leather_armor_seed0.json": {
+      "bytes": 2040,
+      "sha256": "0be6be84c71851f8b69c449c5aae9263c89fd75badbe031af94107e442ac343a"
+    },
+    "equipment/leather_armor_seed1.csv": {
+      "bytes": 2230,
+      "sha256": "5e4d75200a3177d69404b4ba1619ea231e4fe43c831edde8f86782ecc44cbad7"
+    },
+    "equipment/leather_armor_seed1.json": {
+      "bytes": 2040,
+      "sha256": "52619cf232887a54639ca815f21c16b490c24920402dff41833d9b4b57d660eb"
+    },
+    "equipment/leather_armor_seed2.csv": {
+      "bytes": 2196,
+      "sha256": "b15debd62bcf6d227dc0e4cde5d3819554581b20a5eec1a878aa4bb234a9fdf7"
+    },
+    "equipment/leather_armor_seed2.json": {
+      "bytes": 2040,
+      "sha256": "6756e0943f7fc96bc794b766c8bc2d08589f074e1da9e652fb43718923769f99"
+    },
+    "equipment/protocol.json": {
+      "bytes": 3814,
+      "sha256": "756c1ab2cae12579d7c696c85f21a4c74a3f4d2c2e8d6424cbbfaff1ab7d5f43"
+    },
+    "equipment/status.json": {
+      "bytes": 160,
+      "sha256": "e7f55c09ea507448871c9a6936fde4f1c5ff39d754ca20654911699107cd2a70"
+    },
+    "equipment/wooden_sword_seed0.csv": {
+      "bytes": 1982,
+      "sha256": "867e40d7b9c32637583319dd07e7804532f8ad349397ac0ffb57e343bfee7967"
+    },
+    "equipment/wooden_sword_seed0.json": {
+      "bytes": 2038,
+      "sha256": "129f4f69ec09f4df7b99b03ffa800a6fd38f11387f4edbb4719e9445e656194d"
+    },
+    "equipment/wooden_sword_seed1.csv": {
+      "bytes": 1950,
+      "sha256": "e9d50c07eaf6b7075f2be2e097bb49f335d292ef65ae39fa05c55ad56bf381bc"
+    },
+    "equipment/wooden_sword_seed1.json": {
+      "bytes": 2038,
+      "sha256": "4a7796329688eef06586c5d3130e82bb63e8eeba2021fe6d70de603acc3b160e"
+    },
+    "equipment/wooden_sword_seed2.csv": {
+      "bytes": 1899,
+      "sha256": "52da1488b1a755110e4a80699deb503c9cf384c34ad42781573029163242c95f"
+    },
+    "equipment/wooden_sword_seed2.json": {
+      "bytes": 2038,
+      "sha256": "4d87706d92c680a3dc9563e762e31bd38d52c87fbd8a1ad43969ba7fc33c5a4b"
+    },
+    "equipment-postflight.json": {
+      "bytes": 960,
+      "sha256": "f62be66148b730a3e6a23f11563196565997d882505f6268ff0dedd00bb0232b"
+    },
+    "equipment-summary.json": {
+      "bytes": 2045,
+      "sha256": "cf8e3c50dcd1d3ff8991ff253c48b9ef1d6c11c33eb2f871799f9a69c13b4b7f"
+    },
+    "equipment-supervisor.json": {
+      "bytes": 546,
+      "sha256": "642dcfd544cbeb4d04c957a1b3af9fb3678aaa357c8b0cfa01eb4c05218239e9"
+    },
+    "EQUIPMENT_RESULTS.md": {
+      "bytes": 1550,
+      "sha256": "ef99da15e249d6296f8f0e7d81b72f14b1f7c38f3f7a6365065028a8f1ec744f"
+    },
+    "figures/abc-test.pdf": {
+      "bytes": 17454,
+      "sha256": "f8a08bba8c2be4c05fb7fbf441083e4d60cbade8f1e6ca35c1cdacd6039ce4ee"
+    },
+    "figures/abc-test.png": {
+      "bytes": 60304,
+      "sha256": "37b15356938b9b3de3a579ee7edc35a887acc25379797a57e0e6d12ca6ef67ec"
+    },
+    "figures/abc-test.svg": {
+      "bytes": 10485,
+      "sha256": "39da134b1fb01f769f169b9d2b5098ea5103d1acb59e5cf61850a3859fe8f2ad"
+    },
+    "figures/equipment-transfer.pdf": {
+      "bytes": 14330,
+      "sha256": "b3c789c3e50a8941819d5d0d901fa717a6cc75d84552f9bc0dcd9db8469b3ba3"
+    },
+    "figures/equipment-transfer.png": {
+      "bytes": 68066,
+      "sha256": "f43b1d5c43fa31f1531d9dbab4a3f12d428a39c72f34b6784f886b1079130c66"
+    },
+    "figures/equipment-transfer.svg": {
+      "bytes": 12612,
+      "sha256": "977c87ab602287e466dd285ab54f39028501ec11ac4df0c17abfbcabbbe8220e"
+    },
+    "figures/learning-curves.pdf": {
+      "bytes": 13128,
+      "sha256": "bbe916337ec5793ecf9058fd80a9a7545a74e8906b56a8145bcc25f6def60f2f"
+    },
+    "figures/learning-curves.png": {
+      "bytes": 92855,
+      "sha256": "e7d38fadc283bb73b0b3cc986d6e1192717d3c5dc55bcf73a75d3c40a851d489"
+    },
+    "figures/learning-curves.svg": {
+      "bytes": 15790,
+      "sha256": "44794eb9bb130435fef755dc049fdc72cb139941b94ded1e73b1d88e02796da7"
+    },
+    "figures/reserved-test.pdf": {
+      "bytes": 12465,
+      "sha256": "d2762921aa3d606125ca6bb9fdd6e17ec663710167b037143683fc7a1ce73e51"
+    },
+    "figures/reserved-test.png": {
+      "bytes": 61185,
+      "sha256": "0e87f68e7588e54f5abaa994a5f60632bab9809380afcba02107b8c78a9c8e4a"
+    },
+    "figures/reserved-test.svg": {
+      "bytes": 9504,
+      "sha256": "d86cb9e06a782843b53e8dbafbebd666fd9bf32e7162771857fec862fb66dbcb"
+    },
+    "HUMAN_SESSION.md": {
+      "bytes": 4016,
+      "sha256": "664b30ec0747d3372e80a237b9e63ba1749d85f82d84d495bf5ac71938fd9feb"
+    },
+    "layout-check.json": {
+      "bytes": 4271,
+      "sha256": "944c0b18b231522b3c73d83171ed4e7a961661ac8e372a8fdcc9c095bcab201d"
+    },
+    "learning-curve-bins.csv": {
+      "bytes": 9018,
+      "sha256": "e1648c2f35df7642a92a37526354d10b82535d35290ce9136ff8e2309f45f383"
+    },
+    "original-midterm-plan.pdf": {
+      "bytes": 95227,
+      "sha256": "d4256d09b39cbfd8ddca10c7493f0e3b37f6698fde609d1d4ccee14b6f080056"
+    },
+    "PLAN_AUDIT.md": {
+      "bytes": 8337,
+      "sha256": "4d6623f4cbcf2abad0857fb311d4a4aa3001f4b9b0a1851bbd58855c78f64402"
+    },
+    "poster-preview.png": {
+      "bytes": 718455,
+      "sha256": "09171cc545cf9d9ebad924e632dc52ed5381734bcf9a1c326c62d8b2da4e6273"
+    },
+    "README.md": {
+      "bytes": 6464,
+      "sha256": "5e58c82da3bdf3613a88abc074ed9d058b872ce7de6c138d65e5bd07a2247d37"
+    }
+  },
+  "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes"
+}

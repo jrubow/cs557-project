@@ -1,0 +1,70 @@
+{
+  "unit": "in-game seconds",
+  "conditioning": "Only episodes that clear all five waves",
+  "records": [
+    {
+      "model": "batch_plus1M_seed0",
+      "episodes": 50,
+      "successes": 16,
+      "mean_seconds": 64.471875,
+      "median_seconds": 63.849999999999994,
+      "q25_seconds": 62.75,
+      "q75_seconds": 66.0
+    },
+    {
+      "model": "parent_2M_seed0",
+      "episodes": 50,
+      "successes": 0,
+      "mean_seconds": null,
+      "median_seconds": null,
+      "q25_seconds": null,
+      "q75_seconds": null
+    },
+    {
+      "model": "parent_2M_seed1",
+      "episodes": 50,
+      "successes": 0,
+      "mean_seconds": null,
+      "median_seconds": null,
+      "q25_seconds": null,
+      "q75_seconds": null
+    },
+    {
+      "model": "parent_2M_seed2",
+      "episodes": 50,
+      "successes": 0,
+      "mean_seconds": null,
+      "median_seconds": null,
+      "q25_seconds": null,
+      "q75_seconds": null
+    },
+    {
+      "model": "survival10_4M_seed0",
+      "episodes": 50,
+      "successes": 14,
+      "mean_seconds": 63.746428571428574,
+      "median_seconds": 62.975,
+      "q25_seconds": 62.35,
+      "q75_seconds": 65.2
+    },
+    {
+      "model": "survival10_4M_seed1",
+      "episodes": 50,
+      "successes": 8,
+      "mean_seconds": 67.6375,
+      "median_seconds": 68.2,
+      "q25_seconds": 66.1875,
+      "q75_seconds": 68.9
+    },
+    {
+      "model": "survival10_4M_seed2",
+      "episodes": 50,
+      "successes": 2,
+      "mean_seconds": 70.15,
+      "median_seconds": 70.15,
+      "q25_seconds": 70.15,
+      "q75_seconds": 70.15
+    }
+  ],
+  "caveat": "Unequal success subsets: completion speed is descriptive, not an unbiased speed comparison. Original 1M/2M test had no successes, so successful-completion time is undefined."
+}

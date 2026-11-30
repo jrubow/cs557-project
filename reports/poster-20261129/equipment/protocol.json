@@ -1,0 +1,54 @@
+{
+  "profiles": {
+    "iron_reference": [
+      "iron_sword",
+      "iron"
+    ],
+    "wooden_sword": [
+      "wooden_sword",
+      "iron"
+    ],
+    "diamond_sword": [
+      "diamond_sword",
+      "iron"
+    ],
+    "leather_armor": [
+      "iron_sword",
+      "leather"
+    ],
+    "diamond_armor": [
+      "iron_sword",
+      "diamond"
+    ]
+  },
+  "first_seed": 300000,
+  "episodes_per_model_profile": 20,
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "model_recipe": "preselected survival10 4M",
+  "deterministic": true,
+  "frozen_sha256": {
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed0\\final.zip": "78c0f90d86c1e0511fba739e1712497dca4d0fb00b06db49696a2a5aeeb04519",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed0\\final.json": "4aec1f1fdff872ee52c629796ec149155c41f3c90ebf3595f1ab8e07edaa1060",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed1\\final.zip": "05b53cdb344a84938e093b28ec33b98a169da404f9afd785f35e28231d5b6d1f",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed1\\final.json": "4caeee26cb5fcdac2be975f8aa54ed1ea119014f9ac84b9e3ccda26586a899f0",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed2\\final.zip": "0220299bfecf2fb53d68daa3133f18399480e2509c9d9a6fa349ebf929497fcc",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed2\\final.json": "19a5d6a4247ffedda6a132ec3a638f1bb92bbbe9fa213ef34197e2cd1dd8df86",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\env.py": "9c082bd3c9ce1d08e1d2d4a7f74d29b5a0f942ec190c0005a9802f6ea8a71a63",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\task.py": "36e39bc34b9d724302f7410898e4ef8efe38ffb745adbfa995ff3feefc7dbb87",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\config.py": "f7c91399b08228eaee9787f2cd825ffc8c3ca00054728f889720750f7c104091",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\train.py": "6f9bb61e96e2a4876320a1f735381e43519ebd88d37812c13be3e964b0724e26",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\evaluate.py": "6ea45597866b5cfaabfa6c57704ca423266b6d714196d28531328d8601ccb802",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\combat_rl\\windows_runtime.py": "4a536d25563b179c77d60a15ef4d641bb2a2bf66af96d78a19138b1ea9e3e9af"
+  },
+  "purpose": "Exploratory transfer; no model selection or tuning",
+  "changed_fields": [
+    "environment.weapon",
+    "environment.armor"
+  ],
+  "note": "Same fresh scenarios across all cells; one equipment component changes at a time."
+}

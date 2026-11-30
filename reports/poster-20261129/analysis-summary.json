@@ -1,0 +1,298 @@
+{
+  "original_comparison": [
+    {
+      "group": "PPO A 1M",
+      "independent_training_runs": "3",
+      "evaluation_runs": "3",
+      "episodes": "150",
+      "successes": "0",
+      "waves_completed_mean": "1.3066666666666666",
+      "waves_completed_sd": "1.1146897924235841",
+      "success_mean": "0.0",
+      "success_sd": "0.0",
+      "kills_mean": "2.2666666666666666",
+      "kills_sd": "1.9459016761731136",
+      "damage_dealt_mean": "58.160666666666664",
+      "damage_dealt_sd": "46.29757079300525",
+      "damage_taken_mean": "19.32",
+      "damage_taken_sd": "2.667505201494462",
+      "elapsed_seconds_mean": "229.249",
+      "elapsed_seconds_sd": "321.0803385649766"
+    },
+    {
+      "group": "PPO B 1M",
+      "independent_training_runs": "3",
+      "evaluation_runs": "3",
+      "episodes": "150",
+      "successes": "0",
+      "waves_completed_mean": "2.4533333333333336",
+      "waves_completed_sd": "0.23860706890897704",
+      "success_mean": "0.0",
+      "success_sd": "0.0",
+      "kills_mean": "4.966666666666667",
+      "kills_sd": "0.7674199198179139",
+      "damage_dealt_mean": "114.142",
+      "damage_dealt_sd": "14.917962193275585",
+      "damage_taken_mean": "20.897333333333336",
+      "damage_taken_sd": "0.032331615074617535",
+      "elapsed_seconds_mean": "46.48833333333334",
+      "elapsed_seconds_sd": "3.074253296872807"
+    },
+    {
+      "group": "PPO C 1M",
+      "independent_training_runs": "3",
+      "evaluation_runs": "3",
+      "episodes": "150",
+      "successes": "0",
+      "waves_completed_mean": "2.493333333333333",
+      "waves_completed_sd": "0.22120880030716097",
+      "success_mean": "0.0",
+      "success_sd": "0.0",
+      "kills_mean": "5.093333333333334",
+      "kills_sd": "0.5672154205708207",
+      "damage_dealt_mean": "115.79599999999999",
+      "damage_dealt_sd": "12.123573895514461",
+      "damage_taken_mean": "20.916",
+      "damage_taken_sd": "0.02800000000000047",
+      "elapsed_seconds_mean": "47.973",
+      "elapsed_seconds_sd": "2.324092941342921"
+    }
+  ],
+  "final_test": {
+    "batch_plus1M_seed0": {
+      "waves": 4.14,
+      "kills": 11.6,
+      "wins": 16,
+      "episodes": 50
+    },
+    "parent_2M_seed0": {
+      "waves": 2.92,
+      "kills": 6.62,
+      "wins": 0,
+      "episodes": 50
+    },
+    "parent_2M_seed1": {
+      "waves": 2.62,
+      "kills": 5.28,
+      "wins": 0,
+      "episodes": 50
+    },
+    "parent_2M_seed2": {
+      "waves": 2.82,
+      "kills": 6.08,
+      "wins": 0,
+      "episodes": 50
+    },
+    "survival10_4M_seed0": {
+      "waves": 4.16,
+      "kills": 12.08,
+      "wins": 14,
+      "episodes": 50
+    },
+    "survival10_4M_seed1": {
+      "waves": 3.98,
+      "kills": 11.04,
+      "wins": 8,
+      "episodes": 50
+    },
+    "survival10_4M_seed2": {
+      "waves": 3.54,
+      "kills": 9.58,
+      "wins": 2,
+      "episodes": 50
+    }
+  },
+  "training_coverage": [
+    {
+      "condition": "A",
+      "training_seed": 0,
+      "completed_episodes": 5118,
+      "last_completed_step": 1000237
+    },
+    {
+      "condition": "A",
+      "training_seed": 1,
+      "completed_episodes": 5131,
+      "last_completed_step": 1000335
+    },
+    {
+      "condition": "A",
+      "training_seed": 2,
+      "completed_episodes": 748,
+      "last_completed_step": 998380
+    },
+    {
+      "condition": "B",
+      "training_seed": 0,
+      "completed_episodes": 5217,
+      "last_completed_step": 1000298
+    },
+    {
+      "condition": "B",
+      "training_seed": 1,
+      "completed_episodes": 5050,
+      "last_completed_step": 1000245
+    },
+    {
+      "condition": "B",
+      "training_seed": 2,
+      "completed_episodes": 5072,
+      "last_completed_step": 1000390
+    },
+    {
+      "condition": "C",
+      "training_seed": 0,
+      "completed_episodes": 4951,
+      "last_completed_step": 1000233
+    },
+    {
+      "condition": "C",
+      "training_seed": 1,
+      "completed_episodes": 5322,
+      "last_completed_step": 1000283
+    },
+    {
+      "condition": "C",
+      "training_seed": 2,
+      "completed_episodes": 5163,
+      "last_completed_step": 1000443
+    }
+  ],
+  "equipment": [
+    {
+      "profile": "iron_reference",
+      "seed_means": [
+        4.1,
+        4.25,
+        3.85
+      ],
+      "mean": 4.066666666666666,
+      "sd": 0.20207259421636894,
+      "wins": 10,
+      "episodes": 60,
+      "paired_wave_gain_by_seed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kills_mean": 11.466666666666667,
+      "kills_sd": 0.6331139971074189,
+      "successful_completion_seconds": 66.775
+    },
+    {
+      "profile": "wooden_sword",
+      "seed_means": [
+        3.35,
+        3.25,
+        3.25
+      ],
+      "mean": 3.283333333333333,
+      "sd": 0.05773502691896263,
+      "wins": 0,
+      "episodes": 60,
+      "paired_wave_gain_by_seed": [
+        -0.75,
+        -1.0,
+        -0.6
+      ],
+      "kills_mean": 8.1,
+      "kills_sd": 0.21794494717703342,
+      "successful_completion_seconds": null
+    },
+    {
+      "profile": "diamond_sword",
+      "seed_means": [
+        4.75,
+        4.45,
+        4.1
+      ],
+      "mean": 4.433333333333334,
+      "sd": 0.32532035493238576,
+      "wins": 27,
+      "episodes": 60,
+      "paired_wave_gain_by_seed": [
+        0.65,
+        0.2,
+        0.25
+      ],
+      "kills_mean": 13.316666666666666,
+      "kills_sd": 0.960902353693305,
+      "successful_completion_seconds": 60.7962962962963
+    },
+    {
+      "profile": "leather_armor",
+      "seed_means": [
+        3.45,
+        3.2,
+        3.2
+      ],
+      "mean": 3.2833333333333337,
+      "sd": 0.14433756729740643,
+      "wins": 0,
+      "episodes": 60,
+      "paired_wave_gain_by_seed": [
+        -0.65,
+        -1.05,
+        -0.65
+      ],
+      "kills_mean": 8.2,
+      "kills_sd": 0.7365459931328122,
+      "successful_completion_seconds": null
+    },
+    {
+      "profile": "diamond_armor",
+      "seed_means": [
+        5.0,
+        5.0,
+        4.85
+      ],
+      "mean": 4.95,
+      "sd": 0.08660254037844407,
+      "wins": 57,
+      "episodes": 60,
+      "paired_wave_gain_by_seed": [
+        0.9,
+        0.75,
+        1.0
+      ],
+      "kills_mean": 14.883333333333333,
+      "kills_sd": 0.2020725942163688,
+      "successful_completion_seconds": 68.88684210526316
+    }
+  ],
+  "curve_method": "Nonoverlapping 50k-decision bins of completed training episodes; average within each seed, then equal-weight mean +/- sample SD across three seeds. Curriculum changes task difficulty; these are not held-out learning curves.",
+  "inputs": {
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed0/logs-20261120-221238/env0.monitor.csv": "ee5ea6f6374f9e9813e3bd78532d5c6e72af8cff1fb9875f33993df455d41f25",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed1/logs-20261120-183204/env0.monitor.csv": "c87dd77ec9f74f6aa946b83db98d2d4f507a73b984951ce198984827cf64ebad",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed2/logs-20261121-032537/env0.monitor.csv": "5306b6b21dc47d204557700371453ac4e9b0d12c616eae8bce7aff93b78656f8",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed0/logs-20261120-234044/env0.monitor.csv": "2556ec06c63c20d42b279f0ac0e46832dbba5ec1a329c8cc3f7affc1fd5b4bc3",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed1/logs-20261120-132437/env0.monitor.csv": "7cc816b2b929fdc35692fcf024b37b9bcc26789e2d044eb33dd786edf965c392",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed2/logs-20261121-045235/env0.monitor.csv": "e224302ce4d9171ea800b31d7087af482d329fd502d3a65185dbfa27d2df83d6",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed0/logs-20261121-012705/env0.monitor.csv": "0bae6fc030a7845be2251e55a0255148721eda2e55a4e4eed1fd759efc5d1e27",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed1/logs-20261120-201837/env0.monitor.csv": "8e748bf552bd78d53d98f9dc8f63c1903e4fa1d5872174feb20a1de382c6b1d1",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed2/logs-20261121-061417/env0.monitor.csv": "864fb7985d0598159dce51e2dc7405f3a8bf05089be90eea4ac3295065b56771",
+    "reports/study-20261121/summary.csv": "932d8f2c8d173ebf0ee5dcd19aa562d7f4c57539c7acfd2b74bbb5cbcd51c47c",
+    "reports/final-study-20261122/batch_plus1M_seed0.csv": "a4126269152f4c30d54603374bdcf328a003d723c928a744e6137f11f44b7073",
+    "reports/final-study-20261122/parent_2M_seed0.csv": "203813adcbd1d542316f8be3c91d7fb3176b882c9e929efbc98235873fc2b12e",
+    "reports/final-study-20261122/parent_2M_seed1.csv": "1d62d83c2d00a86c935b7370d86c1399eeb097a921dbc37e587e2cd49f068809",
+    "reports/final-study-20261122/parent_2M_seed2.csv": "5edf18ee6bc42a97cf4edab9cc88083604f3b82390ca55ebee6515463dc97951",
+    "reports/final-study-20261122/survival10_4M_seed0.csv": "66bce6038ce0ae30b675481f2ca78972b50e9e82a78a955bb63563f822d950fd",
+    "reports/final-study-20261122/survival10_4M_seed1.csv": "85fea6e281f55c95f5a60b07afe36cf715df3b9fef243e3a2e84c668851bd32a",
+    "reports/final-study-20261122/survival10_4M_seed2.csv": "4a2cf6415013b2e513c29ee8817f37fea6de6612c6486d3f1c542c0d792a6015",
+    "reports/poster-20261129/equipment/iron_reference_seed0.csv": "02fd63da13db123a843faa1340e0042c38cb1749940bbe760de680d615fb9eb7",
+    "reports/poster-20261129/equipment/iron_reference_seed1.csv": "8e643dea801f5961204572d7ca201bdae3fda0cbce1c86e2de4a684d8ba211e6",
+    "reports/poster-20261129/equipment/iron_reference_seed2.csv": "1fe57c966bf2d993c719e175e6464ba5cc0ac92660304fed579a1650b5e0b8bc",
+    "reports/poster-20261129/equipment/wooden_sword_seed0.csv": "867e40d7b9c32637583319dd07e7804532f8ad349397ac0ffb57e343bfee7967",
+    "reports/poster-20261129/equipment/wooden_sword_seed1.csv": "e9d50c07eaf6b7075f2be2e097bb49f335d292ef65ae39fa05c55ad56bf381bc",
+    "reports/poster-20261129/equipment/wooden_sword_seed2.csv": "52da1488b1a755110e4a80699deb503c9cf384c34ad42781573029163242c95f",
+    "reports/poster-20261129/equipment/diamond_sword_seed0.csv": "dcc31c7e06d240c9dcdf80538f10c35223ecd557ef1e67e5241fc1aabb55d7db",
+    "reports/poster-20261129/equipment/diamond_sword_seed1.csv": "b98e462b3be26b0144d4aed68d239db73d3e4ce7ca9e66e0c5d472a14d71038e",
+    "reports/poster-20261129/equipment/diamond_sword_seed2.csv": "3c2b32d54263073652c2c7a575c2b5aa80ff242f104b05b7456ff8b03965a456",
+    "reports/poster-20261129/equipment/leather_armor_seed0.csv": "10649888ea58710704ac6573004b1ab70dfb8b9532d89ebc6fe8e0a3f8279150",
+    "reports/poster-20261129/equipment/leather_armor_seed1.csv": "5e4d75200a3177d69404b4ba1619ea231e4fe43c831edde8f86782ecc44cbad7",
+    "reports/poster-20261129/equipment/leather_armor_seed2.csv": "b15debd62bcf6d227dc0e4cde5d3819554581b20a5eec1a878aa4bb234a9fdf7",
+    "reports/poster-20261129/equipment/diamond_armor_seed0.csv": "ff850ff17dad9529aca0c1acc20d62d4c8030287d6a999f7e7c69ba13001f7f3",
+    "reports/poster-20261129/equipment/diamond_armor_seed1.csv": "0904081d998a87d597b49b648dd871040ae7a3802970ad2d236980ebb3a4b925",
+    "reports/poster-20261129/equipment/diamond_armor_seed2.csv": "fae70edff4ec8dfe5fea1acc5289f20b25ab9550a7a5f7aa8a4c8ff3fcc37965"
+  }
+}

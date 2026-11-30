@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "wall_seconds": 1268.515999999945,
+  "command": [
+    "C:\\Users\\Admin\\Documents\\Codex\\cs557-env\\python.exe",
+    "-m",
+    "combat_rl.equipment_eval",
+    "--checkpoint-root",
+    "reports/meeting-20261125/checkpoints",
+    "--output",
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\outputs\\cs557-equipment-20261129\\results"
+  ],
+  "remaining_descendant_pids": [
+    7368,
+    31988,
+    29660
+  ],
+  "supervisor_errors": []
+}

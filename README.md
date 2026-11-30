@@ -3,6 +3,12 @@
 CS557 project: a small PPO agent learns combat in a controlled CraftGround arena.
 This is an implementation of the midterm plan, with the agreed smaller action set.
 
+**A1 research poster and closeout, November 29:** [Poster PDF and evidence](reports/poster-20261129/README.md),
+[original-plan audit](reports/poster-20261129/PLAN_AUDIT.md), and a prepared
+[short human benchmark](reports/poster-20261129/HUMAN_SESSION.md). The packet adds
+learning curves, successful-completion times and frozen-policy equipment transfer.
+Human performance data are still pending; the poster labels that gap explicitly.
+
 **Collaborator meeting, November 25:** [Start here](reports/meeting-20261125/README.md)
 for the plain-English [project walkthrough](reports/meeting-20261125/PROJECT_WALKTHROUGH.md),
 [printable PDF](reports/meeting-20261125/PROJECT_WALKTHROUGH.pdf), four full demo videos,

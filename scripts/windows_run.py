@@ -18,6 +18,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.queue_optimization_windows import write_json
 
 
+def original_processes_alive(processes):
+    """is_running checks creation identity, unlike waiting on a bare reused PID."""
+    alive = []
+    for process in processes:
+        try:
+            if process.is_running():
+                alive.append(process)
+        except psutil.NoSuchProcess:
+            pass
+    return alive
+
+
 def supervise(command, env, log_path, timeout):
     """Always persist observed child/cleanup outcomes, including supervisor errors."""
     started, known, errors = time.monotonic(), {}, []
@@ -30,6 +42,8 @@ def supervise(command, env, log_path, timeout):
             while process.poll() is None:
                 for parent in [root, *list(known.values())]:
                     try:
+                        if not parent.is_running():
+                            continue
                         for child in parent.children(recursive=True):
                             known[(child.pid, child.create_time())] = child
                     except psutil.NoSuchProcess:
@@ -60,7 +74,12 @@ def supervise(command, env, log_path, timeout):
                 except Exception as error:
                     errors.append(repr(error))
             try:
-                _, alive = psutil.wait_procs(list(known.values()), timeout=10)
+                # A long queue can outlive descendants and see their numeric PIDs
+                # reused by unrelated applications. Never wait on or report those
+                # applications as surviving descendants of this job.
+                waiting = original_processes_alive(known.values())
+                _, alive = psutil.wait_procs(waiting, timeout=10)
+                alive = original_processes_alive(alive)
             except Exception as error:
                 errors.append(repr(error))
                 alive = list(known.values())  # Unknown cleanup cannot be called clean.
