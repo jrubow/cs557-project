@@ -1,7 +1,7 @@
 {
   "created_utc": "2026-11-30T04:28:49.363183+00:00",
   "page_mm": [
-    594.0001666666666,
+    594.0001666666667,
     840.9999972222221
   ],
   "pages": 1,
@@ -13,17 +13,12 @@
     },
     {
       "resource": "/F1-1",
-      "name": "/GVIKQY+DejaVuSans",
+      "name": "/CBVXBE+DejaVuSans",
       "embedded": true
     },
     {
       "resource": "/F1-2",
-      "name": "/LOPQNE+DejaVuSans",
-      "embedded": true
-    },
-    {
-      "resource": "/F1-3",
-      "name": "/EZBLEE+DejaVuSans",
+      "name": "/BPVRWR+DejaVuSans",
       "embedded": true
     },
     {
@@ -47,7 +42,7 @@
     "passed": 94,
     "skipped": 0
   },
-  "visual_qa": "Final full page rendered at 2400 pixels; inspected for alignment, clipping, legibility and chart/caption placement.",
+  "visual_qa": "November 30 revision rendered at 2400 pixels and visually inspected: readable charts, reward explanation, endless showcase, reserved human table, no clipping or overlap; one-page A1 size and embedded visible text fonts verified.",
   "human_data": "Pending; preparation and interface tests only",
   "equipment_episodes": 300,
   "equipment_cleanup": "Original supervisor receipt is not clean; independent postflight found no project runtime. See both receipts and README. PID-reuse guard was fixed afterward.",
@@ -55,8 +50,8 @@
     "combat_rl/human.py": "ea5770b8afb471c426c02f64e812aac4dd83395385eeef6978c48ad65a831ef5",
     "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
     "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
-    "scripts/analyze_poster.py": "65622c4f65da86fe7e9dc67e572ddc17a4e6bbe590259bb5e3b615b03e8447b9",
-    "scripts/build_a1_poster.py": "f56c8df61ce2692a3a214ece1f311ddbaee1c97f2e17898b06f05599ed308395",
+    "scripts/analyze_poster.py": "d04e6388a1f9cd345ab3bc7adebabce7ec7869f75586f6d6203b3f6c7c7e34ca",
+    "scripts/build_a1_poster.py": "8910be1bd51c2b99fd85c2155e7cc72c81b16ced3e9bb97dc0715c9511fdafae",
     "scripts/start_human_session.ps1": "ada07984cb312780c3f6b25948f807b1d7a56d8b8bed1f95f8f8201e693db7e2",
     "scripts/windows_run.py": "7e4addb82800cf7d15ee0fae23094e5875a99486cc64fbb8b7faa1384b10223a",
     "tests/test_equipment_eval.py": "73df35d32c43839a9fb4c50d4b560775c35de6353f2711dceb6c55cc9538e835",
@@ -85,8 +80,8 @@
       "sha256": "c4b9b08c4a58fe1ec3ae9bfd6d636471dd5c0d623695738a0891d4daa08f80db"
     },
     "CS557_A1_Research_Poster.pdf": {
-      "bytes": 231947,
-      "sha256": "f34bec05ad2d51ce08660a1293d3fab179e3658c47f26d175300b180f9cea49a"
+      "bytes": 277187,
+      "sha256": "a4f9c746e4f10ecf5888486650318359814c83f368dcab90c7f4608cac8265ef"
     },
     "equipment/diamond_armor_seed0.csv": {
       "bytes": 2197,
@@ -233,36 +228,36 @@
       "sha256": "ef99da15e249d6296f8f0e7d81b72f14b1f7c38f3f7a6365065028a8f1ec744f"
     },
     "figures/abc-test.pdf": {
-      "bytes": 17454,
-      "sha256": "f8a08bba8c2be4c05fb7fbf441083e4d60cbade8f1e6ca35c1cdacd6039ce4ee"
+      "bytes": 18399,
+      "sha256": "5440d5154628fd70895bdcfe14770d6df25c866f07d198bac283dc5f4e3fa9e4"
     },
     "figures/abc-test.png": {
-      "bytes": 60304,
-      "sha256": "37b15356938b9b3de3a579ee7edc35a887acc25379797a57e0e6d12ca6ef67ec"
+      "bytes": 57228,
+      "sha256": "09a0c1c57664d1d0e47f25ee8b986330d43ebd377f4fa96f3fd7fe93abfcfc63"
     },
     "figures/equipment-transfer.pdf": {
       "bytes": 14330,
-      "sha256": "b3c789c3e50a8941819d5d0d901fa717a6cc75d84552f9bc0dcd9db8469b3ba3"
+      "sha256": "074c25a6f9d9607308f692a8e5d6c3a628576b5a1224ffe5f6ed04e9c7ffd950"
     },
     "figures/equipment-transfer.png": {
       "bytes": 68066,
       "sha256": "f43b1d5c43fa31f1531d9dbab4a3f12d428a39c72f34b6784f886b1079130c66"
     },
     "figures/learning-curves.pdf": {
-      "bytes": 13128,
-      "sha256": "bbe916337ec5793ecf9058fd80a9a7545a74e8906b56a8145bcc25f6def60f2f"
+      "bytes": 13116,
+      "sha256": "e27bc0b27273b2f0c2b1d0a5aae2fa225ad721a26e138e5118169285fbab5ea5"
     },
     "figures/learning-curves.png": {
-      "bytes": 92855,
-      "sha256": "e7d38fadc283bb73b0b3cc986d6e1192717d3c5dc55bcf73a75d3c40a851d489"
+      "bytes": 79532,
+      "sha256": "a18b8db578c4ee38d8076bc722016a08c1c579e9cfd10a8b3a267f721db5cf65"
     },
     "figures/reserved-test.pdf": {
-      "bytes": 12465,
-      "sha256": "d2762921aa3d606125ca6bb9fdd6e17ec663710167b037143683fc7a1ce73e51"
+      "bytes": 12894,
+      "sha256": "06f92b962d4b0d6e0a39da1c5a73d9afca4e2fe18621193bd0be71e53dc920fc"
     },
     "figures/reserved-test.png": {
-      "bytes": 61185,
-      "sha256": "0e87f68e7588e54f5abaa994a5f60632bab9809380afcba02107b8c78a9c8e4a"
+      "bytes": 57088,
+      "sha256": "4817e4a380248841a91ceb7479536e1c63a69500a0093a0378ee6b264fcffed6"
     },
     "HUMAN_SESSION.md": {
       "bytes": 4016,
@@ -281,12 +276,12 @@
       "sha256": "4d6623f4cbcf2abad0857fb311d4a4aa3001f4b9b0a1851bbd58855c78f64402"
     },
     "poster-preview.png": {
-      "bytes": 718455,
-      "sha256": "09171cc545cf9d9ebad924e632dc52ed5381734bcf9a1c326c62d8b2da4e6273"
+      "bytes": 740657,
+      "sha256": "2645ed2a0b179042329d04241b133d37febe342701e36f9e612e1b600d8c20bb"
     },
     "README.md": {
-      "bytes": 6886,
-      "sha256": "5df88c0d6f6e8737b95cbf2637fa9e88cc9aea91bb714127b2675f18793c60f1"
+      "bytes": 7363,
+      "sha256": "9907505e6ae8461f20980f211e4d6c3e0975e7101c9c41eb063b6ab864bd7598"
     }
   },
   "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes",
@@ -329,5 +324,28 @@
       "reports/poster-20261129/layout-check.json"
     ],
     "note": "No unique evaluation results, checkpoints, training logs, behavior traces or human-session files were removed."
+  },
+  "updated_utc": "2026-11-30T18:51:10.974430+00:00",
+  "poster_revision": {
+    "date": "2026-11-30",
+    "branch": "submission-ready",
+    "changes": [
+      "Removed redundant 15-kill win statement and the header tagline.",
+      "Simplified wording and gave the actual original A/B/C reward values.",
+      "Added endless batch showcase, fresh evaluation averages and the 300-game-second cap.",
+      "Reserved a human/agent comparison table with all results explicitly pending.",
+      "Used a compact equipment table and clearer chart labels to make space.",
+      "Linked the video and repository to submission-ready; kept removed SVG and diagnostic outputs out of default builds."
+    ],
+    "numeric_analysis_unchanged_from_commit": "ff410aebea50d9fc354d52790df37fc6e7534752",
+    "analysis_input_hashes_verified": 32,
+    "additional_input_sha256_exact_bytes": {
+      "configs/comparison.json": "4d58be3bd64dd465bee8bbd3a4dc16c10e41c1c77a8d076fe1cc18560a317106",
+      "reports/final-study-20261122/batch-evidence.json": "e2e3a9cdb4227d5b53ba5014d4efabce2cce2e20b213a097cc2c24613e480764",
+      "reports/meeting-20261125/media/batch-42-kills.episode.json": "1a87cf3f032a07faf63b38218405d3d0d416050d2eaa629622f8d55cdd2802b9",
+      "reports/meeting-20261125/media/batch-42-kills.jpg": "4a6379c1e5fc7ffe7fd3a2d956c699b981c68cd51e461cc39ae02357f95c7f29"
+    },
+    "validation": "Offline figure and poster rebuild, full-page visual review, PDF text/size/font/link checks, Python syntax checks. Existing unit_tests entry is the prior 94-test run; runtime code was unchanged and those tests were not rerun for this presentation-only revision.",
+    "human_results": "Pending; no human or matched-agent scores have been invented."
   }
 }

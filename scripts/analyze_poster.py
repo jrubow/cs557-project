@@ -32,10 +32,8 @@ def style(ax):
 
 
 def save(fig, name):
-    for ext in ("png", "pdf", "svg"):
+    for ext in ("png", "pdf"):
         fig.savefig(OUT / "figures" / f"{name}.{ext}", dpi=180, facecolor="white")
-    svg=OUT / "figures" / f"{name}.svg"
-    svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines())+"\n",encoding="utf-8",newline="\n")
     plt.close(fig)
 
 
@@ -66,7 +64,7 @@ def main():
                                      kills=statistics.mean(float(r["kills"]) for r in chosen)))
     with (OUT / "learning-curve-bins.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=learning[0]); writer.writeheader(); writer.writerows(learning)
-    fig, ax = plt.subplots(figsize=(10, 4.9), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 3.8), layout="constrained")
     for condition, color in zip("ABC", COLORS):
         vals = np.array([[r["waves"] for r in learning if r["condition"] == condition and r["training_seed"] == seed] for seed in range(3)])
         x = np.arange(50000, 1000001, 50000)/1e6
@@ -82,7 +80,7 @@ def main():
     inputs.append(summary_path)
     original = read_csv(summary_path)
     abc = original[:3]
-    fig, ax = plt.subplots(figsize=(10, 4.9), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
     ax.bar(range(3), [float(r["waves_completed_mean"]) for r in abc], yerr=[float(r["waves_completed_sd"]) for r in abc],
            color=COLORS, width=.55, capsize=8, error_kw={"linewidth": 2})
     for i, r in enumerate(abc):
@@ -90,7 +88,7 @@ def main():
                 f"{float(r['waves_completed_mean']):.2f}", ha="center", fontweight="bold", fontsize=23)
     ax.axhline(2.54, color="#66717C", linestyle="--", linewidth=1.5, label="Scripted full: 2.54")
     ax.legend(frameon=False,loc="upper right",fontsize=16)
-    ax.set(xticks=range(3), xticklabels=["A\nOutcome / full", "B\nShaped / full", "C\nShaped / restricted"],
+    ax.set(xticks=range(3), xticklabels=["A\nKills + waves", "B\nAdds damage feedback", "C\nAlso limits view"],
            ylabel="Waves completed (of 5)", ylim=(0, 5), xlim=(-.5, 2.5))
     style(ax); save(fig, "abc-test")
 
@@ -113,15 +111,15 @@ def main():
         caveat="Unequal success subsets: completion speed is descriptive, not an unbiased speed comparison. Original 1M/2M test had no successes, so successful-completion time is undefined."))
     with (OUT / "completion-times.csv").open("w", newline="") as stream:
         writer=csv.DictWriter(stream, fieldnames=completion[0]); writer.writeheader(); writer.writerows(completion)
-    fig, ax = plt.subplots(figsize=(10, 4.9), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 4.0), layout="constrained")
     x = np.arange(3)
     parent=[final[f"parent_2M_seed{i}"]["waves"] for i in x]
     survival=[final[f"survival10_4M_seed{i}"]["waves"] for i in x]
-    ax.bar(x-.17, parent, .32, label="C parent (2M)", color="#9CAAB3")
-    ax.bar(x+.17, survival, .32, label="Survival recipe (4M)", color="#448748")
+    ax.bar(x-.17, parent, .32, label="Before: 2M decisions", color="#9CAAB3")
+    ax.bar(x+.17, survival, .32, label="After: 4M decisions", color="#448748")
     for i in x:
         ax.text(i+.17, survival[i]+.1, f"{final[f'survival10_4M_seed{i}']['wins']}/50 wins", ha="center", fontsize=16)
-    ax.set(xticks=x, xticklabels=["Seed 0", "Seed 1", "Seed 2"], ylabel="Waves completed (of 5)", ylim=(0, 5.1))
+    ax.set(xticks=x, xticklabels=["Run 1", "Run 2", "Run 3"], ylabel="Waves completed (of 5)", ylim=(0, 5.1))
     ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=16); style(ax); save(fig, "reserved-test")
 
     transfer = None

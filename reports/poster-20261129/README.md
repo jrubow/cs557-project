@@ -38,7 +38,9 @@ The poster builder uses Windows Arial fonts. The build used NumPy 2.4.6, Matplot
 
 `scripts/build_a1_poster.py` checks text-box heights and exact page dimensions are checked after rendering. `analysis-summary.json` records hashes of numeric inputs; `MANIFEST.json` records the final packet hashes and validation. The original scientific results remain unchanged. On `submission-ready`, duplicate meeting exports, redundant viewing assets, SVG figure exports and the layout diagnostic were omitted; the complete historical packets remain on `codex/windows-validation`.
 
-The authoring scripts can regenerate the omitted SVG exports and layout diagnostic. They are not required to view the poster or reproduce its numerical analysis. The current PDF is unchanged by this file cleanup.
+The submission build exports PNG/PDF figures without recreating the removed SVGs. An optional layout diagnostic can be written outside the packet with `scripts/build_a1_poster.py --layout-report <path>`. Neither is required to view the poster or reproduce its numerical analysis.
+
+The November 30 poster revision simplifies the language, explains the actual reward values, adds the endless batch showcase and its separate fresh-check average, and reserves a table for matched human/agent results. Human scores remain pending. The equipment results now use a compact table; the full equipment chart is still available in `figures/`. Poster links and the QR code point to `submission-ready`.
 
 The packet's `.gitattributes` preserves its exact file bytes, including CSV newlines. Manifest hashes of repository source code normalize CRLF to LF for cross-platform checkouts; the equipment protocol separately retains the raw hashes of files actually used on this Windows PC.
 
