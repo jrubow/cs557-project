@@ -3,6 +3,10 @@
 CS557 project: a small PPO agent learns combat in a controlled CraftGround arena.
 This is an implementation of the midterm plan, with the agreed smaller action set.
 
+**Windows collaborator playtest:** [arena package and instructions](playtest/README.md)
+for playing the same endless-batch task in normal Minecraft Java Edition 1.21,
+recording an attempt, and exporting the result.
+
 **A1 research poster and closeout, updated November 30:** [Poster PDF and evidence](reports/poster-20261129/README.md),
 [original-plan audit](reports/poster-20261129/PLAN_AUDIT.md), and the completed
 [human-vs-agent comparison with both videos](reports/poster-20261129/human-comparison/README.md).

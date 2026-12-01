@@ -1,0 +1,91 @@
+CS557: PLAY THE ENDLESS ARENA
+
+You play normal Minecraft with your keyboard and mouse. This package supplies
+the arena and scoring. It does not include Minecraft or require the RL code.
+
+WHAT YOU NEED
+Windows, Minecraft JAVA Edition with a working login, and a screen recorder.
+Use release 1.21 exactly, not Bedrock and not a newer 1.21.x release.
+No Python, CUDA, Fabric, training software, or administrator access is needed.
+
+1. INSTALL THE ARENA
+Extract this ZIP fully to a local folder. Do not run tools inside the ZIP.
+Close Minecraft, then double-click Install.cmd. It adds a fresh world to your
+normal .minecraft/saves folder. It refuses to overwrite an existing arena.
+If you use a custom game directory, enter that directory when prompted.
+
+In Minecraft Launcher: Java Edition > Installations > New installation.
+Choose release 1.21. Use the same game directory printed by the installer
+(the default is %APPDATA%\.minecraft). Launch that installation.
+In Singleplayer, open "CS557 COLLABORATOR - Endless".
+The empty arena is safe to inspect. Combat has not started yet.
+
+2. CHECK THE RECORDING BEFORE YOUR ATTEMPT
+Use windowed Minecraft (F11 toggles fullscreen). Set the normal in-game
+brightness slider to Bright. Keep the arena rules, time, and equipment as set.
+Use normal controls; set your mouse sensitivity before the attempt.
+
+Windows Game Bar can record the game: press Win+G to open Capture, or use
+Win+Alt+R to start/stop recording. Turn the microphone off unless you want it.
+In Windows Settings > Gaming > Captures, make sure the maximum recording
+length is at least 10 minutes. This leaves room for setup and a slower PC.
+
+Record 10-15 seconds while looking around the empty arena, including a dark
+corner. Stop, open the saved clip, and confirm it shows moving game footage,
+not a black/frozen window. Game Bar normally saves to Videos\Captures.
+This is a recording check, not a practice combat attempt.
+If Game Bar is unavailable or the test clip is bad, stop setup and contact
+the organizer. OBS Game Capture is another option; test that before playing.
+Do not use a "record the last 30 seconds" shortcut for the scored attempt.
+
+3. PLAY ONE SCORED ATTEMPT
+Start a NEW continuous recording. Confirm the recording timer is running.
+Open Minecraft chat and enter:
+
+    /function cs557:arm
+
+Then enter:
+
+    /trigger cs_start
+
+Close chat. You have five seconds before combat starts.
+Three zombies spawn. When all three die, another three spawn immediately.
+You have an iron sword, iron armor, 20 health, no healing, and no hunger loss.
+Play normally. Do not pause, change difficulty, use commands, or change gear.
+There is no practice or retry for this scored comparison. Report technical
+problems honestly; an interrupted attempt is not automatically a fresh try.
+
+"Endless" means repeated batches, with the same five-minute game-time cap
+as the existing comparison. The run ends at death or at that cap.
+The target agent showcase killed 42 zombies. It was the best of three agent
+recordings; your single attempt is another demonstration, not a skill ranking.
+
+4. SAVE AND SEND YOUR RESULT
+At the end, keep the recording running for 10 seconds so it includes the
+CS557_RESULT line with kills, batches, and ticks. Then stop recording.
+Save and Quit to Title (respawn first if necessary). Do not reopen the arena,
+start a second attempt, or restart Minecraft before collecting the result.
+
+Double-click Collect-Results.cmd. Select the FULL scored-attempt recording,
+not the short recording check. It creates a ZIP in this package's results
+folder containing the video, score, relevant event lines, and saved counters.
+Send that ZIP to the organizer. Keep your original video until it is reviewed.
+If export fails, keep the video and the world; do not replay to fix the export.
+
+Tell the organizer your Minecraft experience and whether anything went wrong.
+The package calls you P02; your in-game name may still appear in the video.
+Nothing is uploaded automatically.
+
+SOURCES / TROUBLESHOOTING
+Minecraft 1.21 (the arena's data pack format is 48):
+https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21
+Microsoft's Game Bar recording instructions (Win+Alt+R):
+https://support.microsoft.com/en-us/accessibility/windows/use-a-screen-reader-to-record-your-screen-with-xbox-game-bar
+OBS Game Capture guide:
+https://obsproject.com/kb/game-capture-setup-guide
+
+If Minecraft says the world is incompatible, do not upgrade it. Check that
+you launched Java release 1.21. If commands say "Unknown function", stop and
+send the error to the organizer. Do not switch the world to safe mode.
+If the videos are dark but readable, keep the original; the organizer can
+brighten a viewing copy afterward without changing the gameplay.

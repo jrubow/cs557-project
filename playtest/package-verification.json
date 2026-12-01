@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "archive_bytes": 123008,
+  "archive_sha256": "e4c58f87db2628e40749b5b8e753769697cc778c306f67f82b8f5710434b6ce8",
+  "world_files_verified": 218,
+  "native_datapack_files_match_previous": 216,
+  "fresh_world_without_player_or_score_data": true,
+  "spawn_sequence_matches_previous_human": true,
+  "exact_minecraft_version": "1.21",
+  "installer_test": "extracted full archive installed into disposable path with spaces",
+  "powershell_integration_tests": 4,
+  "collaborator_game_and_recording_check": "pending on collaborator PC"
+}
