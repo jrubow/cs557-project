@@ -111,66 +111,67 @@ def main():
     section("02 / TRAINING","How we taught it to fight",M,755)
     para("<b>A:</b> rewards for kills and cleared waves; knows where all zombies are.<br/><b>B:</b> same as A, but also gets feedback from damage.<br/><b>C:</b> same rewards as B, but only gets zombie data in a 100-degree view ahead.",M,840,size=21,leading=27,max_h=108)
     para(f"<b>All three:</b> +{reward['kill']:g} for a kill, +{reward['wave']:g} for clearing a wave, {reward['death']:g} for dying and {reward['time']*20:g} per game second.<br/><b>B and C:</b> also +{reward['damage_dealt']/20:g} per health point of damage dealt and -{reward['damage_taken']/20:g} per health point lost. This gives them feedback before a zombie dies.",M,955,size=21,leading=27,max_h=135)
-    para("We train each version 3 times, from different random starts. Each run gets 1 million training actions and the same difficulty increases. We pick settings before testing on new scenarios.",M,1098,size=20,leading=26,max_h=78)
-    chart("learning-curves",M,1170,330)
+    para("We train each version 3 times from different random starts, with 1 million actions per run. We pick settings before testing on new scenarios.",M,1098,size=20,leading=26,max_h=52)
+    para("<b>Curriculum learning:</b> we start with one wave so the agent can learn basic combat first. At 100k actions, we allow waves 1-3; at 300k, all 5. Dotted lines mark these changes. We test these agents on all 5 waves.",M,1163,size=20,leading=26,max_h=78)
+    chart("learning-curves",M,1255,330)
 
     section("03 / FIRST TEST","Learning from damage helps",RIGHT,425)
-    chart("abc-test",RIGHT,510,285)
-    para("We tried each agent on 50 new scenarios. <b>B and C did about equally well</b>, but none of A, B or C cleared all five waves. Random actions cleared no waves. A hand-coded agent with full zombie data averaged 2.54 waves. The error bars show how much the results changed across 3 training runs.",RIGHT,805,size=21,leading=27,max_h=135)
+    chart("abc-test",RIGHT,510,310)
+    para("We tested each agent on 50 new scenarios. <b>B and C scored similarly</b>; none of A/B/C beat all five waves. Random actions cleared none. Error bars show the spread across 3 training runs.<br/><b>Hand-coded agent:</b> fixed rules, no learning. It uses full zombie data to aim at the nearest zombie, move in or back away, and swing every 0.8 game seconds when close and aligned.",RIGHT,830,size=20,leading=25,max_h=150)
 
-    section("04 / FINAL TEST","More training got us through all five",RIGHT,945)
-    chart("reserved-test",RIGHT,1030,260)
-    para("Next, we trained C for 4 million actions in total. We also tuned how it penalizes damage, how quickly it learns, and how much it values future rewards. All 3 agents improved. We made these changes together, so we can't tell which helped most.",RIGHT,1305,size=20,leading=26,max_h=104)
+    section("04 / FINAL TEST","More training got us through all five",RIGHT,1000)
+    chart("reserved-test",RIGHT,1085,320)
+    para("Next, we trained C for 4 million actions in total. We also tuned how it penalizes damage, how quickly it learns, and how much it values future rewards. All 3 agents improved. We made these changes together, so we can't tell which helped most.",RIGHT,1415,size=20,leading=26,max_h=78)
 
-    section("05 / EQUIPMENT","Does better gear help?",RIGHT,1410)
+    section("05 / EQUIPMENT","Does better gear help?",RIGHT,1505)
     if data["equipment"]:
         r={v["profile"]:v for v in data["equipment"]}
         profiles=[("iron_reference","Iron","reference"),("wooden_sword","Wooden","sword"),
                   ("diamond_sword","Diamond","sword"),("leather_armor","Leather","armor"),
                   ("diamond_armor","Diamond","armor")]
-        rect(RIGHT,1495,CW,114,"#F0F4F4")
+        rect(RIGHT,1590,CW,104,"#F0F4F4")
         for index,(key,first,second) in enumerate(profiles):
             left=RIGHT+index*CW/5
-            centered(first,left,1508,CW/5,size=20)
-            centered(second,left,1533,CW/5,size=20)
-            centered(f"{r[key]['wins']}/60",left,1568,CW/5,size=29,bold=True,color=GREEN)
-    para("We ablate the equipment by swapping one item and keeping the rest iron. The agents get no extra training. Numbers are wins out of 60 tests: 20 new scenarios for each of 3 agents.",RIGHT,1622,size=19,leading=24,max_h=72,color=MUTED)
+            centered(first,left,1603,CW/5,size=20)
+            centered(second,left,1628,CW/5,size=20)
+            centered(f"{r[key]['wins']}/60",left,1660,CW/5,size=29,bold=True,color=GREEN)
+    para("We ablate the equipment by swapping one item and keeping the rest iron. The agents get no extra training. Numbers are wins out of 60 tests: 20 new scenarios for each of 3 agents.",RIGHT,1707,size=19,leading=24,max_h=72,color=MUTED)
 
-    section("06 / ENDLESS RUN","What if the zombies keep coming?",M,1550)
-    para("Here, we keep sending in groups of 3 zombies. A new group only spawns when all 3 are dead. There is no healing and no last wave. The run ends when the agent dies or reaches 300 game seconds.",M,1635,size=20,leading=26,max_h=78)
-    image_top=1735; image_width=280; image_height=image_width*506/640
+    section("06 / ENDLESS RUN","What if the zombies keep coming?",M,1630)
+    para("Here, we keep sending in groups of 3 zombies. A new group only spawns when all 3 are dead. There is no healing and no last wave. The run ends when the agent dies or reaches 300 game seconds.",M,1715,size=20,leading=26,max_h=78)
+    image_top=1815; image_width=280; image_height=image_width*506/640
     c.drawImage(str(ROOT/"reports/meeting-20261125/media/batch-42-kills.jpg"),M,H-image_top-image_height,width=image_width,height=image_height)
     video_url="https://github.com/jrubow/cs557-project/blob/submission-ready/reports/meeting-20261125/media/batch-42-kills.mp4?raw=true"
     c.linkURL(video_url,(M,H-image_top-image_height,M+image_width,H-image_top),relative=0)
-    text(f"{showcase['kills']} kills in one run",M+305,1735,30,True,GREEN)
-    para(f"It cleared {showcase['batches_completed']} groups in {showcase['elapsed_seconds']:.2f} game seconds before dying. This was the best of 3 recorded runs, which scored 12, 24 and 42 kills.",M+305,1780,CW-305,size=20,leading=26,max_h=104)
-    para(f"<b>In 20 new tests,</b> batch training raised average kills from {confirmation['parent']['mean_kills']:.1f} to {confirmation['selected']['mean_kills']:.1f}. That was an improvement, but less than the 2 extra kills we were looking for.",M+305,1900,CW-305,size=20,leading=26,max_h=130)
+    text(f"{showcase['kills']} kills in one run",M+305,1815,30,True,GREEN)
+    para(f"It cleared {showcase['batches_completed']} groups in {showcase['elapsed_seconds']:.2f} game seconds before dying. This was the best of 3 recorded runs, which scored 12, 24 and 42 kills.",M+305,1860,CW-305,size=20,leading=26,max_h=104)
+    para(f"<b>In 20 new tests,</b> batch training raised average kills from {confirmation['parent']['mean_kills']:.1f} to {confirmation['selected']['mean_kills']:.1f}. That was an improvement, but less than the 2 extra kills we were looking for.",M+305,1980,CW-305,size=20,leading=26,max_h=130)
 
-    section("07 / HUMAN COMPARISON","How did it compare with a person?",RIGHT,1720)
-    para("We asked an experienced Minecraft player to try the same endless mode once, using normal keyboard and mouse controls.",RIGHT,1805,size=20,leading=25,max_h=50)
-    text("ENDLESS MODE",RIGHT,1870,18,True,GREEN)
+    section("07 / HUMAN COMPARISON","How did it compare with a person?",RIGHT,1800)
+    para("One experienced player tried the same endless mode once, using normal controls.",RIGHT,1885,size=20,leading=25,max_h=25)
+    text("ENDLESS MODE",RIGHT,1925,18,True,GREEN)
     col_x=RIGHT+CW*.48; col_width=CW*.26
-    centered("Human",col_x,1870,col_width,size=19,bold=True)
-    centered("Agent",col_x+col_width,1870,col_width,size=19,bold=True)
+    centered("Human",col_x,1925,col_width,size=19,bold=True)
+    centered("Agent",col_x+col_width,1925,col_width,size=19,bold=True)
     c.linkURL("https://github.com/jrubow/cs557-project/blob/submission-ready/reports/poster-20261129/human-comparison/human-42-kills.mp4?raw=true",
-              (col_x,H-1890,col_x+col_width,H-1868),relative=0)
-    c.linkURL(video_url,(col_x+col_width,H-1890,col_x+2*col_width,H-1868),relative=0)
+              (col_x,H-1945,col_x+col_width,H-1923),relative=0)
+    c.linkURL(video_url,(col_x+col_width,H-1945,col_x+2*col_width,H-1923),relative=0)
     human_values=(str(human["kills"]),str(human["batches_completed"]),f"{human['elapsed_game_seconds']:.2f} s")
     showcase_values=(str(showcase["kills"]),str(showcase["batches_completed"]),f"{showcase['elapsed_seconds']:.2f} s")
     for index,label in enumerate(("Kills", "Groups cleared", "Time survived")):
-        yy=1898+index*26
+        yy=1953+index*26
         line(RIGHT,yy-5,CW)
         text(label,RIGHT,yy,20)
         centered(human_values[index],col_x,yy,col_width,size=20,bold=True,color=GREEN)
         centered(showcase_values[index],col_x+col_width,yy,col_width,size=20,bold=True,color=GREEN)
-    para("Human: one try, no practice in endless mode. Agent: best of 3 recordings.",RIGHT,1980,size=18,leading=22,max_h=44,color=MUTED)
-    para(f"The agent matched an experienced player's score in this run: both killed {human['kills']} zombies.",RIGHT,2012,size=20,leading=26,max_h=52)
+    para("Human: one try, no practice in endless mode. Agent: best of 3 recordings.",RIGHT,2035,size=18,leading=22,max_h=22,color=MUTED)
+    para(f"The agent matched an experienced player's score in this run: both killed {human['kills']} zombies.",RIGHT,2067,size=20,leading=26,max_h=26)
 
-    section("08 / HARDWARE","What we could train on one PC",M,2080)
-    para(f"We used a <b>{inventory['cpu']['display_name']}</b> ({inventory['cpu']['physical_cores']} cores), <b>{inventory['gpu']['display_name']}</b> ({inventory['gpu']['vram_gib']} GB VRAM) and <b>{inventory['memory']['installed_gib']} GB RAM</b>. PPO trained on the CPU with one Minecraft instance. We kept the network small: two hidden layers of 128 units. The original 1M-action runs took about <b>{hardware['min_wall_hours']:.1f}-{hardware['max_wall_hours']:.1f} hours</b>. This limited how much training and tuning we could fit into the project.",M,2164,size=19,leading=24,max_h=144)
+    section("08 / HARDWARE","What we could train on one PC",M,2110)
+    para(f"We used a <b>{inventory['cpu']['display_name']}</b> ({inventory['cpu']['physical_cores']} cores), <b>{inventory['gpu']['display_name']}</b> ({inventory['gpu']['vram_gib']} GB VRAM) and <b>{inventory['memory']['installed_gib']} GB RAM</b>. PPO trained on the CPU with one Minecraft instance. We kept the network small: two hidden layers of 128 units. The original 1M-action runs took about <b>{hardware['min_wall_hours']:.1f}-{hardware['max_wall_hours']:.1f} hours</b>. This limited how much training and tuning we could fit into the project.",M,2194,size=19,leading=24,max_h=120)
 
-    section("09 / FUTURE WORK","What we'd try next",RIGHT,2080)
-    para("We could use a CNN, a neural network for images, to read the game view and predict the numbers C expects. Training them together could let C play from images alone. We'd also like to add shields for blocking, food that slows movement while eating but restores hunger for healing, and other more complex items. We didn't have the training time or resources to try these.",RIGHT,2164,size=19,leading=24,max_h=144)
+    section("09 / FUTURE WORK","What we'd try next",RIGHT,2110)
+    para("We could use a CNN, a neural network for images, to read the game view and predict the numbers C expects. Training them together could let C play from images alone. We'd also like to add shields for blocking, food that slows movement while eating but restores hunger for healing, and other more complex items. We didn't have the training time or resources to try these.",RIGHT,2194,size=19,leading=24,max_h=120)
 
     # A1 footer requires smaller type but remains readable at print scale.
     # Keep footer above the physical lower edge rather than the body margin.
@@ -186,17 +187,25 @@ def main():
         xx+=tw+28
     c.save(); buffer.seek(0)
     reader=PdfReader(buffer); page=reader.pages[0]
+    figure_boxes=[]
     for path,x,top,width,height in figures:
         fig=PdfReader(path).pages[0]
-        transform=Transformation().scale(width/float(fig.mediabox.width),height/float(fig.mediabox.height)).translate(x,H-top-height)
+        source_width,source_height=float(fig.mediabox.width),float(fig.mediabox.height)
+        scale=min(width/source_width,height/source_height)
+        draw_width,draw_height=source_width*scale,source_height*scale
+        left,draw_top=x+(width-draw_width)/2,top+(height-draw_height)/2
+        transform=Transformation().scale(scale).translate(left,H-draw_top-draw_height)
         page.merge_transformed_page(fig,transform,over=True)
+        figure_boxes.append(dict(name=path.name,x=left,top=draw_top,width=draw_width,height=draw_height,
+                                 source_width=source_width,source_height=source_height,uniform_scale=scale))
     writer=PdfWriter();writer.add_page(page)
     writer.add_metadata({"/Title":"Learning to Survive: Teaching an Agent to Fight Zombies in Minecraft", "/Author":"Yuyang Chen, Josh Rubow, Saket Iyengar, Michael Crothers", "/Subject":"A1 portrait research poster; 594 x 841 mm"})
     name="poster-draft.pdf" if args.draft else "CS557_A1_Research_Poster.pdf"
     with (OUT/name).open("wb") as stream: writer.write(stream)
     if args.layout_report:
         args.layout_report.parent.mkdir(parents=True,exist_ok=True)
-        args.layout_report.write_text(json.dumps(dict(page_mm=[594,841],page_points=[W,H],text_boxes=boxes,vector_figures=[p.name for p,*_ in figures]),indent=2)+"\n")
+        args.layout_report.write_text(json.dumps(dict(page_mm=[594,841],page_points=[W,H],text_boxes=boxes,
+                                                      vector_figures=[p.name for p,*_ in figures],figure_boxes=figure_boxes),indent=2)+"\n")
     print(OUT/name)
 
 

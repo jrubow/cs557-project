@@ -55,6 +55,9 @@ def behavior_milestones(inputs):
     if len(retreat_episodes)!=first_retreat["episodes"] or sum(e["unanswered_retreat_windows"] for e in retreat_episodes)!=first_retreat["retreat_unanswered"]:
         raise ValueError("Retreat milestone does not reproduce episode evidence")
     aim=next(r for r in history if r["name"]=="history-c1000000")
+    crit_rate=100*aim["crit_cues"]/aim["attack_requests"]
+    if not np.isclose(crit_rate,aim["crit_per100"]):
+        raise ValueError("Endpoint crit rate does not match the recorded cue and attack counts")
     events=[
         dict(behavior="critical_hit_cues",checkpoint=first_crit["name"],steps=first_crit["steps"],
              interpretation="Earliest sampled checkpoint with a critical sound cue; not exact learning onset.",
@@ -72,7 +75,14 @@ def behavior_milestones(inputs):
              interpretation="Descriptive 1M endpoint, not the onset of aiming. Alignment uses a geometric band, not an exact entity raycast.",
              aligned_percent=aim["aligned_percent"],episodes=aim["episodes"],attack_requests=aim["attack_requests"],
              reference_steps=first_crit["steps"],reference_aligned_percent=first_crit["aligned_percent"],
-             label=f"1M: better aim\n{aim['aligned_percent']:.0f}% of attacks in aim band")]
+             label=f"1M: better aim\n{aim['aligned_percent']:.0f}% of attacks in aim band"),
+        dict(behavior="critical_hit_frequency",checkpoint=aim["name"],steps=aim["steps"],
+             interpretation="Descriptive 1M endpoint: critical sound cues per attack request, not a verified successful-hit percentage or the exact onset of common behavior.",
+             count=aim["crit_cues"],episodes=aim["episodes"],attack_requests=aim["attack_requests"],
+             cues_per_100_attacks=crit_rate,
+             reference_steps=first_crit["steps"],reference_count=first_crit["crit_cues"],
+             reference_attack_requests=first_crit["attack_requests"],reference_cues_per_100_attacks=first_crit["crit_per100"],
+             label=f"1M: more crits\n{crit_rate:.1f} crit sounds per 100 attacks")]
     result=dict(condition="C",training_seed=0,scenarios=list(range(53000,53010)),events=events,
         caveat="Separate checkpoint replays from one C seed-0 lineage, not all A/B/C runs. Sampled evidence cannot date exact learning onset. Arrow locations align the training-time axis with the C group mean; they do not measure behavior in the plotted training episodes.",
         source_sha256={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
@@ -137,9 +147,16 @@ def main():
         ax.plot(x, mean, color=color, linewidth=3, label=condition)
         ax.fill_between(x, np.maximum(0, mean-sd), mean+sd, color=color, alpha=.13, linewidth=0)
         if condition=="C": c_mean=mean
-    for step in (.1, .3):
-        ax.axvline(step, color="#939DA3", linestyle=":", linewidth=1.5)
-    placements=[((.025,4.45),"left"),((.39,4.45),"left"),((1.015,3.48),"right")]
+    curriculum=model["config"]["environment"]["curriculum"]
+    for index,(step,_) in enumerate(curriculum[1:]):
+        ax.axvline(step/1e6,color="#939DA3",linestyle=":",linewidth=1.5,
+                   label="More waves" if index==0 else "_nolegend_")
+    for index,(start,limit) in enumerate(curriculum):
+        end=curriculum[index+1][0]/1e6 if index+1<len(curriculum) else 1.035
+        label="1 wave" if limit==1 else (f"All {limit} waves" if index+1==len(curriculum) else f"Up to {limit} waves")
+        ax.text((start/1e6+end)/2,4.96,label,ha="center",va="top",fontsize=13.5,color="#52636C",
+                bbox=dict(facecolor="white",edgecolor="none",pad=1.5))
+    placements=[((.025,4.45),"left"),((.39,4.45),"left"),((1.015,3.48),"right"),((.57,.95),"left")]
     for event,(position,align) in zip(milestones["events"],placements):
         step=event["steps"]/1e6
         ax.annotate(event["label"],xy=(step,float(np.interp(step,x,c_mean))),xytext=position,
@@ -147,7 +164,7 @@ def main():
                     bbox=dict(boxstyle="round,pad=.25",fc="white",ec="none",alpha=.95),
                     arrowprops=dict(arrowstyle="->",color="#52636C",lw=1.3,connectionstyle="angle,angleA=0,angleB=90,rad=4"))
     ax.set(xlabel="Training actions (millions)", ylabel="Waves cleared", ylim=(0, 5), xlim=(0, 1.035))
-    ax.legend(ncol=3, frameon=False, loc="upper left",bbox_to_anchor=(0,1.13),fontsize=16)
+    ax.legend(ncol=4, frameon=False, loc="upper left",bbox_to_anchor=(0,1.13),fontsize=16)
     style(ax); save(fig, "learning-curves")
     if args.learning_only:
         summary=json.loads((OUT/"analysis-summary.json").read_text())
@@ -162,15 +179,20 @@ def main():
     inputs.append(summary_path)
     original = read_csv(summary_path)
     abc = original[:3]
-    fig, ax = plt.subplots(figsize=(10, 3.8), layout="constrained")
+    fig, ax = plt.subplots(figsize=(9.8, 4.3))
+    fig.subplots_adjust(left=.11, right=.985, bottom=.12, top=.84)
     ax.bar(range(3), [float(r["waves_completed_mean"]) for r in abc], yerr=[float(r["waves_completed_sd"]) for r in abc],
            color=COLORS, width=.55, capsize=8, error_kw={"linewidth": 2})
     for i, r in enumerate(abc):
-        ax.text(i, float(r["waves_completed_mean"])+float(r["waves_completed_sd"])+.14,
-                f"{float(r['waves_completed_mean']):.2f}", ha="center", fontweight="bold", fontsize=23)
-    ax.axhline(2.54, color="#66717C", linestyle="--", linewidth=1.5, label="Hand-coded agent: 2.54")
-    ax.legend(frameon=False,loc="upper right",fontsize=16)
-    ax.set(xticks=range(3), xticklabels=["A\nKills + waves", "B\nAdds damage feedback", "C\nAlso limits view"],
+        ax.text(i, float(r["waves_completed_mean"])+float(r["waves_completed_sd"])+.22,
+                f"{float(r['waves_completed_mean']):.2f}", ha="center", va="bottom", fontweight="bold", fontsize=22,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+    reference = next(r for r in original if r["group"] == "heuristic full")
+    reference_waves = float(reference["waves_completed_mean"])
+    ax.axhline(reference_waves, color="#66717C", linestyle="--", linewidth=1.5,
+               label=f"Hand-coded agent: {reference_waves:.2f}")
+    fig.legend(*ax.get_legend_handles_labels(),frameon=False,loc="upper right",bbox_to_anchor=(.985,.995),fontsize=17)
+    ax.set(xticks=range(3), xticklabels=["A", "B", "C"],
            ylabel="Waves cleared (out of 5)", ylim=(0, 5), xlim=(-.5, 2.5))
     style(ax); save(fig, "abc-test")
 
@@ -193,16 +215,18 @@ def main():
         caveat="Unequal success subsets: completion speed is descriptive, not an unbiased speed comparison. Original 1M/2M test had no successes, so successful-completion time is undefined."))
     with (OUT / "completion-times.csv").open("w", newline="") as stream:
         writer=csv.DictWriter(stream, fieldnames=completion[0]); writer.writeheader(); writer.writerows(completion)
-    fig, ax = plt.subplots(figsize=(10, 3.5), layout="constrained")
+    fig, ax = plt.subplots(figsize=(9.8, 4.4))
+    fig.subplots_adjust(left=.11, right=.985, bottom=.12, top=.84)
     x = np.arange(3)
     parent=[final[f"parent_2M_seed{i}"]["waves"] for i in x]
     survival=[final[f"survival10_4M_seed{i}"]["waves"] for i in x]
-    ax.bar(x-.17, parent, .32, label="Before: 2M actions", color="#9CAAB3")
-    ax.bar(x+.17, survival, .32, label="After: 4M actions", color="#448748")
+    ax.bar(x-.17, parent, .29, label="Before: 2M actions", color="#9CAAB3")
+    ax.bar(x+.17, survival, .29, label="After: 4M actions", color="#448748")
     for i in x:
-        ax.text(i+.17, survival[i]+.1, f"{final[f'survival10_4M_seed{i}']['wins']}/50 wins", ha="center", fontsize=16)
-    ax.set(xticks=x, xticklabels=["Run 1", "Run 2", "Run 3"], ylabel="Waves cleared (out of 5)", ylim=(0, 5.1))
-    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=16); style(ax); save(fig, "reserved-test")
+        ax.text(i+.17, survival[i]+.12, f"{final[f'survival10_4M_seed{i}']['wins']}/50 wins", ha="center", va="bottom", fontsize=17)
+    ax.set(xticks=x, xticklabels=["Run 1", "Run 2", "Run 3"], ylabel="Waves cleared (out of 5)", ylim=(0, 5), yticks=range(6))
+    fig.legend(*ax.get_legend_handles_labels(),frameon=False,loc="upper center",bbox_to_anchor=(.55,.995),ncol=2,fontsize=17)
+    style(ax); save(fig, "reserved-test")
 
     transfer = None
     transfer_root = OUT / "equipment"

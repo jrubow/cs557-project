@@ -74,6 +74,21 @@
       "reference_steps": 102400,
       "reference_aligned_percent": 13.38766006984866,
       "label": "1M: better aim\n28% of attacks in aim band"
+    },
+    {
+      "behavior": "critical_hit_frequency",
+      "checkpoint": "history-c1000000",
+      "steps": 1000448,
+      "interpretation": "Descriptive 1M endpoint: critical sound cues per attack request, not a verified successful-hit percentage or the exact onset of common behavior.",
+      "count": 44,
+      "episodes": 10,
+      "attack_requests": 943,
+      "cues_per_100_attacks": 4.665959703075291,
+      "reference_steps": 102400,
+      "reference_count": 2,
+      "reference_attack_requests": 859,
+      "reference_cues_per_100_attacks": 0.23282887077997672,
+      "label": "1M: more crits\n4.7 crit sounds per 100 attacks"
     }
   ],
   "caveat": "Separate checkpoint replays from one C seed-0 lineage, not all A/B/C runs. Sampled evidence cannot date exact learning onset. Arrow locations align the training-time axis with the C group mean; they do not measure behavior in the plotted training episodes.",
