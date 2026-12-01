@@ -1,0 +1,136 @@
+{
+  "inventory": {
+    "verified_local_date": "2026-11-30",
+    "timezone": "America/Indianapolis",
+    "cpu": {
+      "name": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "display_name": "Ryzen 7 9800X3D",
+      "physical_cores": 8,
+      "logical_processors_reported": 8
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "display_name": "RTX 3080 Ti",
+      "vram_mib": 12288,
+      "vram_gib": 12
+    },
+    "memory": {
+      "installed_gib": 32,
+      "os_visible_gib": 31.14
+    },
+    "verification": {
+      "cpu": "Read-only Win32_Processor CIM query",
+      "ram": "Read-only Win32_PhysicalMemory capacity sum; Win32_ComputerSystem visible-memory check",
+      "gpu": "nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader,nounits"
+    },
+    "scope": "Inventory of the user's project PC at poster revision time. The training metadata separately records CPU execution and model configuration; this is not a benchmark of the largest network the hardware can hold."
+  },
+  "training_device": "cpu",
+  "parallel_environments": 1,
+  "policy_layers": [
+    128,
+    128
+  ],
+  "original_training_runs": [
+    {
+      "condition": "A",
+      "training_seed": 0,
+      "completed_actions": 1000237,
+      "monitor_wall_seconds": 5128.859524,
+      "actions_per_second": 195.02132887818198,
+      "wall_hours": 1.4246832011111112,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed0/logs-20261120-221238/env0.monitor.csv"
+    },
+    {
+      "condition": "A",
+      "training_seed": 1,
+      "completed_actions": 1000335,
+      "monitor_wall_seconds": 6194.165853,
+      "actions_per_second": 161.496321496705,
+      "wall_hours": 1.7206016258333334,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed1/logs-20261120-183204/env0.monitor.csv"
+    },
+    {
+      "condition": "A",
+      "training_seed": 2,
+      "completed_actions": 998380,
+      "monitor_wall_seconds": 4557.781842,
+      "actions_per_second": 219.04953650916755,
+      "wall_hours": 1.2660505116666667,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed2/logs-20261121-032537/env0.monitor.csv"
+    },
+    {
+      "condition": "B",
+      "training_seed": 0,
+      "completed_actions": 1000298,
+      "monitor_wall_seconds": 6200.460937,
+      "actions_per_second": 161.32639333810224,
+      "wall_hours": 1.7223502602777778,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed0/logs-20261120-234044/env0.monitor.csv"
+    },
+    {
+      "condition": "B",
+      "training_seed": 1,
+      "completed_actions": 1000245,
+      "monitor_wall_seconds": 4704.128318,
+      "actions_per_second": 212.63131708644858,
+      "wall_hours": 1.3067023105555555,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed1/logs-20261120-132437/env0.monitor.csv"
+    },
+    {
+      "condition": "B",
+      "training_seed": 2,
+      "completed_actions": 1000390,
+      "monitor_wall_seconds": 4734.068131,
+      "actions_per_second": 211.31719534181752,
+      "wall_hours": 1.3150189252777778,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed2/logs-20261121-045235/env0.monitor.csv"
+    },
+    {
+      "condition": "C",
+      "training_seed": 0,
+      "completed_actions": 1000233,
+      "monitor_wall_seconds": 6960.101979,
+      "actions_per_second": 143.7095322766678,
+      "wall_hours": 1.9333616608333333,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed0/logs-20261121-012705/env0.monitor.csv"
+    },
+    {
+      "condition": "C",
+      "training_seed": 1,
+      "completed_actions": 1000283,
+      "monitor_wall_seconds": 6015.863032,
+      "actions_per_second": 166.2742310919023,
+      "wall_hours": 1.6710730644444445,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed1/logs-20261120-201837/env0.monitor.csv"
+    },
+    {
+      "condition": "C",
+      "training_seed": 2,
+      "completed_actions": 1000443,
+      "monitor_wall_seconds": 4793.742797,
+      "actions_per_second": 208.69767994772124,
+      "wall_hours": 1.3315952213888889,
+      "source": "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed2/logs-20261121-061417/env0.monitor.csv"
+    }
+  ],
+  "min_wall_hours": 1.2660505116666667,
+  "max_wall_hours": 1.9333616608333333,
+  "min_actions_per_second": 143.7095322766678,
+  "max_actions_per_second": 219.04953650916755,
+  "timing_method": "Elapsed wall time in the last completed-episode monitor row, with cumulative completed environment actions as denominator. These original runs cover approximately 1M actions; unfinished final episodes and later save/cleanup are outside this window. This is end-to-end observed training throughput, not a CPU/GPU component benchmark.",
+  "constraint": "A single-PC compute/time budget motivated the compact MLP and bounded training. No maximum model-size or alternative-hardware benchmark was performed.",
+  "source_sha256": {
+    "reports/poster-20261129/hardware-inventory.json": "c8cbf992eb0ad0ca6685b635ddf70bda3685d77a60aa521b21cf0887bc94741f",
+    "reports/meeting-20261125/checkpoints/C_1M_seed0/final.json": "bccaf799c0c7741326e919e91471d3c05292f11a6af1b08566edc15215d9c18f",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed0/logs-20261120-221238/env0.monitor.csv": "ee5ea6f6374f9e9813e3bd78532d5c6e72af8cff1fb9875f33993df455d41f25",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed1/logs-20261120-183204/env0.monitor.csv": "c87dd77ec9f74f6aa946b83db98d2d4f507a73b984951ce198984827cf64ebad",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed2/logs-20261121-032537/env0.monitor.csv": "5306b6b21dc47d204557700371453ac4e9b0d12c616eae8bce7aff93b78656f8",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed0/logs-20261120-234044/env0.monitor.csv": "2556ec06c63c20d42b279f0ac0e46832dbba5ec1a329c8cc3f7affc1fd5b4bc3",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed1/logs-20261120-132437/env0.monitor.csv": "7cc816b2b929fdc35692fcf024b37b9bcc26789e2d044eb33dd786edf965c392",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/B_seed2/logs-20261121-045235/env0.monitor.csv": "e224302ce4d9171ea800b31d7087af482d329fd502d3a65185dbfa27d2df83d6",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed0/logs-20261121-012705/env0.monitor.csv": "0bae6fc030a7845be2251e55a0255148721eda2e55a4e4eed1fd759efc5d1e27",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed1/logs-20261120-201837/env0.monitor.csv": "8e748bf552bd78d53d98f9dc8f63c1903e4fa1d5872174feb20a1de382c6b1d1",
+    "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed2/logs-20261121-061417/env0.monitor.csv": "864fb7985d0598159dce51e2dc7405f3a8bf05089be90eea4ac3295065b56771"
+  }
+}

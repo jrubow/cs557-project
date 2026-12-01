@@ -6,12 +6,14 @@ This packet contains the project evidence for the meeting, prepared November 24.
 
 The `submission-ready` copy was trimmed on November 30: three showcase videos remain, and duplicate reserved-test/critical-sensor exports use the canonical final-study files. All 23 checkpoints and all unique experiment results remain. The original meeting edition, including the additional video, is preserved at [archive commit c6f2552](https://github.com/jrubow/cs557-project/tree/c6f2552c6cc1aef65a4f9138967caf3b50a33fbd/reports/meeting-20261125). The walkthrough PDF and its editable source retain their original meeting-date narrative.
 
+**November 30 update:** the [recorded human-vs-agent comparison](../poster-20261129/human-comparison/README.md) is complete. One human attempt in normal Minecraft matched the selected agent video at 42 kills and 14 endless batches; survival was 192.55 vs. 196.25 game seconds. This is one human attempt versus the agent's best of three recordings. The [five-scenario agent check](../poster-20261129/five-scenario-check/README.md) is separate five-wave evidence. The older walkthrough's pending-human language describes its meeting-date status.
+
 ## Suggested 15-minute walkthrough
 
 1. Explain the task, observations, actions and A/B/C comparison using the first three pages of the guide.
 2. Watch the five-wave win and a batch demo below.
 3. Review the original and final test graphs. Keep the different tasks and test sets separate.
-4. Review the behavior evidence, then agree on claims, writing tasks and whether to collect the pending human benchmark.
+4. Review the behavior evidence and the recorded human comparison, then agree on claims and writing tasks.
 
 ## Watch the runs
 
@@ -71,4 +73,4 @@ Use the **submission-ready** branch for this trimmed submission. Download the br
 
 ## Claims to keep straight
 
-The 42-kill video is a highlight, not an average. Batch confirmation missed its predefined improvement threshold. Better aiming, critical cues and hit-and-retreat windows are observed patterns, not proof of intention or causation. Focus-fire evidence is mixed. The later survival comparison changes both training time and settings. Human benchmarking and the final course report/presentation remain to be completed.
+The 42-kill video is a highlight, not an average. Batch confirmation missed its predefined improvement threshold. Better aiming, critical cues and hit-and-retreat windows are observed patterns, not proof of intention or causation. Focus-fire evidence is mixed. The later survival comparison changes both training time and settings. Human benchmarking was pending when this meeting packet was written; the November 30 native endless comparison is now linked above. The final course report/presentation still needs the team's review.

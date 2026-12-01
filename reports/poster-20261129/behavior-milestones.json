@@ -1,0 +1,85 @@
+{
+  "condition": "C",
+  "training_seed": 0,
+  "scenarios": [
+    53000,
+    53001,
+    53002,
+    53003,
+    53004,
+    53005,
+    53006,
+    53007,
+    53008,
+    53009
+  ],
+  "events": [
+    {
+      "behavior": "critical_hit_cues",
+      "checkpoint": "history-c100000",
+      "steps": 102400,
+      "interpretation": "Earliest sampled checkpoint with a critical sound cue; not exact learning onset.",
+      "count": 2,
+      "episodes": 10,
+      "attack_requests": 859,
+      "earlier_sampled_counts": [
+        {
+          "steps": 10240,
+          "count": 0
+        },
+        {
+          "steps": 51200,
+          "count": 0
+        }
+      ],
+      "independent_pass_cues": 6,
+      "label": "102k: crit sounds detected\n2 sounds in 10 tests"
+    },
+    {
+      "behavior": "hit_and_retreat",
+      "checkpoint": "history-c500000",
+      "steps": 501760,
+      "interpretation": "Earliest sampled damage-dealt/no-damage-received retreat window; not proof of intent or exact onset.",
+      "count": 7,
+      "episodes": 10,
+      "episodes_with_behavior": 6,
+      "earlier_sampled_counts": [
+        {
+          "steps": 10240,
+          "count": 0
+        },
+        {
+          "steps": 51200,
+          "count": 0
+        },
+        {
+          "steps": 102400,
+          "count": 0
+        },
+        {
+          "steps": 296960,
+          "count": 0
+        }
+      ],
+      "label": "502k: hits while backing away\nSeen in 6 of 10 tests"
+    },
+    {
+      "behavior": "aiming_progress",
+      "checkpoint": "history-c1000000",
+      "steps": 1000448,
+      "interpretation": "Descriptive 1M endpoint, not the onset of aiming. Alignment uses a geometric band, not an exact entity raycast.",
+      "aligned_percent": 27.783669141039237,
+      "episodes": 10,
+      "attack_requests": 943,
+      "reference_steps": 102400,
+      "reference_aligned_percent": 13.38766006984866,
+      "label": "1M: better aim\n28% of attacks in aim band"
+    }
+  ],
+  "caveat": "Separate checkpoint replays from one C seed-0 lineage, not all A/B/C runs. Sampled evidence cannot date exact learning onset. Arrow locations align the training-time axis with the C group mean; they do not measure behavior in the plotted training episodes.",
+  "source_sha256": {
+    "reports/final-study-20261122/behavior-summary.json": "7af88aa6868d45f2fbeb2a433cf962d62371d85aaea630de321879da90992846",
+    "reports/final-study-20261122/episode-summary.json": "0c2c637479f6037458820009b5dcdc6e668ffe27b3665fbe68f39c1d40edd8ca",
+    "reports/final-study-20261122/critical-history.json": "a17106d1c0667bc9b27a39d72fd4b9bcdc8120903e04c8398475faf048743807"
+  }
+}

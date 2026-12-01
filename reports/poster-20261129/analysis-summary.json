@@ -260,7 +260,8 @@
       "successful_completion_seconds": 68.88684210526316
     }
   ],
-  "curve_method": "Nonoverlapping 50k-decision bins of completed training episodes; average within each seed, then equal-weight mean +/- sample SD across three seeds. Curriculum changes task difficulty; these are not held-out learning curves.",
+  "behavior_annotations": "Separate checkpoint replays from one C seed-0 lineage, not all A/B/C runs. Sampled evidence cannot date exact learning onset. Arrow locations align the training-time axis with the C group mean; they do not measure behavior in the plotted training episodes.",
+  "curve_method": "Nonoverlapping 50k-action bins of completed training episodes; average within each seed, then equal-weight mean +/- sample SD across three seeds. Curriculum changes task difficulty; these are not held-out learning curves.",
   "inputs": {
     "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed0/logs-20261120-221238/env0.monitor.csv": "ee5ea6f6374f9e9813e3bd78532d5c6e72af8cff1fb9875f33993df455d41f25",
     "reports/meeting-20261125/evidence/training-logs/cs557-live/A_seed1/logs-20261120-183204/env0.monitor.csv": "c87dd77ec9f74f6aa946b83db98d2d4f507a73b984951ce198984827cf64ebad",
@@ -271,6 +272,11 @@
     "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed0/logs-20261121-012705/env0.monitor.csv": "0bae6fc030a7845be2251e55a0255148721eda2e55a4e4eed1fd759efc5d1e27",
     "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed1/logs-20261120-201837/env0.monitor.csv": "8e748bf552bd78d53d98f9dc8f63c1903e4fa1d5872174feb20a1de382c6b1d1",
     "reports/meeting-20261125/evidence/training-logs/cs557-live/C_seed2/logs-20261121-061417/env0.monitor.csv": "864fb7985d0598159dce51e2dc7405f3a8bf05089be90eea4ac3295065b56771",
+    "reports/poster-20261129/hardware-inventory.json": "c8cbf992eb0ad0ca6685b635ddf70bda3685d77a60aa521b21cf0887bc94741f",
+    "reports/meeting-20261125/checkpoints/C_1M_seed0/final.json": "bccaf799c0c7741326e919e91471d3c05292f11a6af1b08566edc15215d9c18f",
+    "reports/final-study-20261122/behavior-summary.json": "7af88aa6868d45f2fbeb2a433cf962d62371d85aaea630de321879da90992846",
+    "reports/final-study-20261122/episode-summary.json": "0c2c637479f6037458820009b5dcdc6e668ffe27b3665fbe68f39c1d40edd8ca",
+    "reports/final-study-20261122/critical-history.json": "a17106d1c0667bc9b27a39d72fd4b9bcdc8120903e04c8398475faf048743807",
     "reports/study-20261121/summary.csv": "932d8f2c8d173ebf0ee5dcd19aa562d7f4c57539c7acfd2b74bbb5cbcd51c47c",
     "reports/final-study-20261122/batch_plus1M_seed0.csv": "a4126269152f4c30d54603374bdcf328a003d723c928a744e6137f11f44b7073",
     "reports/final-study-20261122/parent_2M_seed0.csv": "203813adcbd1d542316f8be3c91d7fb3176b882c9e929efbc98235873fc2b12e",

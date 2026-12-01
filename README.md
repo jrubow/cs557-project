@@ -3,11 +3,15 @@
 CS557 project: a small PPO agent learns combat in a controlled CraftGround arena.
 This is an implementation of the midterm plan, with the agreed smaller action set.
 
-**A1 research poster and closeout, November 29:** [Poster PDF and evidence](reports/poster-20261129/README.md),
-[original-plan audit](reports/poster-20261129/PLAN_AUDIT.md), and a prepared
-[short human benchmark](reports/poster-20261129/HUMAN_SESSION.md). The packet adds
-learning curves, successful-completion times and frozen-policy equipment transfer.
-Human performance data are still pending; the poster labels that gap explicitly.
+**A1 research poster and closeout, updated November 30:** [Poster PDF and evidence](reports/poster-20261129/README.md),
+[original-plan audit](reports/poster-20261129/PLAN_AUDIT.md), and the completed
+[human-vs-agent comparison with both videos](reports/poster-20261129/human-comparison/README.md).
+One experienced player, playing normal Minecraft, matched the agent showcase at
+**42 kills and 14 endless batches**: 192.55 vs. 196.25 game seconds, both ending in death.
+This is one human attempt versus the agent's best of three recordings, not proof of equal skill.
+The [five-scenario agent check](reports/poster-20261129/five-scenario-check/README.md)
+is separate supporting five-wave evidence. The packet also includes learning curves,
+successful-completion times and frozen-policy equipment transfer.
 
 **Collaborator meeting, November 25:** [Start here](reports/meeting-20261125/README.md)
 for the plain-English [project walkthrough](reports/meeting-20261125/PROJECT_WALKTHROUGH.md),
@@ -112,7 +116,8 @@ kills; scripted restricted averaged 2.22 waves and 4.62 kills. Neither completed
 five waves. The full test batch finished on November 21, 2026 in 42.8 minutes:
 all 16 supervised evaluations exited zero, all 800 rows passed scenario/identity
 checks, and all model hashes remained unchanged. No controller completed all five
-waves in this batch. The human contextual benchmark remains pending.
+waves in this batch. The later human contextual comparison uses the separate
+[native endless task](reports/poster-20261129/human-comparison/README.md).
 
 ## Get the first training run going
 

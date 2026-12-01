@@ -1,0 +1,20 @@
+{
+  "full_video_decode_exit_code": 0,
+  "visually_checked_seconds": [
+    60,
+    170,
+    250
+  ],
+  "visible_combat": true,
+  "visible_death_and_42_kill_result": true,
+  "full_video_preserved": true,
+  "viewing_copy_start_seconds": 47,
+  "viewing_copy_modifications": [
+    "Removed setup waiting period before countdown",
+    "Resized to 1280-pixel width and recompressed"
+  ],
+  "audio_present": false,
+  "human_result_source": "Minecraft CS557_RESULT event",
+  "viewing_copy_decode_exit_code": 0,
+  "viewing_copy_sha256": "09213229ee1ccb6ce774f71ac9df3b107b99406297ede16c66b97197eeb04b0c"
+}

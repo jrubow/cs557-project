@@ -2,3 +2,6 @@
 *.pdf binary
 *.jpg binary
 *.png binary
+*.mp4 binary
+# Preserve original CRCRLF endings in the captured Minecraft evidence log.
+human-comparison/human-events.txt -whitespace

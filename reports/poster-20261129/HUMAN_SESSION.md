@@ -1,57 +1,29 @@
-# Short human benchmark
+# Completed human session: normal Minecraft, endless batches
 
-**Prepared, not yet collected.** Allow about 10-15 minutes for instructions, Minecraft startup, two practice rounds, five scored rounds and the automated comparison. Long survival can make the session longer (the unchanged episode limit is 600 game seconds). Do not start while another Minecraft evaluation is active.
+**Completed November 30, 2026, on this Windows PC.** One experienced player used ordinary Minecraft keyboard/mouse controls for one recorded attempt. They defeated **42 zombies**, cleared **14 batches**, and survived **192.55 game seconds**, ending in death. There was no native endless practice or retry.
 
-**Agent results are now available:** the frozen policy completed scenarios 300100-300104 on November 30, averaging 4.2 waves and 12.2 kills, with 2/5 full clears. See the [saved agent comparison and evidence](human-comparison/README.md). Human play has not started; the human column remains pending.
+The comparison is the existing batch agent's selected 42-kill recording: 14 batches and 196.25 game seconds, also ending in death. See the [comparison, both videos and evidence](human-comparison/README.md). This is one human attempt versus the agent's best of three recordings, not an average-vs-average study.
 
-On this PC, open PowerShell in the project folder and run:
+## Agreed protocol
 
-```powershell
-.\scripts\start_human_session.ps1 -Participant P01
-```
+The user replaced the planned diagram-based five-wave benchmark before native play. They wanted to play actual Minecraft and compare against the more challenging endless showcase. The rules were fixed before the attempt:
 
-Use P02, P03, etc. for additional participants. These are anonymous IDs, not names. If PowerShell's script policy blocks the launcher, the equivalent command is:
+- Same batch-of-three task, arena configuration and scenario seed 52002 as the selected agent video.
+- Iron sword and armor, 20 initial health points, no healing.
+- Spawn the next three zombies only after all three in the current batch die.
+- Stop at death or 300 game seconds.
+- One attempt; no endless practice or retry; record the attempt on video.
 
-```powershell
-& 'C:\Users\Admin\Documents\Codex\cs557-env\python.exe' -m combat_rl.human_session --participant P01
-```
+The frozen comparator is the batch +1M agent at 5,001,216 total training decisions. Human and agent control/observation interfaces differ. The player knew the 42-kill target. These limitations accompany the result rather than being hidden behind a claim of equal skill.
 
-On another Windows setup, use the project's documented Conda environment, install the optional `human` dependency and run `python -m combat_rl.human_session --participant P01`. The Windows supervisor expects the documented Java 21 installation within that environment.
+## How the attempt was run
 
-## What to do
+A separate Minecraft 1.21/Fabric client used normal controls and rendering. A datapack handled the arena, initial loadout, pre-generated spawns, counters, timer and one-attempt start gate. Before the real world was opened, a separate QA world verified batch counting, the 6,000-tick time limit and death scoring. A capture test verified the Minecraft picture.
 
-Focus the window titled **CS557 structured-observation human baseline**. Press Enter at each ready screen, then survive and defeat the zombies. Play using only this diagram window. The ordinary Minecraft window may be blank or appear nearby; it is not the observation interface for this comparison.
+The continuous window recorder confirmed live frames before `/function cs557:arm` enabled the start gate. The player entered `/trigger cs_start`; a five-second countdown preceded combat. The game logged the start and final result. The recorder retained eight seconds after the result, closed cleanly and saved MP4 plus original MKV. The MP4 and smaller viewing copy passed full decode checks; sampled combat and death/result frames were visually checked.
 
-| Control | Action |
-| --- | --- |
-| W / S | Forward / backward |
-| A / D | Strafe left / right |
-| Left / right arrows | Turn aim |
-| Ctrl + left / right | Faster turn |
-| Up / down arrows | Aim up / down |
-| Space | Jump |
-| Shift | Sprint |
-| F | Attack; hold to repeat at the agent's decision frequency |
-| Escape | End the session; partial results are saved |
+The completed attempt must not be reset or silently replaced. Reproduction or additional participants would be new, separately declared attempts. The existing setup does not schedule another session.
 
-The triangle is you, facing up on the heading-up map. Red circles are observed zombies; green bars show their health. The C condition hides enemies outside the 100-degree field of view. Check the player health, wave, yaw and pitch in the top text. Multiple controls can be held together. There is no pause within a scored episode.
+## Earlier workflow, retained separately
 
-## Fixed session and scoring
-
-The launcher writes a protocol **before play**. Practice uses validation scenarios 54080-54081. The five scored episodes use fresh scenarios 300100-300104. Same arena, iron gear, 20 initial health, no regeneration, five waves of 1-5 zombies, discrete action set and 4-tick action interval as the policy.
-
-The two practice rounds are saved separately and are never part of the scored average. A ready screen appears before each reset, when no scored time is passing. After the five scored rounds, the launcher automatically evaluates the preselected survival10/4M seed-0 policy on those same five scenarios. This comparator does not train or choose a model.
-
-Outputs are written to a new `results/human/<participant>_<timestamp>/` directory:
-
-- `protocol.json` and `config.json`: predeclared seeds, policy hash and task.
-- `practice.csv` / JSON: excluded practice results.
-- `scored.csv` / JSON: human episodes and completion status.
-- `matched-ppo.csv` / JSON: the fixed policy on the same scenarios.
-- Supervisor logs and status receipts: runtime and cleanup outcomes.
-
-If you stop partway through, do not delete the attempt or silently restart until you obtain a good score. Preserve and report it. A resumed/repeated attempt is a new attempt, not a replacement for earlier losses. Do not run more rounds based on which results look best.
-
-Report waves, kills, wins and successful completion times for each participant, with the small sample size explicit. This is a **contextual** baseline: the diagram, discrete aim controls, learning the interface, human memory and real-time pacing differ from ordinary Minecraft and from the policy's experience. Do not use five episodes to claim general human superiority or infer inferential precision from many steps within one person.
-
-The input mapping and ready/abort screens were tested with SDL's offscreen driver; no human results were fabricated and no interactive scored round has been run yet.
+The earlier five-wave diagram interface had one practice round and zero scored rounds before the user clarified the intended comparison. Its records and protocol are preserved with the [five-scenario agent check](five-scenario-check/README.md). That check is useful agent-only evidence, but its survival10/4M policy and five-wave task are not the comparator for this human endless run. The old launcher remains in the source for reproducibility; it is not the current human-study procedure.

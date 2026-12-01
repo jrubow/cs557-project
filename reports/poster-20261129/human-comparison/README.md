@@ -1,25 +1,37 @@
-# Human comparison: agent results
+# Human vs. agent: recorded endless-batch comparison
 
-The agent side was completed on November 30, 2026. **Human results are still pending.** The frozen `survival10_4M_seed0` policy was evaluated once on the five scenarios already declared in [the human protocol](../HUMAN_SESSION.md): 300100-300104. No training, model selection, or retries were performed.
+On November 30, 2026 (America/Indianapolis), one experienced Minecraft player made **one recorded attempt using normal Minecraft keyboard and mouse controls**, with no endless-mode practice or retry. The comparison is the previously selected agent showcase, the best of three recordings with 12, 24 and 42 kills.
 
-| Result | Human | Agent (5 attempts) |
-| --- | --- | --- |
-| Average waves completed | Pending | 4.2 of 5 |
-| Average kills | Pending | 12.2 |
-| Five-wave wins | Pending | 2/5 |
+| Result | Human: one attempt | Agent: selected showcase |
+| --- | ---: | ---: |
+| Zombie kills | **42** | **42** |
+| Batches cleared | **14** | **14** |
+| Survival time, game seconds | 192.55 | 196.25 |
+| End reason | Death | Death |
 
-The two wins took 67.75 and 61.15 game seconds, averaging 64.45. All five attempts are included in the wave and kill averages. These five scenarios are a small contextual comparison; they do not replace the separate 150-episode reserved test and its 16% win rate. No human performance claim can be made yet.
+**They tied on kills and completed batches in these two runs.** The agent survived 3.70 seconds longer. A single human attempt versus the best of three agent recordings cannot establish equal skill, average performance, or human-level mastery.
 
-The planned human session uses two practice rounds (54080-54081), then these same five scored scenarios with the diagram interface and discrete controls. The agent uses the original five-wave task with iron gear, no healing, condition C, deterministic actions, and the unchanged 600-game-second episode limit. The evaluation had no wall-clock cutoff.
+## Watch both attempts
+
+- [Human: 42 kills](human-42-kills.mp4) - complete attempt, including countdown and death/result screen; setup waiting removed. Video only, no audio.
+- [Agent: 42 kills](../../meeting-20261125/media/batch-42-kills.mp4) - the previously selected showcase.
+
+The human viewing copy is 1280 pixels wide. The untouched full recording and original MKV remain in the local session archive; [recording-status.json](recording-status.json) records the full MP4's SHA-256. The viewing-copy hash and decode/visual checks are in [video-verification.json](video-verification.json). No combat footage was removed.
+
+## Rules and limits of the comparison
+
+Both runs use the batch-of-three endless task: spawn three zombies, then spawn another three when all are killed. They use iron sword and armor, 20 starting health points, no healing, the same arena configuration, scenario seed 52002 and a 300-game-second limit. Both ended before the limit. The native datapack uses the project's spawn generator, with its spawn commands and initial yaw saved before play.
+
+The human used a rendered first-person view, ordinary mouse look and normal Minecraft controls. The agent is the separate **batch +1M / 5M-total** policy with restricted structured observations and discrete actions every 0.2 game seconds. It is not the final five-wave survival10/4M policy. The interfaces and control timing differ; this is an illustrative comparison under shared combat rules, not an identical-input experiment or a new held-out agent test.
+
+The human identified as an experienced player and knew the 42-kill target. Before this protocol was agreed, one practice round in the different five-wave diagram interface was attempted and then abandoned; zero scored rounds were played there. It is preserved in the [abandoned diagram-session records](../five-scenario-check/abandoned-diagram-session/) and excluded from this endless result. There was no practice attempt or retry in the native endless session. Synthetic setup checks used a separate QA world and are not human results.
 
 ## Evidence
 
-- [All five episodes](agent-episodes.csv): source for the poster table; averages are recalculated when building the PDF.
-- [Evaluation metadata and full configuration](agent-evaluation.json).
-- [Protocol and original policy hashes](agent-protocol.json).
-- [Summary](agent-summary.json).
-- [Supervisor receipt](agent-supervisor.json), [independent cleanup check](agent-postflight.json), and [runtime log](agent-runtime.txt).
+- [Human result](human-result.json), [pre-play protocol and spawn sequence](human-protocol.json), and [timestamped start/end events](human-events.txt).
+- [Agent episode and configuration](../../meeting-20261125/media/batch-42-kills.episode.json); the human protocol records the same agent checkpoint hash.
+- [Comparison summary](comparison.json), [recording receipt](recording-status.json), and [video verification](video-verification.json).
+- [Datapack hashes](datapack-hashes.json), [client settings](minecraft-options.txt), and [setup validation](setup-validation.json).
+- Source: [native datapack builder](../../../combat_rl/native_human_pack.py), [window recorder](../../../scripts/record_native_human.py), and [native launcher](../../../native-human/).
 
-These seven files are byte-for-byte copies of the local run `results/human/agent_20261130_185534_UTC/`, renamed for this packet. Original names were `matched-ppo.csv`, `matched-ppo.json`, `protocol.json`, `summary.json`, `matched-ppo.status.json`, `postflight.json`, and `matched-ppo.log`, respectively. The parent packet's [manifest](../MANIFEST.json) records their hashes.
-
-Minecraft/Gradle logged a nonzero `runClient` exit during shutdown after all five results were saved. The evaluator and supervisor both exited successfully, the complete metadata and unchanged checkpoint hash were verified, and an independent check found no remaining project runtime or open port 8000. The recorded results were retained; no replacement attempts were run.
+The poster reads the human result and original agent episode directly, checks scenario/checkpoint identity, and recalculates its table. The separate [five-scenario agent check](../five-scenario-check/README.md) has moved out of this comparison. It remains supporting five-wave evidence and does not replace the 150-episode reserved test.

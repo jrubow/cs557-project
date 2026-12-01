@@ -1,0 +1,2 @@
+policy,condition,training_seed,model,split,scenario_seed,episode_return,waves_completed,success,kills,damage_dealt,damage_taken,elapsed_steps,elapsed_seconds,terminal_reason,wave_target,participant
+human,C,P01,,validation,54080,-3.930999999999992,1,False,1,33.4,21.0,196,39.05,death,5,P01

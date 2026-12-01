@@ -1,0 +1,8 @@
+{
+  "status": "abandoned_before_scored_rounds",
+  "reason": "User clarified that the intended comparison is ordinary first-person Minecraft play in endless batch mode, not the structured-observation diagram.",
+  "completed_practice_rounds": 1,
+  "completed_scored_rounds": 0,
+  "exclude_from_new_benchmark": true,
+  "preserve_original_records": true
+}

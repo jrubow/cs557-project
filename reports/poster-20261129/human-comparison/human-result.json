@@ -1,0 +1,13 @@
+{
+  "participant": "P01",
+  "task": "native_human_endless_batch",
+  "attempt": 1,
+  "kills": 42,
+  "batches_completed": 14,
+  "elapsed_game_ticks": 3851,
+  "elapsed_game_seconds": 192.55,
+  "terminal_reason": "death",
+  "scenario_seed": 52002,
+  "source_log_line": "[22:55:41] [Render thread/INFO] (Minecraft) [System] [CHAT] CS557_RESULT kills=42 batches=14 ticks=3851 reason=death\r",
+  "comparison": "Single human attempt versus selected 42-kill agent showcase; not population performance."
+}

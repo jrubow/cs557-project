@@ -3,7 +3,6 @@
 Requires reportlab and pypdf. Run analyze_poster.py first using the training Python.
 """
 import argparse
-import csv
 import io
 import json
 from pathlib import Path
@@ -15,9 +14,6 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
-from reportlab.graphics.barcode.qr import QrCodeWidget
-from reportlab.graphics.shapes import Drawing
-from reportlab.graphics import renderPDF
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT / "reports/poster-20261129"
@@ -39,25 +35,26 @@ def main():
     parser.add_argument("--layout-report",type=Path,help="Optional diagnostic output, omitted from the submission by default")
     args=parser.parse_args()
     data=json.loads((OUT / "analysis-summary.json").read_text())
+    hardware=json.loads((OUT/"hardware-summary.json").read_text())
+    inventory=hardware["inventory"]
     if not args.draft and not data["equipment"]:
         parser.error("Final poster requires the completed equipment experiment")
     reward=json.loads((ROOT/"configs/comparison.json").read_text())["reward"]
     batch=json.loads((ROOT/"reports/final-study-20261122/batch-evidence.json").read_text())
     confirmation=next(sample for sample in batch["samples"] if sample["label"]=="Confirmation")
-    showcase=json.loads((ROOT/"reports/meeting-20261125/media/batch-42-kills.episode.json").read_text())["metrics"]
+    showcase_record=json.loads((ROOT/"reports/meeting-20261125/media/batch-42-kills.episode.json").read_text())
+    showcase=showcase_record["metrics"]
     comparison=OUT/"human-comparison"
-    protocol=json.loads((comparison/"agent-protocol.json").read_text())
-    with (comparison/"agent-episodes.csv").open(newline="") as stream:
-        agent_rows=list(csv.DictReader(stream))
-    if [int(row["scenario_seed"]) for row in agent_rows] != protocol["scored_seeds"]:
-        raise ValueError("Agent comparison must contain every predeclared scenario in order")
-    agent_count=len(agent_rows)
-    agent_values=(f"{sum(int(row['waves_completed']) for row in agent_rows)/agent_count:.1f}",
-                  f"{sum(int(row['kills']) for row in agent_rows)/agent_count:.1f}",
-                  f"{sum(row['success']=='True' for row in agent_rows)}/{agent_count}")
+    human=json.loads((comparison/"human-result.json").read_text())
+    human_protocol=json.loads((comparison/"human-protocol.json").read_text())
+    if (human_protocol["qa"] or human_protocol["attempts"]!=1 or human["attempt"]!=1
+        or human["scenario_seed"]!=human_protocol["scenario_seed"]
+        or human["scenario_seed"]!=showcase_record["scenario_seed"]
+        or human_protocol["agent_demo_model_sha256"]!=showcase_record["model_sha256"]):
+        raise ValueError("Human comparison must use the recorded one-shot protocol and selected batch agent")
     buffer=io.BytesIO()
     c=canvas.Canvas(buffer,pagesize=(W,H))
-    c.setTitle("Learning to Survive: Reinforcement Learning for Minecraft Combat")
+    c.setTitle("Learning to Survive: Teaching an Agent to Fight Zombies in Minecraft")
     c.setAuthor("Yuyang Chen; Josh Rubow; Saket Iyengar; Michael Crothers")
     c.setSubject("CS557 research poster | A1 portrait | November 2026")
     boxes=[]; figures=[]
@@ -97,79 +94,84 @@ def main():
             rect(x,top,CW,height,"#F1F4F4")
             para("Equipment evaluation in progress.<br/>Final values will be inserted after validation.",x+30,top+90,CW-60,size=24)
 
-    rect(0,0,W,18,GREEN)
     text("CS557  /  REINFORCEMENT LEARNING  /  NOVEMBER 2026",M,55,19,True,GREEN)
-    text("Learning to Survive",M,102,76,True)
-    text("Reinforcement Learning for Minecraft Combat",M,190,51,True)
-    text("Yuyang Chen   |   Josh Rubow   |   Saket Iyengar   |   Michael Crothers",M,267,28)
-    rect(M,330,W-2*M,125,"#EAF2EB")
-    text("ALL FIVE WAVES CLEARED",M+24,349,18,True,GREEN)
-    text("16% test win rate",M+24,382,43,True,GREEN)
-    para("<b>24 wins in 150 test attempts</b> across 3 trained agents.<br/>Average waves cleared rose from <b>2.79 to 3.89</b> after more training and changes to the training settings.",
-         M+560,351,W-2*M-590,size=24,leading=31,max_h=95)
+    text("Learning to Survive",M,90,70,True)
+    text("Teaching an agent to fight zombies in Minecraft",M,170,47,True)
+    text("Yuyang Chen   |   Josh Rubow   |   Saket Iyengar   |   Michael Crothers",M,235,26)
+    rect(M,280,W-2*M,110,"#EAF2EB")
+    text("THE AGENT CAN CLEAR ALL FIVE WAVES",M+24,298,18,True,GREEN)
+    text("16% test win rate",M+24,330,40,True,GREEN)
+    para("Across 3 trained agents, <b>24 of 150 test runs ended in a win</b>.<br/>With more training and new settings, the average went from <b>2.79 to 3.89 waves cleared</b>.",
+         M+560,300,W-2*M-590,size=22,leading=28,max_h=84)
 
-    section("01 / TASK","Learning to fight zombies",M,490)
-    para("The agent fights five waves of 1-5 zombies in real Minecraft. Each attempt starts at 20 health points; health carries between waves. We train a small neural network with PPO [1, 2] through CraftGround [3].",M,580,max_h=120)
-    para("<b>Inputs:</b> numbers describing the player and nearby zombies, with four recent states of history.<br/><b>Actions:</b> move, aim, jump, sprint and attack every 0.2 game seconds. Standard task: iron sword and armor, with no healing.",M,715,size=22,leading=29,max_h=116)
+    section("01 / TASK","What we asked it to do",M,425)
+    para("The task is to clear five waves, from one zombie in the first to five in the last. The agent starts with 20 health points and can't heal. PPO [1, 2] trains a small neural network using rewards. CraftGround [3] connects it to Minecraft.",M,515,size=22,leading=28,max_h=112)
+    para("The agent gets numbers about the player and nearby zombies, not images. It uses four recent states and can move, aim, jump, sprint and attack every 0.2 game seconds. All standard runs use an iron sword and iron armor.",M,640,size=21,leading=27,max_h=108)
 
-    section("02 / TRAINING","What rewards does the agent get?",M,855)
-    para("<b>A:</b> rewards for kills and cleared waves; sees all zombies.<br/><b>B:</b> adds damage feedback; sees all zombies.<br/><b>C:</b> same rewards as B, but sees zombies only within a 100-degree forward view.",M,940,size=22,leading=29,max_h=116)
-    para(f"<b>All three:</b> +{reward['kill']:g} per kill, +{reward['wave']:g} per cleared wave; {reward['death']:g} for death and {reward['time']*20:g} per game second.<br/><b>B/C also:</b> +{reward['damage_dealt']/20:g} per health point dealt and -{reward['damage_taken']/20:g} per health point lost. This gives feedback before an enemy dies.",M,1072,size=22,leading=29,max_h=145)
-    para("Each setting uses 3 independent runs of 1 million decisions, with the same increase in difficulty. Settings are chosen before testing on new scenarios.",M,1228,size=21,leading=28,max_h=84)
-    chart("learning-curves",M,1328,285)
-    para("Training scores: average of 3 runs; shading shows one standard deviation. Each point covers 50,000 decisions. Dotted lines mark harder waves.",M,1624,size=19,leading=25,max_h=75,color=MUTED)
+    section("02 / TRAINING","How we taught it to fight",M,755)
+    para("<b>A:</b> rewards for kills and cleared waves; knows where all zombies are.<br/><b>B:</b> same as A, but also gets feedback from damage.<br/><b>C:</b> same rewards as B, but only gets zombie data in a 100-degree view ahead.",M,840,size=21,leading=27,max_h=108)
+    para(f"<b>All three:</b> +{reward['kill']:g} for a kill, +{reward['wave']:g} for clearing a wave, {reward['death']:g} for dying and {reward['time']*20:g} per game second.<br/><b>B and C:</b> also +{reward['damage_dealt']/20:g} per health point of damage dealt and -{reward['damage_taken']/20:g} per health point lost. This gives them feedback before a zombie dies.",M,955,size=21,leading=27,max_h=135)
+    para("We train each version 3 times, from different random starts. Each run gets 1 million training actions and the same difficulty increases. We pick settings before testing on new scenarios.",M,1098,size=20,leading=26,max_h=78)
+    chart("learning-curves",M,1170,330)
 
-    line(M,1722,CW)
-    text("WHAT DID IT LEARN?",M,1740,22,True,GREEN)
-    para("Aiming improves, and the agent sometimes attacks while backing away. Critical-hit cues appear. Focusing on one zombie and escaping walls remain weak. These observations follow one training run across 10 matched scenarios per checkpoint.",M,1780,size=21,leading=27,max_h=108)
+    section("03 / FIRST TEST","Learning from damage helps",RIGHT,425)
+    chart("abc-test",RIGHT,510,285)
+    para("We tried each agent on 50 new scenarios. <b>B and C did about equally well</b>, but none of A, B or C cleared all five waves. Random actions cleared no waves. A hand-coded agent with full zombie data averaged 2.54 waves. The error bars show how much the results changed across 3 training runs.",RIGHT,805,size=21,leading=27,max_h=135)
 
-    section("03 / FIRST TEST","Damage feedback helps learning",RIGHT,490)
-    chart("abc-test",RIGHT,580,330)
-    para("50 new scenarios per agent; error bars show one standard deviation across 3 training runs. <b>B and C perform similarly.</b> None clears all five waves (0/150 per group). Random controls clear 0 waves; scripted controls average 2.54 with full information.",RIGHT,924,size=22,leading=29,max_h=145)
+    section("04 / FINAL TEST","More training got us through all five",RIGHT,945)
+    chart("reserved-test",RIGHT,1030,260)
+    para("Next, we trained C for 4 million actions in total. We also tuned how it penalizes damage, how quickly it learns, and how much it values future rewards. All 3 agents improved. We made these changes together, so we can't tell which helped most.",RIGHT,1305,size=20,leading=26,max_h=104)
 
-    section("04 / FINAL TEST","More training leads to full clears",RIGHT,1098)
-    chart("reserved-test",RIGHT,1185,300)
-    para("We continued C to 4 million decisions and changed the damage penalty, learning rate and discount. All 3 runs improve on 50 new scenarios each. These changes were combined, so we cannot tell which one helped most.",RIGHT,1500,size=22,leading=29,max_h=116)
-
-    section("05 / EQUIPMENT","How much does equipment matter?",RIGHT,1650)
+    section("05 / EQUIPMENT","Does better gear help?",RIGHT,1410)
     if data["equipment"]:
         r={v["profile"]:v for v in data["equipment"]}
         profiles=[("iron_reference","Iron","reference"),("wooden_sword","Wooden","sword"),
                   ("diamond_sword","Diamond","sword"),("leather_armor","Leather","armor"),
                   ("diamond_armor","Diamond","armor")]
-        rect(RIGHT,1740,CW,126,"#F0F4F4")
+        rect(RIGHT,1495,CW,114,"#F0F4F4")
         for index,(key,first,second) in enumerate(profiles):
             left=RIGHT+index*CW/5
-            centered(first,left,1754,CW/5,size=20)
-            centered(second,left,1780,CW/5,size=20)
-            centered(f"{r[key]['wins']}/60",left,1820,CW/5,size=29,bold=True,color=GREEN)
-    para("Five-wave wins with the same trained agents. Change one item at a time; everything else stays iron. Each condition uses 20 new scenarios for each of 3 agents. No extra training.",RIGHT,1880,size=20,leading=26,max_h=78,color=MUTED)
+            centered(first,left,1508,CW/5,size=20)
+            centered(second,left,1533,CW/5,size=20)
+            centered(f"{r[key]['wins']}/60",left,1568,CW/5,size=29,bold=True,color=GREEN)
+    para("We ablate the equipment by swapping one item and keeping the rest iron. The agents get no extra training. Numbers are wins out of 60 tests: 20 new scenarios for each of 3 agents.",RIGHT,1622,size=19,leading=24,max_h=72,color=MUTED)
 
-    section("06 / ENDLESS RUN","How long can it keep fighting?",M,1915)
-    para("Spawn 3 zombies, then another batch when all 3 are defeated. No healing between batches. There is no final wave; each attempt stops at death or 300 game seconds.",M,2000,size=21,leading=27,max_h=81)
-    image_top=2095; image_width=210; image_height=image_width*506/640
+    section("06 / ENDLESS RUN","What if the zombies keep coming?",M,1550)
+    para("Here, we keep sending in groups of 3 zombies. A new group only spawns when all 3 are dead. There is no healing and no last wave. The run ends when the agent dies or reaches 300 game seconds.",M,1635,size=20,leading=26,max_h=78)
+    image_top=1735; image_width=280; image_height=image_width*506/640
     c.drawImage(str(ROOT/"reports/meeting-20261125/media/batch-42-kills.jpg"),M,H-image_top-image_height,width=image_width,height=image_height)
     video_url="https://github.com/jrubow/cs557-project/blob/submission-ready/reports/meeting-20261125/media/batch-42-kills.mp4?raw=true"
     c.linkURL(video_url,(M,H-image_top-image_height,M+image_width,H-image_top),relative=0)
-    text(f"{showcase['kills']} kills in one run",M+235,2095,30,True,GREEN)
-    para(f"{showcase['batches_completed']} batches in {showcase['elapsed_seconds']:.2f} seconds, ending in death. Best of 3 fixed recordings: 12, 24 and 42 kills.",M+235,2138,CW-235,size=20,leading=25,max_h=75)
-    para(f"<b>Fresh check, 20 attempts:</b> {confirmation['selected']['mean_kills']:.1f} average kills versus {confirmation['parent']['mean_kills']:.1f} before batch training. The gain missed our 2-kill target.",M+235,2213,CW-235,size=20,leading=25,max_h=75)
+    text(f"{showcase['kills']} kills in one run",M+305,1735,30,True,GREEN)
+    para(f"It cleared {showcase['batches_completed']} groups in {showcase['elapsed_seconds']:.2f} game seconds before dying. This was the best of 3 recorded runs, which scored 12, 24 and 42 kills.",M+305,1780,CW-305,size=20,leading=26,max_h=104)
+    para(f"<b>In 20 new tests,</b> batch training raised average kills from {confirmation['parent']['mean_kills']:.1f} to {confirmation['selected']['mean_kills']:.1f}. That was an improvement, but less than the 2 extra kills we were looking for.",M+305,1900,CW-305,size=20,leading=26,max_h=130)
 
-    section("07 / HUMAN COMPARISON","Human vs. agent",RIGHT,1998)
-    para("Agent: final policy on 5 fixed scenarios. Human session pending: 2 practice attempts, then the same 5 scored scenarios using the diagram and same controls.",RIGHT,2084,size=21,leading=27,max_h=81)
-    text("5-SCENARIO CHECK",RIGHT,2178,18,True,GREEN)
+    section("07 / HUMAN COMPARISON","How did it compare with a person?",RIGHT,1720)
+    para("We asked an experienced Minecraft player to try the same endless mode once, using normal keyboard and mouse controls.",RIGHT,1805,size=20,leading=25,max_h=50)
+    text("ENDLESS MODE",RIGHT,1870,18,True,GREEN)
     col_x=RIGHT+CW*.48; col_width=CW*.26
-    centered("Human",col_x,2178,col_width,size=19,bold=True)
-    centered("Agent",col_x+col_width,2178,col_width,size=19,bold=True)
-    for index,label in enumerate(("Average waves", "Average kills", "Five-wave wins")):
-        yy=2210+index*26
+    centered("Human",col_x,1870,col_width,size=19,bold=True)
+    centered("Agent",col_x+col_width,1870,col_width,size=19,bold=True)
+    c.linkURL("https://github.com/jrubow/cs557-project/blob/submission-ready/reports/poster-20261129/human-comparison/human-42-kills.mp4?raw=true",
+              (col_x,H-1890,col_x+col_width,H-1868),relative=0)
+    c.linkURL(video_url,(col_x+col_width,H-1890,col_x+2*col_width,H-1868),relative=0)
+    human_values=(str(human["kills"]),str(human["batches_completed"]),f"{human['elapsed_game_seconds']:.2f} s")
+    showcase_values=(str(showcase["kills"]),str(showcase["batches_completed"]),f"{showcase['elapsed_seconds']:.2f} s")
+    for index,label in enumerate(("Kills", "Groups cleared", "Time survived")):
+        yy=1898+index*26
         line(RIGHT,yy-5,CW)
         text(label,RIGHT,yy,20)
-        centered("Pending",col_x,yy,col_width,size=19,color=MUTED)
-        centered(agent_values[index],col_x+col_width,yy,col_width,size=20,bold=True,color=GREEN)
+        centered(human_values[index],col_x,yy,col_width,size=20,bold=True,color=GREEN)
+        centered(showcase_values[index],col_x+col_width,yy,col_width,size=20,bold=True,color=GREEN)
+    para("Human: one try, no practice in endless mode. Agent: best of 3 recordings.",RIGHT,1980,size=18,leading=22,max_h=44,color=MUTED)
+    para(f"The agent matched an experienced player's score in this run: both killed {human['kills']} zombies.",RIGHT,2012,size=20,leading=26,max_h=52)
 
-    # Sources remain small; the reserved human section contains no invented data.
-    line(M,2300,W-2*M,GREEN)
+    section("08 / HARDWARE","What we could train on one PC",M,2080)
+    para(f"We used a <b>{inventory['cpu']['display_name']}</b> ({inventory['cpu']['physical_cores']} cores), <b>{inventory['gpu']['display_name']}</b> ({inventory['gpu']['vram_gib']} GB VRAM) and <b>{inventory['memory']['installed_gib']} GB RAM</b>. PPO trained on the CPU with one Minecraft instance. We kept the network small: two hidden layers of 128 units. The original 1M-action runs took about <b>{hardware['min_wall_hours']:.1f}-{hardware['max_wall_hours']:.1f} hours</b>. This limited how much training and tuning we could fit into the project.",M,2164,size=19,leading=24,max_h=144)
+
+    section("09 / FUTURE WORK","What we'd try next",RIGHT,2080)
+    para("We could use a CNN, a neural network for images, to read the game view and predict the numbers C expects. Training them together could let C play from images alone. We'd also like to add shields for blocking, food that slows movement while eating but restores hunger for healing, and other more complex items. We didn't have the training time or resources to try these.",RIGHT,2164,size=19,leading=24,max_h=144)
+
     # A1 footer requires smaller type but remains readable at print scale.
     # Keep footer above the physical lower edge rather than the body margin.
     # Final references are placed on the bottommost line, with clickable links.
@@ -182,15 +184,6 @@ def main():
         tw=pdfmetrics.stringWidth(label,"Arial",16)
         c.linkURL(url,(xx,H-2336,xx+tw,H-2316),relative=0)
         xx+=tw+28
-    # Repository URL is explicit, so a QR is not needed to access the evidence.
-    destination="https://github.com/jrubow/cs557-project/tree/submission-ready/reports/poster-20261129"
-    text("Code, data & videos: github.com/jrubow/cs557-project  |  branch: submission-ready",M,2345,16,True,GREEN)
-    c.linkURL(destination,(M,H-2360,W-M-110,H-2338),relative=0)
-    qr=QrCodeWidget("https://github.com/jrubow/cs557-project/tree/submission-ready")
-    bounds=qr.getBounds(); size=65
-    rect(W-M-size-4,2360-size-4,size+8,size+8,"#FFFFFF")
-    drawing=Drawing(size,size,transform=[size/(bounds[2]-bounds[0]),0,0,size/(bounds[3]-bounds[1]),0,0]);drawing.add(qr)
-    renderPDF.draw(drawing,c,W-M-size,H-2360)
     c.save(); buffer.seek(0)
     reader=PdfReader(buffer); page=reader.pages[0]
     for path,x,top,width,height in figures:
@@ -198,7 +191,7 @@ def main():
         transform=Transformation().scale(width/float(fig.mediabox.width),height/float(fig.mediabox.height)).translate(x,H-top-height)
         page.merge_transformed_page(fig,transform,over=True)
     writer=PdfWriter();writer.add_page(page)
-    writer.add_metadata({"/Title":"Learning to Survive: Reinforcement Learning for Minecraft Combat", "/Author":"Yuyang Chen, Josh Rubow, Saket Iyengar, Michael Crothers", "/Subject":"A1 portrait research poster; 594 x 841 mm"})
+    writer.add_metadata({"/Title":"Learning to Survive: Teaching an Agent to Fight Zombies in Minecraft", "/Author":"Yuyang Chen, Josh Rubow, Saket Iyengar, Michael Crothers", "/Subject":"A1 portrait research poster; 594 x 841 mm"})
     name="poster-draft.pdf" if args.draft else "CS557_A1_Research_Poster.pdf"
     with (OUT/name).open("wb") as stream: writer.write(stream)
     if args.layout_report:

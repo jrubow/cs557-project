@@ -1,0 +1,1018 @@
+{
+  "scenario_seed": 52002,
+  "initial_yaw": 77.29983816472793,
+  "spawn_batches": [
+    [
+      "summon minecraft:zombie 2.486 65.0 6.026 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.144 65.0 2.756 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.274 65.0 -5.460 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.864 65.0 0.531 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.950 65.0 -2.636 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.603 65.0 4.702 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.715 65.0 -4.980 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.447 65.0 -7.985 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.143 65.0 1.047 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.318 65.0 5.038 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.607 65.0 -5.660 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.372 65.0 -7.035 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.993 65.0 -1.283 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.235 65.0 1.994 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.015 65.0 -5.606 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.156 65.0 6.178 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.501 65.0 4.853 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.989 65.0 -7.206 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.397 65.0 -6.199 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.907 65.0 -8.111 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.398 65.0 -0.515 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.962 65.0 0.443 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.423 65.0 6.665 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.574 65.0 3.382 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.720 65.0 7.589 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.804 65.0 -4.973 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.201 65.0 1.694 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.064 65.0 2.074 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.113 65.0 -3.969 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.206 65.0 2.973 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.269 65.0 -4.400 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.120 65.0 4.353 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.072 65.0 -1.374 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.880 65.0 5.623 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.832 65.0 -4.119 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.927 65.0 -4.129 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.893 65.0 -4.816 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.385 65.0 2.540 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.929 65.0 -2.728 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.558 65.0 -3.174 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.904 65.0 2.761 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.685 65.0 0.665 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.632 65.0 5.385 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.968 65.0 9.403 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.556 65.0 5.868 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.093 65.0 -1.473 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.443 65.0 6.276 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.512 65.0 1.272 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.508 65.0 -1.444 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.285 65.0 -0.057 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.909 65.0 5.593 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.680 65.0 3.728 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.273 65.0 -0.044 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.331 65.0 -4.467 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.980 65.0 -5.474 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.369 65.0 1.802 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.371 65.0 8.756 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.859 65.0 -5.739 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.066 65.0 -1.480 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.239 65.0 0.897 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 9.599 65.0 -0.824 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.662 65.0 -0.425 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.639 65.0 -1.494 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.194 65.0 5.373 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.317 65.0 2.831 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.230 65.0 0.531 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.034 65.0 -8.869 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.402 65.0 7.048 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.417 65.0 5.509 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.620 65.0 -5.011 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.923 65.0 3.816 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.131 65.0 -0.051 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.744 65.0 4.577 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.958 65.0 -2.783 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.139 65.0 0.232 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.504 65.0 0.328 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.304 65.0 -1.026 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.118 65.0 4.884 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.990 65.0 9.262 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.303 65.0 -4.791 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.232 65.0 3.443 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.917 65.0 3.759 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.316 65.0 4.812 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.947 65.0 4.903 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.190 65.0 3.561 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.096 65.0 7.155 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.661 65.0 0.223 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.426 65.0 -6.675 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.131 65.0 -1.196 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.013 65.0 -4.262 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.092 65.0 6.553 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.870 65.0 -4.311 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.544 65.0 3.435 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.342 65.0 -1.862 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.543 65.0 6.220 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.917 65.0 -6.150 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.308 65.0 3.455 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.818 65.0 -7.729 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.442 65.0 -1.200 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.295 65.0 -2.371 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.880 65.0 5.177 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.928 65.0 7.414 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.633 65.0 4.992 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.150 65.0 5.901 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.006 65.0 -5.726 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.554 65.0 -0.830 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.391 65.0 5.524 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.789 65.0 -2.783 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.526 65.0 -2.200 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.067 65.0 0.975 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.574 65.0 1.114 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.345 65.0 8.281 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.781 65.0 4.576 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.841 65.0 6.774 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.750 65.0 -5.107 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.341 65.0 -3.979 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.623 65.0 -3.719 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.327 65.0 -1.907 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.733 65.0 -4.546 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.849 65.0 -9.568 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.945 65.0 -1.017 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.695 65.0 4.851 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.326 65.0 4.567 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.651 65.0 1.244 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.581 65.0 -4.212 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.925 65.0 8.125 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.637 65.0 -2.484 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.198 65.0 2.776 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.484 65.0 -4.171 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.006 65.0 -3.957 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.111 65.0 5.932 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.317 65.0 -1.401 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.641 65.0 -9.323 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.829 65.0 -2.314 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.978 65.0 -4.423 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.278 65.0 -4.833 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.400 65.0 -4.356 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.381 65.0 -6.929 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.048 65.0 -3.951 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.255 65.0 2.484 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.012 65.0 5.401 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.381 65.0 4.047 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.650 65.0 -1.408 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.454 65.0 -1.848 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.470 65.0 4.384 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.263 65.0 -7.309 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.247 65.0 5.876 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.417 65.0 1.967 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.688 65.0 -5.958 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.470 65.0 5.701 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.529 65.0 -6.480 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.976 65.0 -0.361 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.743 65.0 7.450 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.509 65.0 -6.750 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.617 65.0 7.380 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.751 65.0 -0.209 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.663 65.0 9.360 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.203 65.0 6.482 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.762 65.0 -4.811 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.392 65.0 -5.150 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.884 65.0 -3.164 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.382 65.0 1.883 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.327 65.0 -8.291 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.055 65.0 3.215 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.020 65.0 -0.150 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.079 65.0 6.106 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.941 65.0 -1.019 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.921 65.0 6.362 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.369 65.0 8.140 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.089 65.0 -6.004 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.510 65.0 1.902 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.043 65.0 -1.067 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.213 65.0 6.280 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.037 65.0 1.141 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.949 65.0 4.670 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.812 65.0 -4.414 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.043 65.0 7.709 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.845 65.0 -3.691 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.013 65.0 -1.483 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.919 65.0 3.615 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.355 65.0 -2.685 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.149 65.0 7.679 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.323 65.0 0.723 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.131 65.0 -2.956 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.828 65.0 1.440 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.838 65.0 4.974 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 7.568 65.0 5.145 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.165 65.0 6.657 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.716 65.0 -0.460 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.090 65.0 1.614 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.517 65.0 -6.422 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.714 65.0 4.396 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.810 65.0 -4.397 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.478 65.0 5.744 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.560 65.0 4.165 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.103 65.0 4.582 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.962 65.0 0.823 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.683 65.0 1.849 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.140 65.0 3.048 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.936 65.0 -4.812 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.398 65.0 -9.408 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.599 65.0 -7.051 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.736 65.0 1.837 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.774 65.0 -7.295 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.428 65.0 -3.802 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.439 65.0 4.466 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.912 65.0 -8.352 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 7.722 65.0 -2.080 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.908 65.0 5.349 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.731 65.0 1.729 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.031 65.0 4.119 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.296 65.0 2.758 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.846 65.0 -3.453 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 7.745 65.0 6.292 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.371 65.0 -7.681 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.550 65.0 -1.316 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.906 65.0 -4.769 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.803 65.0 7.620 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.234 65.0 -3.721 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.638 65.0 -3.862 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.249 65.0 -5.597 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.994 65.0 -3.415 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.776 65.0 7.652 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.966 65.0 4.884 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.217 65.0 -4.004 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.485 65.0 -5.058 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.177 65.0 6.872 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.403 65.0 2.315 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.029 65.0 6.466 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.532 65.0 -7.673 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.985 65.0 -4.271 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.107 65.0 -2.953 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.446 65.0 -1.623 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.884 65.0 -6.189 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.322 65.0 -3.042 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.711 65.0 0.730 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.666 65.0 -1.411 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.687 65.0 4.137 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.977 65.0 7.136 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.752 65.0 -1.694 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.889 65.0 3.575 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.479 65.0 -5.603 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.697 65.0 -7.145 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.418 65.0 2.427 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.024 65.0 4.106 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.190 65.0 -7.454 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.680 65.0 -3.517 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.774 65.0 4.214 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.414 65.0 2.078 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.252 65.0 4.366 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.117 65.0 -6.096 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.203 65.0 4.614 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.500 65.0 2.657 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.145 65.0 -5.472 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.015 65.0 -0.167 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.630 65.0 3.705 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.363 65.0 0.895 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.361 65.0 5.766 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -9.369 65.0 -1.687 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.015 65.0 4.490 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.517 65.0 1.054 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.352 65.0 0.256 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.808 65.0 -6.241 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.677 65.0 2.214 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.190 65.0 6.880 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.547 65.0 -0.788 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.583 65.0 -8.911 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.792 65.0 -5.411 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.294 65.0 6.988 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.577 65.0 1.875 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.951 65.0 6.924 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.429 65.0 5.019 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.623 65.0 -1.266 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.793 65.0 7.493 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.752 65.0 8.894 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.289 65.0 -5.268 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.163 65.0 -8.531 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.342 65.0 8.450 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.525 65.0 4.328 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.816 65.0 -5.607 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.225 65.0 -6.741 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.638 65.0 4.358 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.274 65.0 4.064 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.619 65.0 -7.174 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.192 65.0 -0.731 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.501 65.0 -2.162 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.083 65.0 6.285 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.836 65.0 -6.904 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.115 65.0 5.706 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.562 65.0 4.801 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.495 65.0 -5.664 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.618 65.0 -3.936 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.647 65.0 6.997 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.119 65.0 -9.556 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.678 65.0 7.321 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.684 65.0 7.877 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.701 65.0 7.642 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.655 65.0 1.310 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.253 65.0 -6.380 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.542 65.0 -4.720 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.751 65.0 3.835 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.222 65.0 -3.713 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.941 65.0 -6.882 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.195 65.0 -6.095 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.367 65.0 -8.502 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.964 65.0 0.725 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.660 65.0 -4.195 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.057 65.0 -3.936 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.087 65.0 -4.093 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.969 65.0 7.283 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.879 65.0 -0.552 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.294 65.0 -6.285 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.693 65.0 1.191 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.025 65.0 5.140 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.966 65.0 -3.089 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.356 65.0 5.176 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.795 65.0 -5.450 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.105 65.0 -4.445 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.491 65.0 -7.057 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.782 65.0 1.649 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.134 65.0 3.215 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.970 65.0 -3.508 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.334 65.0 -0.013 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.745 65.0 2.362 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.801 65.0 7.875 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.552 65.0 5.028 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.720 65.0 3.104 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.774 65.0 -7.938 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.776 65.0 6.347 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.644 65.0 -5.304 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.467 65.0 -3.350 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.532 65.0 5.472 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.809 65.0 -0.049 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.067 65.0 -5.116 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.299 65.0 -7.310 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.112 65.0 1.881 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 9.306 65.0 -2.969 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.805 65.0 -5.600 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.244 65.0 -1.360 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.772 65.0 -5.740 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.849 65.0 0.172 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.345 65.0 -4.511 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 1.259 65.0 -4.977 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.311 65.0 5.229 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.650 65.0 -1.005 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.507 65.0 3.856 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.606 65.0 3.458 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.265 65.0 8.669 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.217 65.0 3.159 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.147 65.0 9.626 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.528 65.0 0.555 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.111 65.0 -0.411 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.234 65.0 5.522 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.135 65.0 -4.421 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.534 65.0 3.577 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.083 65.0 -3.944 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.135 65.0 -3.973 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.433 65.0 0.011 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.784 65.0 8.450 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.006 65.0 1.463 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.891 65.0 -2.668 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.306 65.0 -6.581 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.511 65.0 6.777 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.031 65.0 -2.425 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.132 65.0 6.607 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.877 65.0 -3.092 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.013 65.0 4.675 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.568 65.0 5.580 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.214 65.0 -6.201 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.902 65.0 3.923 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.731 65.0 -7.024 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.204 65.0 4.240 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.621 65.0 2.087 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.014 65.0 -5.486 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.232 65.0 0.198 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.309 65.0 1.887 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.656 65.0 4.710 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.101 65.0 2.983 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.907 65.0 -5.334 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.413 65.0 -3.593 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.956 65.0 0.919 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.830 65.0 3.038 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.150 65.0 -2.751 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.171 65.0 -0.556 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.582 65.0 1.685 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.736 65.0 -4.975 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.795 65.0 6.987 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.453 65.0 8.756 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.809 65.0 -7.941 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.887 65.0 -8.436 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 7.774 65.0 2.603 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.609 65.0 -4.137 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.134 65.0 0.578 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.271 65.0 -1.616 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.202 65.0 -4.826 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.341 65.0 5.256 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.402 65.0 5.241 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.245 65.0 -4.113 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.453 65.0 4.952 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.753 65.0 8.778 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.922 65.0 -7.733 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.494 65.0 -3.216 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.187 65.0 -2.469 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.063 65.0 6.829 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.774 65.0 -5.416 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.372 65.0 4.077 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.102 65.0 4.112 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.287 65.0 6.596 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.303 65.0 -9.433 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.050 65.0 -8.130 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.187 65.0 4.354 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.923 65.0 7.346 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.604 65.0 -2.912 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.918 65.0 2.909 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.075 65.0 9.289 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.450 65.0 -8.239 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.715 65.0 2.488 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.474 65.0 -8.802 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.816 65.0 -4.186 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.953 65.0 2.413 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.492 65.0 -0.504 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.229 65.0 4.885 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.030 65.0 1.749 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.137 65.0 -3.679 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.159 65.0 3.886 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.803 65.0 1.845 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.661 65.0 -5.248 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.684 65.0 3.652 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.277 65.0 2.031 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.511 65.0 -6.864 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.034 65.0 3.515 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.803 65.0 4.144 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.029 65.0 2.751 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.947 65.0 -1.361 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.541 65.0 5.609 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.104 65.0 8.112 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.362 65.0 -9.163 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.530 65.0 -4.207 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.802 65.0 4.572 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.909 65.0 -1.261 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.772 65.0 9.582 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -8.884 65.0 0.290 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.202 65.0 0.530 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.699 65.0 -1.581 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.299 65.0 4.734 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.666 65.0 -2.823 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.545 65.0 -3.555 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.420 65.0 -5.699 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.878 65.0 7.466 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.813 65.0 -0.268 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.539 65.0 -6.492 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.494 65.0 -5.185 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.953 65.0 3.612 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.329 65.0 -3.510 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.552 65.0 -6.020 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.520 65.0 -1.570 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.070 65.0 8.061 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.753 65.0 -4.484 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.271 65.0 1.119 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.498 65.0 3.221 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.197 65.0 -5.642 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.932 65.0 -6.359 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.398 65.0 -7.605 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.039 65.0 1.874 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.679 65.0 -5.374 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 7.452 65.0 -3.321 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.571 65.0 4.245 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.356 65.0 -6.919 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.132 65.0 -4.772 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.373 65.0 -0.243 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.138 65.0 8.586 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.929 65.0 3.493 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.392 65.0 4.936 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.891 65.0 -3.358 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.651 65.0 2.120 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.249 65.0 4.965 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.345 65.0 9.613 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.266 65.0 -5.042 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.452 65.0 1.795 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.988 65.0 -7.633 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.702 65.0 -4.060 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.325 65.0 -1.013 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.054 65.0 -6.265 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.429 65.0 1.942 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 6.613 65.0 -3.496 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.194 65.0 -4.450 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.682 65.0 6.469 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.626 65.0 6.528 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.324 65.0 -4.929 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.142 65.0 3.122 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.804 65.0 -3.435 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.298 65.0 -7.016 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.563 65.0 8.558 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.895 65.0 2.479 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.516 65.0 -4.864 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 9.041 65.0 4.191 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 9.874 65.0 1.450 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.374 65.0 2.509 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.519 65.0 -0.204 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.334 65.0 4.199 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.059 65.0 9.404 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 2.807 65.0 -7.128 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.040 65.0 2.746 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.119 65.0 -6.564 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.074 65.0 -3.283 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.109 65.0 -4.850 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.012 65.0 0.404 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 0.348 65.0 -8.554 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.835 65.0 7.311 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.584 65.0 -8.788 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.445 65.0 -6.761 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.278 65.0 5.891 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.391 65.0 6.956 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 8.660 65.0 -2.061 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.741 65.0 -5.026 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.662 65.0 -1.564 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.217 65.0 8.317 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.520 65.0 -6.135 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.581 65.0 -9.034 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.676 65.0 -1.925 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.593 65.0 -7.408 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.166 65.0 -4.645 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.764 65.0 -7.609 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.062 65.0 -5.339 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.365 65.0 -1.630 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.118 65.0 3.882 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 7.967 65.0 2.659 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.342 65.0 8.056 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.349 65.0 5.866 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.698 65.0 6.478 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.424 65.0 -4.476 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.987 65.0 -3.362 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.068 65.0 6.064 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 1.862 65.0 -9.049 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.838 65.0 -3.690 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.457 65.0 -2.876 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.753 65.0 7.522 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.637 65.0 4.133 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.414 65.0 9.080 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.494 65.0 -2.328 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 7.236 65.0 -4.566 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.258 65.0 2.738 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.796 65.0 2.114 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -0.640 65.0 4.006 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.724 65.0 5.085 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.587 65.0 4.746 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.310 65.0 -0.599 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.608 65.0 -6.962 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -1.982 65.0 7.587 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.938 65.0 6.439 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.143 65.0 8.243 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.107 65.0 1.247 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.093 65.0 2.310 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.547 65.0 -5.164 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.967 65.0 5.991 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -7.628 65.0 -6.116 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.411 65.0 -7.972 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.587 65.0 1.561 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 5.855 65.0 7.070 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -7.052 65.0 -6.073 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.012 65.0 -4.974 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.047 65.0 7.775 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 5.154 65.0 -3.569 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.735 65.0 -6.678 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.838 65.0 8.875 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.547 65.0 1.877 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.963 65.0 -3.920 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 6.498 65.0 -0.028 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.251 65.0 -4.671 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.931 65.0 -1.009 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -2.782 65.0 3.208 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.441 65.0 -3.315 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.959 65.0 -9.005 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 9.141 65.0 2.778 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.648 65.0 1.488 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 4.980 65.0 1.700 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.326 65.0 1.605 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -9.254 65.0 -0.811 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.938 65.0 0.685 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 4.126 65.0 -8.088 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 2.688 65.0 7.055 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.086 65.0 -3.447 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie 3.205 65.0 -4.529 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -2.542 65.0 3.088 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -8.157 65.0 2.120 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -3.173 65.0 7.248 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.301 65.0 -5.535 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -4.177 65.0 -4.138 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -6.692 65.0 -7.073 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.692 65.0 1.846 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -5.310 65.0 6.626 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -1.482 65.0 5.978 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -0.952 65.0 -3.927 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 8.147 65.0 2.818 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -5.020 65.0 1.561 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -6.605 65.0 -4.625 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 3.157 65.0 -7.268 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ],
+    [
+      "summon minecraft:zombie -4.409 65.0 -3.825 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie -3.645 65.0 -7.509 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}",
+      "summon minecraft:zombie 0.695 65.0 5.794 {IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:[\"cs557_enemy\"]}"
+    ]
+  ],
+  "qa": false,
+  "task": "native_human_endless_batch",
+  "attempts": 1,
+  "practice_attempts": 0,
+  "limit_game_seconds": 300,
+  "batch_size": 3,
+  "weapon": "iron_sword",
+  "armor": "iron",
+  "healing": false,
+  "comparison": "One human attempt against the selected 42-kill agent showcase; not an average-vs-average study.",
+  "template_sha256": "ba01c48ae92ba6f7eea53f780e09fba12d0c899d03abbd5af6508f3499573299",
+  "agent_demo_model_sha256": "5758584a0e8aa07d667ed039caa5165c8ec1c2b54925146fd8e7f39ab4c0076f"
+}

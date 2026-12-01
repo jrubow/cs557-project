@@ -1,6 +1,6 @@
 # A1 research poster and project closeout
 
-**[Download the A1 PDF](CS557_A1_Research_Poster.pdf)** | [Original-plan audit](PLAN_AUDIT.md) | [Human session instructions](HUMAN_SESSION.md) | [Meeting videos and full walkthrough](../meeting-20261125/README.md)
+**[Download the A1 PDF](CS557_A1_Research_Poster.pdf)** | [Original-plan audit](PLAN_AUDIT.md) | [Human vs. agent and both videos](human-comparison/README.md) | [Five-scenario agent check](five-scenario-check/README.md) | [Meeting videos and full walkthrough](../meeting-20261125/README.md)
 
 The poster is **A1 portrait, exactly 594 x 841 mm (23.39 x 33.11 inches)**, with embedded fonts, vector charts and clickable references. Print at **100% / actual size on A1**, without fitting to Letter or A4. The preview below is for reading on screen; print the PDF. Author names match the original planning document.
 
@@ -14,15 +14,36 @@ The final survival recipe was chosen using development scenarios before the rese
 
 Behavior traces support improved aiming and some critical-hit and retreat-attack behavior. They do not establish consistent focus fire or reliable wall escape. The 42-kill batch video is a selected showcase from a different task, not the policy's average score.
 
+One experienced human playing normal Minecraft matched that showcase at **42 kills and 14 endless batches**. The human survived **192.55 game seconds**, the agent **196.25**, and both died. The human made one attempt with no endless practice or retry; the agent video is the best of three recordings. This tie describes these two runs, not equal average skill. See the [recorded comparison and protocol limits](human-comparison/README.md).
+
 The new equipment study shows strong dependence on gear: **10/60 iron-reference wins, 0/60 with a wooden sword, 27/60 with a diamond sword, 0/60 with leather armor, and 57/60 with diamond armor**. These are the same frozen policies on matched fresh scenarios, changing one component at a time. The 95% diamond-armor result describes an easier equipment condition; it does not replace the standard iron-equipment reserved test. See [all transfer results](EQUIPMENT_RESULTS.md).
 
 ## Added for the poster
 
-- Original nine-run training curves, with equal weight per training seed, saved in `learning-curve-bins.csv` and vector figures. The changing curriculum is labeled explicitly.
+- Original nine-run training curves, with equal weight per training seed, saved in `learning-curve-bins.csv` and vector figures. The changing curriculum is labeled explicitly. Behavior annotations mark observed C seed-0 checkpoints; their measurements and source hashes are saved in [behavior-milestones.json](behavior-milestones.json).
 - Successful five-wave completion time: `completion-times.csv` / JSON. Failed-episode duration is excluded; no wins means an undefined successful-completion time, not zero seconds.
 - Frozen-policy equipment transfer: `equipment/` holds the protocol, complete per-model/per-profile episodes, receipts and saved configurations; `equipment-summary.json` gives seed-level results. Three preselected policies x five profiles x 20 fresh scenarios = 300 episodes. No policy was trained or reselected.
-- An executable human benchmark: two practice plus five scored rounds, separate files, anonymous IDs, ready screens and matched PPO scenarios. **Actual human results remain pending.** The frozen agent has completed the five comparison scenarios: **4.2 average waves, 12.2 average kills, and 2/5 five-wave wins**. The poster's agent column is calculated from [the saved episode records](human-comparison/README.md); this small comparison does not replace the larger reserved test.
+- A completed, video-recorded human comparison in native Minecraft endless mode: one human attempt versus the selected batch-agent showcase. The poster reads [the saved human result](human-comparison/human-result.json) and original agent episode directly.
+- A separate [five-scenario agent check](five-scenario-check/README.md): **4.2 average waves, 12.2 average kills, and 2/5 five-wave wins**. Its unchanged records remain in the supporting packet, outside the human comparison; the check is omitted from the poster. It does not replace the larger reserved test. The abandoned diagram protocol and its one practice round are retained there as historical evidence.
 - A traceable audit of the original two-page plan, including approved compact actions and explicitly optional RGB/mixed-enemy work.
+
+## Behavior labels on the training graph
+
+- **102,400 training actions: first sampled critical-hit cues.** The behavior pass recorded 2 cues in 10 scenarios, versus zero at the sampled 10,240 and 51,200 checkpoints. The independent earlier critical-cue study found the same first sampled checkpoint, with 6 cues in its separate episodes.
+- **501,760 training actions: first qualifying hit-and-retreat windows.** Seven one-second windows across 6 of 10 scenarios dealt damage while moving backward and away from a nearby enemy, with none received. Earlier sampled checkpoints through 296,960 had zero qualifying windows.
+- **1,000,448 training actions: aiming progress.** 27.8% of 943 attack requests fell inside the geometric aiming band, versus 13.4% at 102,400 training actions. This is the original training endpoint, not a claim that aiming began at 1M.
+
+These annotations come from separate replays of **one C seed-0 lineage**, using ten matched scenarios per checkpoint. The plotted curves still average three training seeds for each A/B/C condition. Arrows align checkpoints with the training-time axis; their height follows the C group mean and is not a behavior score. Sampled observations cannot identify an exact learning time, establish intent, or show that all seeds learned a behavior together. Critical cues are deduplicated nearby attack sounds, and the aiming band is a geometric proxy. The [full behavior analysis](../final-study-20261122/README.md#behavior-interpretation) gives definitions and later checkpoints.
+
+## Hardware, timing and future work
+
+The [verified hardware inventory](hardware-inventory.json) records this project's PC: **AMD Ryzen 7 9800X3D (8 cores), NVIDIA GeForce RTX 3080 Ti (12 GiB VRAM), and 32 GiB installed RAM**. The original checkpoint metadata records **CPU-based PPO**, one Minecraft environment and hidden layers of 128/128 units. The GPU specification describes the machine; it does not mean PPO training used CUDA.
+
+[hardware-summary.json](hardware-summary.json) derives timing from the nine original A/B/C training monitors. Their last completed episodes cover roughly one million environment actions in **1.27-1.93 wall-clock hours** (about **144-219 actions/second**). The poster rounds this to 1.3-1.9 hours. These monitor windows include the work occurring during training, but exclude unfinished final episodes and later save/cleanup. They are observed end-to-end timings, not an isolated CPU/GPU benchmark or a guarantee for later configurations.
+
+The single-PC compute and time budget motivated a compact model and limited the amount of training and tuning. We did not benchmark the largest network the hardware could hold. Throughout the poster, **training actions** means sampled environment actions, normally held for four Minecraft ticks. These counts are not PPO gradient updates; an update learns from a batch of collected actions.
+
+The future-work section proposes a trained CNN visual adapter to predict C-like state features from RGB images, followed by policy fine-tuning toward fully visual control. This remains a proposal, not an implemented conversion. Other proposed extensions are shields for blocking, food with a movement-speed cost while eating and hunger restoration to enable healing, and items needing more complex controls. These would require additional observations/action support, training and evaluation, beyond the project's allocated time and resources.
 
 ## Rebuild
 
@@ -34,15 +55,19 @@ python scripts/build_a1_poster.py
 pdftoppm -scale-to 1800 -singlefile -png reports/poster-20261129/CS557_A1_Research_Poster.pdf reports/poster-20261129/poster-preview
 ```
 
+For an existing packet, `python scripts/analyze_poster.py --learning-only` rebuilds the training plot, behavior annotations, hardware timing summary and their analysis metadata. Then rebuild the PDF and preview as above. Run the full analysis command to refresh wording in every figure.
+
 The poster builder uses Windows Arial fonts. The build used NumPy 2.4.6, Matplotlib 3.11.2, ReportLab 4.4.9 and pypdf 6.21.4. On this PC the existing training Python supplies analysis dependencies and the Codex bundled Python supplies PDF dependencies. No changes to the training algorithms or checkpoints are needed to rebuild the poster.
 
 `scripts/build_a1_poster.py` checks text-box heights and exact page dimensions are checked after rendering. `analysis-summary.json` records hashes of numeric inputs; `MANIFEST.json` records the final packet hashes and validation. The original scientific results remain unchanged. On `submission-ready`, duplicate meeting exports, redundant viewing assets, SVG figure exports and the layout diagnostic were omitted; the complete historical packets remain on `codex/windows-validation`.
 
 The submission build exports PNG/PDF figures without recreating the removed SVGs. An optional layout diagnostic can be written outside the packet with `scripts/build_a1_poster.py --layout-report <path>`. Neither is required to view the poster or reproduce its numerical analysis.
 
-The November 30 poster revision simplifies the language, explains the actual reward values, adds the endless batch showcase and its separate fresh-check average, and includes a table for matched human/agent results. The agent's five-scenario results are filled in; human scores remain pending. The equipment results now use a compact table; the full equipment chart is still available in `figures/`. Poster links and the QR code point to `submission-ready`.
+The November 30 poster revision simplifies the language, explains the actual reward values, and adds the endless batch showcase and its separate fresh-check average. The human/agent table contains the completed native endless comparison: kills, batches and survival time, with one human attempt and the agent's best of three recordings identified. Its column headings link to the two videos. The conclusion states that the policy achieved a comparable score in this run; the data do not establish general inferiority or superiority to expert players. The five-scenario check, detailed training-graph explanation and separate "What did it learn?" block are omitted from the poster; their evidence and definitions remain in this packet. The equipment results use a compact table; the full chart remains in `figures/`. For manual submission, the poster also omits the QR code, repository footer and decorative green rules at the top and bottom.
 
 The packet's `.gitattributes` preserves its exact file bytes, including CSV newlines. Manifest hashes of repository source code normalize CRLF to LF for cross-platform checkouts; the equipment protocol separately retains the raw hashes of files actually used on this Windows PC.
+
+The later full-text revision follows the author's supplied conversational writing sample: it explains what we did, what the numbers mean and why the choices matter. All nine sections and the chart wording were reviewed. Terms such as CNN are explained in place, while measured results, reward values, hardware, sample counts and comparison limits stay the same. The behavior labels describe detected sounds, attacks while backing away and the existing aiming-band measure; they do not turn those proxies into confirmed hit rates or exact learning times.
 
 ## Equipment protocol
 
@@ -62,4 +87,4 @@ Reproducing an already published scenario set is a replication, not a new held-o
 
 ## What is still needed?
 
-One team member should complete the [human session](HUMAN_SESSION.md). Until then, the poster says human data are pending. RGB policies, mixed enemies, adversarial spawn layouts and broad world generalization are uncompleted optional extensions, not results of this study. The full list is in the [audit](PLAN_AUDIT.md).
+The [human session is complete](HUMAN_SESSION.md), under the user-approved native endless protocol. The same-observation/action five-wave human experiment from the original plan was replaced, not completed as originally written. Review the final poster with collaborators. RGB policies, mixed enemies, adversarial spawn layouts and broad world generalization remain optional extensions, not results of this study. The full status is in the [audit](PLAN_AUDIT.md).

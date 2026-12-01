@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "recording_started_utc": "2026-12-01T03:51:34.418122+00:00",
+  "attempt_started": true,
+  "attempt_complete": true,
+  "window_title": "Minecraft* 1.21 - Singleplayer",
+  "video_only": true,
+  "wall_timeout": null,
+  "recorder_pid": 6244,
+  "frames_confirmed": 5,
+  "start_observed_utc": "2026-12-01T03:52:29.366923+00:00",
+  "approximate_start_video_seconds": 54.93700000003446,
+  "approximate_end_video_seconds": 247.48400000005495,
+  "capture_exit_code": 0,
+  "video": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\outputs\\native-human-session\\one-shot-video\\full-recording.mp4",
+  "video_bytes": 202822629,
+  "video_sha256": "1795d1be9c497ff520d95fc3f7701ecc074944cc0c0a728e700776d50dbd3a66",
+  "finished_utc": "2026-12-01T03:55:51.214871+00:00"
+}

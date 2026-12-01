@@ -1,4 +1,5 @@
 """Reproduce poster figures from published episode and training logs (no simulator)."""
+import argparse
 import csv
 import hashlib
 import json
@@ -37,7 +38,52 @@ def save(fig, name):
     plt.close(fig)
 
 
+def behavior_milestones(inputs):
+    paths=[ROOT/"reports/final-study-20261122"/name for name in
+           ("behavior-summary.json", "episode-summary.json", "critical-history.json")]
+    inputs.extend(paths)
+    summary,episodes,crit_history=[json.loads(p.read_text()) for p in paths]
+    if not summary["critical_sensor_validated"] or not crit_history["sensor_validated"]:
+        raise ValueError("Critical-cue annotations require the validated sensor")
+    history=sorted((r for r in summary["records"] if r["name"].startswith("history-")),key=lambda r:r["steps"])
+    first_crit=next(r for r in history if r["crit_cues"]>0)
+    independent_crit=next(r for r in crit_history["checkpoints"] if r["score"]["critical_sound_events"]>0)
+    if first_crit["steps"]!=independent_crit["steps"]:
+        raise ValueError("The two critical-cue passes disagree on the earliest sampled checkpoint")
+    first_retreat=next(r for r in history if r["retreat_unanswered"]>0)
+    retreat_episodes=[e for e in episodes if e["evaluation"]==first_retreat["name"]]
+    if len(retreat_episodes)!=first_retreat["episodes"] or sum(e["unanswered_retreat_windows"] for e in retreat_episodes)!=first_retreat["retreat_unanswered"]:
+        raise ValueError("Retreat milestone does not reproduce episode evidence")
+    aim=next(r for r in history if r["name"]=="history-c1000000")
+    events=[
+        dict(behavior="critical_hit_cues",checkpoint=first_crit["name"],steps=first_crit["steps"],
+             interpretation="Earliest sampled checkpoint with a critical sound cue; not exact learning onset.",
+             count=first_crit["crit_cues"],episodes=first_crit["episodes"],attack_requests=first_crit["attack_requests"],
+             earlier_sampled_counts=[dict(steps=r["steps"],count=r["crit_cues"]) for r in history if r["steps"]<first_crit["steps"]],
+             independent_pass_cues=independent_crit["score"]["critical_sound_events"],
+             label=f"{first_crit['steps']/1000:.0f}k: crit sounds detected\n{first_crit['crit_cues']} sounds in {first_crit['episodes']} tests"),
+        dict(behavior="hit_and_retreat",checkpoint=first_retreat["name"],steps=first_retreat["steps"],
+             interpretation="Earliest sampled damage-dealt/no-damage-received retreat window; not proof of intent or exact onset.",
+             count=first_retreat["retreat_unanswered"],episodes=first_retreat["episodes"],
+             episodes_with_behavior=sum(e["unanswered_retreat_windows"]>0 for e in retreat_episodes),
+             earlier_sampled_counts=[dict(steps=r["steps"],count=r["retreat_unanswered"]) for r in history if r["steps"]<first_retreat["steps"]],
+             label=f"{first_retreat['steps']/1000:.0f}k: hits while backing away\nSeen in {sum(e['unanswered_retreat_windows']>0 for e in retreat_episodes)} of {first_retreat['episodes']} tests"),
+        dict(behavior="aiming_progress",checkpoint=aim["name"],steps=aim["steps"],
+             interpretation="Descriptive 1M endpoint, not the onset of aiming. Alignment uses a geometric band, not an exact entity raycast.",
+             aligned_percent=aim["aligned_percent"],episodes=aim["episodes"],attack_requests=aim["attack_requests"],
+             reference_steps=first_crit["steps"],reference_aligned_percent=first_crit["aligned_percent"],
+             label=f"1M: better aim\n{aim['aligned_percent']:.0f}% of attacks in aim band")]
+    result=dict(condition="C",training_seed=0,scenarios=list(range(53000,53010)),events=events,
+        caveat="Separate checkpoint replays from one C seed-0 lineage, not all A/B/C runs. Sampled evidence cannot date exact learning onset. Arrow locations align the training-time axis with the C group mean; they do not measure behavior in the plotted training episodes.",
+        source_sha256={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+    write_json(OUT/"behavior-milestones.json",result)
+    return result
+
+
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--learning-only",action="store_true",help="Rebuild training/behavior figures and hardware timing using an existing analysis packet")
+    args=parser.parse_args()
     (OUT / "figures").mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 18, "axes.labelsize": 18,
                          "xtick.labelsize": 17, "ytick.labelsize": 16, "axes.titleweight": "bold",
@@ -45,6 +91,7 @@ def main():
     inputs = []
     learning = []
     coverage = []
+    throughput = []
     for condition in "ABC":
         for seed in range(3):
             matches = list((ROOT / f"reports/meeting-20261125/evidence/training-logs/cs557-live/{condition}_seed{seed}").glob("logs*/env0.monitor.csv"))
@@ -55,6 +102,10 @@ def main():
             rows = read_csv(path)
             steps = np.cumsum([int(row["l"]) for row in rows])
             coverage.append(dict(condition=condition, training_seed=seed, completed_episodes=len(rows), last_completed_step=int(steps[-1])))
+            wall_seconds=float(rows[-1]["t"])
+            throughput.append(dict(condition=condition,training_seed=seed,completed_actions=int(steps[-1]),
+                monitor_wall_seconds=wall_seconds,actions_per_second=float(steps[-1])/wall_seconds,
+                wall_hours=wall_seconds/3600,source=path.relative_to(ROOT).as_posix()))
             for end in range(50000, 1000001, 50000):
                 chosen = [r for r, step in zip(rows, steps) if end-50000 < step <= end]
                 if not chosen:
@@ -64,32 +115,63 @@ def main():
                                      kills=statistics.mean(float(r["kills"]) for r in chosen)))
     with (OUT / "learning-curve-bins.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=learning[0]); writer.writeheader(); writer.writerows(learning)
-    fig, ax = plt.subplots(figsize=(10, 3.8), layout="constrained")
+    inventory_path=OUT/"hardware-inventory.json"
+    model_path=ROOT/"reports/meeting-20261125/checkpoints/C_1M_seed0/final.json"
+    inputs.extend((inventory_path,model_path))
+    model=json.loads(model_path.read_text())
+    hardware=dict(inventory=json.loads(inventory_path.read_text()),training_device=model["device"],
+        parallel_environments=model["config"]["training"]["n_envs"],policy_layers=model["config"]["training"]["policy_layers"],
+        original_training_runs=throughput,
+        min_wall_hours=min(r["wall_hours"] for r in throughput),max_wall_hours=max(r["wall_hours"] for r in throughput),
+        min_actions_per_second=min(r["actions_per_second"] for r in throughput),max_actions_per_second=max(r["actions_per_second"] for r in throughput),
+        timing_method="Elapsed wall time in the last completed-episode monitor row, with cumulative completed environment actions as denominator. These original runs cover approximately 1M actions; unfinished final episodes and later save/cleanup are outside this window. This is end-to-end observed training throughput, not a CPU/GPU component benchmark.",
+        constraint="A single-PC compute/time budget motivated the compact MLP and bounded training. No maximum model-size or alternative-hardware benchmark was performed.",
+        source_sha256={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in [inventory_path,model_path,*[ROOT/r["source"] for r in throughput]]})
+    write_json(OUT/"hardware-summary.json",hardware)
+    milestones=behavior_milestones(inputs)
+    fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
     for condition, color in zip("ABC", COLORS):
         vals = np.array([[r["waves"] for r in learning if r["condition"] == condition and r["training_seed"] == seed] for seed in range(3)])
         x = np.arange(50000, 1000001, 50000)/1e6
         mean, sd = vals.mean(axis=0), vals.std(axis=0, ddof=1)
         ax.plot(x, mean, color=color, linewidth=3, label=condition)
         ax.fill_between(x, np.maximum(0, mean-sd), mean+sd, color=color, alpha=.13, linewidth=0)
+        if condition=="C": c_mean=mean
     for step in (.1, .3):
         ax.axvline(step, color="#939DA3", linestyle=":", linewidth=1.5)
-    ax.set(xlabel="Training decisions (millions)", ylabel="Waves completed", ylim=(0, 5), xlim=(0, 1))
-    ax.legend(ncol=3, frameon=False, loc="upper left"); style(ax); save(fig, "learning-curves")
+    placements=[((.025,4.45),"left"),((.39,4.45),"left"),((1.015,3.48),"right")]
+    for event,(position,align) in zip(milestones["events"],placements):
+        step=event["steps"]/1e6
+        ax.annotate(event["label"],xy=(step,float(np.interp(step,x,c_mean))),xytext=position,
+                    fontsize=14.5,ha=align,va="top",color="#20333D",linespacing=1.25,
+                    bbox=dict(boxstyle="round,pad=.25",fc="white",ec="none",alpha=.95),
+                    arrowprops=dict(arrowstyle="->",color="#52636C",lw=1.3,connectionstyle="angle,angleA=0,angleB=90,rad=4"))
+    ax.set(xlabel="Training actions (millions)", ylabel="Waves cleared", ylim=(0, 5), xlim=(0, 1.035))
+    ax.legend(ncol=3, frameon=False, loc="upper left",bbox_to_anchor=(0,1.13),fontsize=16)
+    style(ax); save(fig, "learning-curves")
+    if args.learning_only:
+        summary=json.loads((OUT/"analysis-summary.json").read_text())
+        summary["training_coverage"]=coverage
+        summary["behavior_annotations"]=milestones["caveat"]
+        summary["inputs"].update({p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs})
+        write_json(OUT/"analysis-summary.json",summary)
+        print(json.dumps(dict(behavior_milestones=[e["steps"] for e in milestones["events"]])))
+        return
 
     summary_path = ROOT / "reports/study-20261121/summary.csv"
     inputs.append(summary_path)
     original = read_csv(summary_path)
     abc = original[:3]
-    fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 3.8), layout="constrained")
     ax.bar(range(3), [float(r["waves_completed_mean"]) for r in abc], yerr=[float(r["waves_completed_sd"]) for r in abc],
            color=COLORS, width=.55, capsize=8, error_kw={"linewidth": 2})
     for i, r in enumerate(abc):
         ax.text(i, float(r["waves_completed_mean"])+float(r["waves_completed_sd"])+.14,
                 f"{float(r['waves_completed_mean']):.2f}", ha="center", fontweight="bold", fontsize=23)
-    ax.axhline(2.54, color="#66717C", linestyle="--", linewidth=1.5, label="Scripted full: 2.54")
+    ax.axhline(2.54, color="#66717C", linestyle="--", linewidth=1.5, label="Hand-coded agent: 2.54")
     ax.legend(frameon=False,loc="upper right",fontsize=16)
     ax.set(xticks=range(3), xticklabels=["A\nKills + waves", "B\nAdds damage feedback", "C\nAlso limits view"],
-           ylabel="Waves completed (of 5)", ylim=(0, 5), xlim=(-.5, 2.5))
+           ylabel="Waves cleared (out of 5)", ylim=(0, 5), xlim=(-.5, 2.5))
     style(ax); save(fig, "abc-test")
 
     completion = []
@@ -111,15 +193,15 @@ def main():
         caveat="Unequal success subsets: completion speed is descriptive, not an unbiased speed comparison. Original 1M/2M test had no successes, so successful-completion time is undefined."))
     with (OUT / "completion-times.csv").open("w", newline="") as stream:
         writer=csv.DictWriter(stream, fieldnames=completion[0]); writer.writeheader(); writer.writerows(completion)
-    fig, ax = plt.subplots(figsize=(10, 4.0), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10, 3.5), layout="constrained")
     x = np.arange(3)
     parent=[final[f"parent_2M_seed{i}"]["waves"] for i in x]
     survival=[final[f"survival10_4M_seed{i}"]["waves"] for i in x]
-    ax.bar(x-.17, parent, .32, label="Before: 2M decisions", color="#9CAAB3")
-    ax.bar(x+.17, survival, .32, label="After: 4M decisions", color="#448748")
+    ax.bar(x-.17, parent, .32, label="Before: 2M actions", color="#9CAAB3")
+    ax.bar(x+.17, survival, .32, label="After: 4M actions", color="#448748")
     for i in x:
         ax.text(i+.17, survival[i]+.1, f"{final[f'survival10_4M_seed{i}']['wins']}/50 wins", ha="center", fontsize=16)
-    ax.set(xticks=x, xticklabels=["Run 1", "Run 2", "Run 3"], ylabel="Waves completed (of 5)", ylim=(0, 5.1))
+    ax.set(xticks=x, xticklabels=["Run 1", "Run 2", "Run 3"], ylabel="Waves cleared (out of 5)", ylim=(0, 5.1))
     ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=16); style(ax); save(fig, "reserved-test")
 
     transfer = None
@@ -171,8 +253,8 @@ def main():
         report.extend(["", "The iron reference uses the same new scenarios as the altered profiles; comparisons do not substitute the older reserved-test baseline. These results measure sensitivity to equipment strength, not a newly learned strategy. The policy receives no explicit equipment indicator. Armor changes the incoming-damage regime; sword changes alter combat effectiveness. This is exploratory transfer in the existing arena, not world or enemy-type generalization.", "", "Successful-completion time is included in the JSON only among wins; profiles with unequal success sets should not be compared as if they solved identical episodes. Raw results and each profile's effective configuration are retained in `equipment/`."])
         (OUT / "EQUIPMENT_RESULTS.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     write_json(OUT / "analysis-summary.json",dict(original_comparison=abc, final_test=final,
-        training_coverage=coverage, equipment=transfer,
-        curve_method="Nonoverlapping 50k-decision bins of completed training episodes; average within each seed, then equal-weight mean +/- sample SD across three seeds. Curriculum changes task difficulty; these are not held-out learning curves.",
+        training_coverage=coverage, equipment=transfer,behavior_annotations=milestones["caveat"],
+        curve_method="Nonoverlapping 50k-action bins of completed training episodes; average within each seed, then equal-weight mean +/- sample SD across three seeds. Curriculum changes task difficulty; these are not held-out learning curves.",
         inputs={str(p.relative_to(ROOT)).replace("\\", "/"):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}))
     print(json.dumps(dict(completion_times=completion, equipment=transfer),indent=2))
 

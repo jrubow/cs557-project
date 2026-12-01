@@ -1,24 +1,24 @@
 {
   "created_utc": "2026-11-30T04:28:49.363183+00:00",
   "page_mm": [
-    594.0001666666667,
-    840.9999972222221
+    594,
+    841
   ],
   "pages": 1,
   "text_fonts": [
     {
       "resource": "/F1-0",
-      "name": "/FJUHIJ+DejaVuSans",
+      "name": "/DDJGDC+DejaVuSans",
       "embedded": true
     },
     {
       "resource": "/F1-1",
-      "name": "/CBVXBE+DejaVuSans",
+      "name": "/UZLWLR+DejaVuSans",
       "embedded": true
     },
     {
       "resource": "/F1-2",
-      "name": "/BPVRWR+DejaVuSans",
+      "name": "/EKLXRH+DejaVuSans",
       "embedded": true
     },
     {
@@ -42,34 +42,44 @@
     "passed": 94,
     "skipped": 0
   },
-  "visual_qa": "Agent-results update rendered at 2400 pixels and visually inspected: one-page A1 layout, readable comparison table with three human Pending cells and agent 4.2 / 12.2 / 2/5; no clipping or overlap. Embedded visible text fonts and exact size verified.",
-  "human_data": "Pending; preparation and interface tests only",
+  "visual_qa": "Full conversational rewrite rendered at 2400 pixels and visually reviewed. All nine sections, chart labels, tables and references fit on one A1 portrait page with no overlap or clipping. Numbers, input hashes, evidence files, visible embedded fonts and video/reference links verified.",
+  "human_data": "Completed November 30 local time: one native endless attempt, 42 kills, 14 batches, 192.55 game seconds, death; selected agent showcase 42/14/196.25 seconds.",
   "equipment_episodes": 300,
   "equipment_cleanup": "Original supervisor receipt is not clean; independent postflight found no project runtime. See both receipts and README. PID-reuse guard was fixed afterward.",
   "source_sha256": {
     "combat_rl/human.py": "ea5770b8afb471c426c02f64e812aac4dd83395385eeef6978c48ad65a831ef5",
     "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
     "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
-    "scripts/analyze_poster.py": "d04e6388a1f9cd345ab3bc7adebabce7ec7869f75586f6d6203b3f6c7c7e34ca",
-    "scripts/build_a1_poster.py": "df37a9d048ec3f96e9e8541cfb3081f6029634c4ea2cb46c430d6a869bfa4b1b",
+    "scripts/analyze_poster.py": "c07dc942cc4a86a94ca5383dae074066051e5954cbf306f54377c0d7e1781c16",
+    "scripts/build_a1_poster.py": "3b3c1fbcf9bb6533f9c7500b153cc9b4ebe70a4f4475ce69ae765423ec918d1c",
     "scripts/start_human_session.ps1": "ada07984cb312780c3f6b25948f807b1d7a56d8b8bed1f95f8f8201e693db7e2",
     "scripts/windows_run.py": "7e4addb82800cf7d15ee0fae23094e5875a99486cc64fbb8b7faa1384b10223a",
     "tests/test_equipment_eval.py": "73df35d32c43839a9fb4c50d4b560775c35de6353f2711dceb6c55cc9538e835",
     "tests/test_human_session.py": "f9092428450da414ae5d25aee64bd889b7566d8bd2ad7012a243c3b65c6aa7a1",
-    "tests/test_windows_supervisor.py": "14cefed38090d128ffa6f1a0e6c978a5da6d62dd846d53129cbcf390610cf541"
+    "tests/test_windows_supervisor.py": "14cefed38090d128ffa6f1a0e6c978a5da6d62dd846d53129cbcf390610cf541",
+    "scripts/record_native_human.py": "23d9b7750dfdd0a22423745341ee9402ba0f5d407f4370a8457208e06f11befd",
+    "native-human/settings.gradle": "31bc547acab7d9a655c1169c36d05901026d336ff2ab16454d52c427c36259b8",
+    "native-human/build.gradle": "34cecfca80117e710e69f77aac8c2293d4c75668293d4d9a2f91c37c29b5a7ae",
+    "native-human/src/main/resources/fabric.mod.json": "903e055c03ae8440e45ce3f1c53964447d79c740c63a8b1f53adbdd2349cba3c",
+    "native-human/gradle.properties": "9d7d76f05d69362c177cc449199e0b15fed9a650253e1fd2c6ea28ba96a00023",
+    "combat_rl/native_human_pack.py": "3da7b6dfa678c61d2ba247c906f49bf49c78a6a3dc3139fda620cf648ed5a621"
   },
   "files": {
     ".gitattributes": {
-      "bytes": 68,
-      "sha256": "d5e63a8bb2a4afc3bc47b014693d66b7f56a33f70473f71fa8347c82b8ec711a"
+      "bytes": 202,
+      "sha256": "59fd58a9caa0d064b2aac2ba25d8948975ff181b34aabf2094f7aa51c4e2f112"
     },
     "analysis-summary.json": {
-      "bytes": 11435,
-      "sha256": "311da358b404269a59455abd739df4466feb73b9d15c3a767ed5c15f2ce19b71"
+      "bytes": 12359,
+      "sha256": "1c585bbc39f95b0181d21ca486fcdff403949c23aa340e34e17072ca55ec9ba7"
     },
     "arena-frame.jpg": {
       "bytes": 36313,
       "sha256": "bd39401617b251c948a9d491f15bf51529118fa645635b0ec025ae60ad9f9b43"
+    },
+    "behavior-milestones.json": {
+      "bytes": 2721,
+      "sha256": "76c58f0a93c0853db11332633d72aa2a3efc7b305c315d0202f18a23f3ef6fbf"
     },
     "completion-times.csv": {
       "bytes": 388,
@@ -80,8 +90,8 @@
       "sha256": "c4b9b08c4a58fe1ec3ae9bfd6d636471dd5c0d623695738a0891d4daa08f80db"
     },
     "CS557_A1_Research_Poster.pdf": {
-      "bytes": 277206,
-      "sha256": "b2079e00697e752d9b5399424db733e713aeaad622f9792787e6b58c820d4220"
+      "bytes": 264557,
+      "sha256": "9069e50dd4cd0893dff8539551d7a398bee4912ea0ef8f3114a35f2793052be5"
     },
     "equipment/diamond_armor_seed0.csv": {
       "bytes": 2197,
@@ -228,40 +238,148 @@
       "sha256": "ef99da15e249d6296f8f0e7d81b72f14b1f7c38f3f7a6365065028a8f1ec744f"
     },
     "figures/abc-test.pdf": {
-      "bytes": 18399,
-      "sha256": "5440d5154628fd70895bdcfe14770d6df25c866f07d198bac283dc5f4e3fa9e4"
+      "bytes": 18358,
+      "sha256": "58ecd86db3271c3a87f5cb9d4143fa42b5750a4e250d03d855a429076ba05261"
     },
     "figures/abc-test.png": {
-      "bytes": 57228,
-      "sha256": "09a0c1c57664d1d0e47f25ee8b986330d43ebd377f4fa96f3fd7fe93abfcfc63"
+      "bytes": 56236,
+      "sha256": "c557426d77c1e6c03b7ef976607780c2bd711ed830ed92bd3afea95000746e56"
     },
     "figures/equipment-transfer.pdf": {
       "bytes": 14330,
-      "sha256": "074c25a6f9d9607308f692a8e5d6c3a628576b5a1224ffe5f6ed04e9c7ffd950"
+      "sha256": "74a3ebbcc095c90c7882297bc98976b5bda8893bde44e2976cbab7f63b9bb043"
     },
     "figures/equipment-transfer.png": {
       "bytes": 68066,
       "sha256": "f43b1d5c43fa31f1531d9dbab4a3f12d428a39c72f34b6784f886b1079130c66"
     },
     "figures/learning-curves.pdf": {
-      "bytes": 13116,
-      "sha256": "e27bc0b27273b2f0c2b1d0a5aae2fa225ad721a26e138e5118169285fbab5ea5"
+      "bytes": 16833,
+      "sha256": "ece32f4cbbdab9ef679b519b574a244179ca7a5f653b9c1129f2a9db36a1a8bd"
     },
     "figures/learning-curves.png": {
-      "bytes": 79532,
-      "sha256": "a18b8db578c4ee38d8076bc722016a08c1c579e9cfd10a8b3a267f721db5cf65"
+      "bytes": 121815,
+      "sha256": "668444766895c19b62a1ab54f902c0917aa3b0e5d3f8ac37ec9b30c3012aeac6"
     },
     "figures/reserved-test.pdf": {
-      "bytes": 12894,
-      "sha256": "06f92b962d4b0d6e0a39da1c5a73d9afca4e2fe18621193bd0be71e53dc920fc"
+      "bytes": 12672,
+      "sha256": "332e1e29607c63f9ba47a2fc61947b3d63177c5aa6bf91f9258683f26aec4184"
     },
     "figures/reserved-test.png": {
-      "bytes": 57088,
-      "sha256": "4817e4a380248841a91ceb7479536e1c63a69500a0093a0378ee6b264fcffed6"
+      "bytes": 55504,
+      "sha256": "b058a7660831aa1ac16513da5f97ed7abb30a308e77f83f34538a733dd684808"
+    },
+    "five-scenario-check/abandoned-diagram-session/practice.csv": {
+      "bytes": 291,
+      "sha256": "a0c444c23a4dc12998e8abc84872ed87e149069b4261a962779a5029bfd17422"
+    },
+    "five-scenario-check/abandoned-diagram-session/practice.json": {
+      "bytes": 2052,
+      "sha256": "ae8ca2c15aaa9f22870a45c903867d4ddf61e4bc6746cfe57fd8654c04c8dd8d"
+    },
+    "five-scenario-check/abandoned-diagram-session/protocol-amendment.json": {
+      "bytes": 360,
+      "sha256": "0d7902c8641c78f3b2a4f8cf49afc54cec49af3c414742f0fc09f242b7c0fdd6"
+    },
+    "five-scenario-check/abandoned-diagram-session/protocol.json": {
+      "bytes": 1153,
+      "sha256": "c16d75714a653a9a95c88ad2056157db77dce7e789d01dcc3c1bbae82656ec8b"
+    },
+    "five-scenario-check/abandoned-diagram-session/session-status.json": {
+      "bytes": 105,
+      "sha256": "494d966362e314cfdce4031ef2be7972b0130910d3d3a28c9ba10a9c4a99b860"
+    },
+    "five-scenario-check/agent-episodes.csv": {
+      "bytes": 972,
+      "sha256": "0cb667ff1faf19b5950370af356669e201bbd49d4c7d0d232a19007886a0feb3"
+    },
+    "five-scenario-check/agent-evaluation.json": {
+      "bytes": 2082,
+      "sha256": "4785c79c41efc35a74496a5b75c5608fa2b756875e48bc1bffbf3bb856e469a5"
+    },
+    "five-scenario-check/agent-postflight.json": {
+      "bytes": 210,
+      "sha256": "46a6fc8e84516e22a2cccab96642303d8168ff45acebe85d5f6cb9758255b4db"
+    },
+    "five-scenario-check/agent-protocol.json": {
+      "bytes": 1164,
+      "sha256": "dd802402527f496ed91c080c53594fd3714ac1cc85317098af3be5d9a290e7b3"
+    },
+    "five-scenario-check/agent-runtime.txt": {
+      "bytes": 836,
+      "sha256": "61f03d8831863c617e92cf79babe350cc7c37c43aba8d69fa13881f220bf2b0e"
+    },
+    "five-scenario-check/agent-summary.json": {
+      "bytes": 910,
+      "sha256": "8fc53de54997368e07b3046947269600e8c81b25c737d937e1fffccbda2cf2f7"
+    },
+    "five-scenario-check/agent-supervisor.json": {
+      "bytes": 653,
+      "sha256": "00407a85d243ce338e4dee1306cad34ec941111d9a0322aa3476c94d59f3a7e0"
+    },
+    "five-scenario-check/LEGACY_HUMAN_PROTOCOL.md": {
+      "bytes": 4769,
+      "sha256": "db92ce7b02d26a7f7c2c2421fc47e7f22b2c9590a8e0efb28e6975c96af72004"
+    },
+    "five-scenario-check/README.md": {
+      "bytes": 2829,
+      "sha256": "1ed08926385c30b7218149ad28b60c6fa6aa748465242092525b79aef797516c"
+    },
+    "hardware-inventory.json": {
+      "bytes": 955,
+      "sha256": "c8cbf992eb0ad0ca6685b635ddf70bda3685d77a60aa521b21cf0887bc94741f"
+    },
+    "hardware-summary.json": {
+      "bytes": 7069,
+      "sha256": "f2f4bc99b372511f1a3bd4e588638e1292250b28a71bc983f684b74df26d3e11"
+    },
+    "human-comparison/comparison.json": {
+      "bytes": 648,
+      "sha256": "1b76c5135e88c0490141bd2a870481c3a32a37bd23f089c08f960e3f73f56dc9"
+    },
+    "human-comparison/datapack-hashes.json": {
+      "bytes": 29549,
+      "sha256": "6e214e6827c39e319c22b7c67eca60c74ef5d5f6ed2771b49fda187ab1a9c0e5"
+    },
+    "human-comparison/human-42-kills.mp4": {
+      "bytes": 53411153,
+      "sha256": "09213229ee1ccb6ce774f71ac9df3b107b99406297ede16c66b97197eeb04b0c"
+    },
+    "human-comparison/human-events.txt": {
+      "bytes": 377,
+      "sha256": "c410b16d69274ab423abd647704a4c28e5643f5834490988000ad6552404010f"
+    },
+    "human-comparison/human-protocol.json": {
+      "bytes": 105422,
+      "sha256": "84eb904bd81304b8f68f097226da86a0c9887eccf1d1b133e84ed0a931e44e5a"
+    },
+    "human-comparison/human-result.json": {
+      "bytes": 509,
+      "sha256": "02739bbf20a51b00ac36a5894fb399e6f96833f9029aaefacda587bac067c954"
+    },
+    "human-comparison/minecraft-options.txt": {
+      "bytes": 3554,
+      "sha256": "50cd237c8305d686f83aa44ae1ed7ec8946a24b17e0164fa012a1e195df4f003"
+    },
+    "human-comparison/README.md": {
+      "bytes": 4031,
+      "sha256": "9c934e1469738ca7fc4ad855d3dbfa85db187b42b9ad8fa0cd76560efffe68fe"
+    },
+    "human-comparison/recording-status.json": {
+      "bytes": 843,
+      "sha256": "a7ebbb96e3af4d9a9a35b0d81f246e704ee06b49db23cced567c54ab88278ab7"
+    },
+    "human-comparison/setup-validation.json": {
+      "bytes": 363,
+      "sha256": "bfc91c1676d1a43cc78233061b83033374557060edb262c22903e3f7adcce83d"
+    },
+    "human-comparison/video-verification.json": {
+      "bytes": 616,
+      "sha256": "b8f0895174d7cc0347dc2c5f0dcb043f15b846131eea2a265450bdda68101bab"
     },
     "HUMAN_SESSION.md": {
-      "bytes": 4317,
-      "sha256": "bccdc3273858ac1d5a0f83b26841ba27d2b7cb78665fddc67382bd98642e88d8"
+      "bytes": 3127,
+      "sha256": "3ba8bff8013a02b25eaca4feb55874e830d059dc1f87a742e0ec60a63fd014fe"
     },
     "learning-curve-bins.csv": {
       "bytes": 9018,
@@ -272,48 +390,16 @@
       "sha256": "d4256d09b39cbfd8ddca10c7493f0e3b37f6698fde609d1d4ccee14b6f080056"
     },
     "PLAN_AUDIT.md": {
-      "bytes": 8337,
-      "sha256": "4d6623f4cbcf2abad0857fb311d4a4aa3001f4b9b0a1851bbd58855c78f64402"
+      "bytes": 9051,
+      "sha256": "e41dc8e44e15368ed24431ae4881a557a7eaf7a8cb2a302fbb900e6f9137ec0c"
     },
     "poster-preview.png": {
-      "bytes": 744352,
-      "sha256": "948364d93e0ee9491a5a0b653a9038246e0f1de0baf74c7409adae915bf84279"
+      "bytes": 569491,
+      "sha256": "a2b276b37ad02c051788e6f77fff349ee0f0b3ec37f0b2add7e0fba577f5af22"
     },
     "README.md": {
-      "bytes": 7708,
-      "sha256": "fa1445ab72e945e23630f4e45622f5fe3812f62f3dae0b99b92513e170ee528d"
-    },
-    "human-comparison/agent-episodes.csv": {
-      "bytes": 972,
-      "sha256": "0cb667ff1faf19b5950370af356669e201bbd49d4c7d0d232a19007886a0feb3"
-    },
-    "human-comparison/agent-evaluation.json": {
-      "bytes": 2082,
-      "sha256": "4785c79c41efc35a74496a5b75c5608fa2b756875e48bc1bffbf3bb856e469a5"
-    },
-    "human-comparison/agent-postflight.json": {
-      "bytes": 210,
-      "sha256": "46a6fc8e84516e22a2cccab96642303d8168ff45acebe85d5f6cb9758255b4db"
-    },
-    "human-comparison/agent-protocol.json": {
-      "bytes": 1164,
-      "sha256": "dd802402527f496ed91c080c53594fd3714ac1cc85317098af3be5d9a290e7b3"
-    },
-    "human-comparison/agent-runtime.txt": {
-      "bytes": 836,
-      "sha256": "61f03d8831863c617e92cf79babe350cc7c37c43aba8d69fa13881f220bf2b0e"
-    },
-    "human-comparison/agent-summary.json": {
-      "bytes": 910,
-      "sha256": "8fc53de54997368e07b3046947269600e8c81b25c737d937e1fffccbda2cf2f7"
-    },
-    "human-comparison/agent-supervisor.json": {
-      "bytes": 653,
-      "sha256": "00407a85d243ce338e4dee1306cad34ec941111d9a0322aa3476c94d59f3a7e0"
-    },
-    "human-comparison/README.md": {
-      "bytes": 2368,
-      "sha256": "916ce2078c5fd018fd0d1251947c01cc5f227a631ab58ed166fcc0fb5604f539"
+      "bytes": 13487,
+      "sha256": "04e3cf6dc957f5f3641f4be7b284ae46ad3ffe86c5e84a107387496352b9bbd1"
     }
   },
   "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes",
@@ -357,7 +443,7 @@
     ],
     "note": "No unique evaluation results, checkpoints, training logs, behavior traces or human-session files were removed."
   },
-  "updated_utc": "2026-12-01T03:08:57.913966+00:00",
+  "updated_utc": "2026-12-01T04:53:56.672316+00:00",
   "poster_revision": {
     "date": "2026-11-30",
     "branch": "submission-ready",
@@ -378,7 +464,8 @@
       "reports/meeting-20261125/media/batch-42-kills.jpg": "4a6379c1e5fc7ffe7fd3a2d956c699b981c68cd51e461cc39ae02357f95c7f29"
     },
     "validation": "Offline figure and poster rebuild, full-page visual review, PDF text/size/font/link checks, Python syntax checks. Existing unit_tests entry is the prior 94-test run; runtime code was unchanged and those tests were not rerun for this presentation-only revision.",
-    "human_results": "Pending; no human or matched-agent scores have been invented."
+    "human_results": "Pending; no human or matched-agent scores have been invented.",
+    "status": "Historical earlier revision; superseded by native_human_comparison_revision below."
   },
   "agent_comparison_revision": {
     "date": "2026-11-30",
@@ -394,10 +481,150 @@
       300103,
       300104
     ],
-    "human_results": "Pending; no human session started",
-    "source": "human-comparison/agent-episodes.csv",
+    "human_results": "No scored human rounds in this superseded diagram protocol; native endless comparison is separate.",
+    "source": "five-scenario-check/agent-episodes.csv",
     "evidence_files_copied_exactly": 7,
     "numeric_analysis_unchanged_from_commit": "9b14521e10f22d852fa91ceb7ec2c4874f42d9e0",
-    "validation": "CSV statistics recalculated; all 32 original analysis-input hashes verified; original checkpoint/metadata hashes unchanged; poster rendered and visually inspected; PDF table text, A1 size and embedded fonts checked; Python syntax and git whitespace checks. No simulator or training rerun. Historical unit_tests entry was not rerun for this presentation edit."
+    "validation": "CSV statistics recalculated; all 32 original analysis-input hashes verified; original checkpoint/metadata hashes unchanged; poster rendered and visually inspected; PDF table text, A1 size and embedded fonts checked; Python syntax and git whitespace checks. No simulator or training rerun. Historical unit_tests entry was not rerun for this presentation edit.",
+    "status": "Completed historical five-wave agent evaluation, now presented separately from human comparison.",
+    "original_source": "human-comparison/agent-episodes.csv"
+  },
+  "native_human_comparison_revision": {
+    "date": "2026-11-30",
+    "timezone": "America/Indianapolis",
+    "human_attempts": 1,
+    "native_endless_practice_attempts": 0,
+    "human_result": "human-comparison/human-result.json",
+    "agent_source": "reports/meeting-20261125/media/batch-42-kills.episode.json",
+    "human_metrics": {
+      "kills": 42,
+      "batches_completed": 14,
+      "elapsed_game_seconds": 192.55,
+      "terminal_reason": "death"
+    },
+    "agent_metrics": {
+      "kills": 42,
+      "batches_completed": 14,
+      "elapsed_seconds": 196.25,
+      "terminal_reason": "death"
+    },
+    "comparison_limit": "One experienced human attempt with native inputs versus selected best of three agent videos with structured inputs; illustrative tie, not equal-skill evidence.",
+    "protocol_change": "User replaced diagram five-wave study before native endless play. One abandoned diagram practice and zero scored diagram rounds retained.",
+    "agent_check_files_moved_without_changes": {
+      "human-comparison/agent-episodes.csv": "five-scenario-check/agent-episodes.csv",
+      "human-comparison/agent-evaluation.json": "five-scenario-check/agent-evaluation.json",
+      "human-comparison/agent-postflight.json": "five-scenario-check/agent-postflight.json",
+      "human-comparison/agent-protocol.json": "five-scenario-check/agent-protocol.json",
+      "human-comparison/agent-runtime.txt": "five-scenario-check/agent-runtime.txt",
+      "human-comparison/agent-summary.json": "five-scenario-check/agent-summary.json",
+      "human-comparison/agent-supervisor.json": "five-scenario-check/agent-supervisor.json"
+    },
+    "agent_check": {
+      "mean_waves": 4.2,
+      "mean_kills": 12.2,
+      "wins": 2
+    },
+    "original_analysis_input_hashes_verified": 32,
+    "local_document_links_checked": 107,
+    "validation": "Poster rebuilt and rendered; visual QA, PDF size/fonts/links/text, source syntax, event/result identity, original input hashes, moved evidence hashes and copied video hash checked. No training or agent evaluation rerun. Existing unit_tests entry is historical."
+  },
+  "manual_submission_layout_revision": {
+    "removed": [
+      "QR code",
+      "Code, data & videos repository footer and its link",
+      "Decorative green top bar",
+      "Decorative green bottom rule"
+    ],
+    "validation": "Rebuilt and rendered PDF; visual inspection, PDF text/link/vector checks, exact A1 dimensions, Python syntax and git whitespace checks. No experiment data or numeric results changed."
+  },
+  "behavior_annotation_revision": {
+    "source": "behavior-milestones.json",
+    "checkpoint_steps": [
+      102400,
+      501760,
+      1000448
+    ],
+    "scope": "Separate ten-scenario C seed-0 checkpoint replays; original A/B/C curves remain three-seed training averages.",
+    "curve_data_unchanged_from_head": true,
+    "core_numeric_analysis_unchanged_from_head": true,
+    "interpretation": "First sampled crit cues and hit-and-retreat evidence; aiming label is the 1M endpoint, not its onset.",
+    "analysis_input_hashes_verified": 35,
+    "validation": "Source and milestone identities, prior-zero samples, independent crit pass, episode-level retreat totals, unchanged training bins/core numerical analysis, PDF labels/fonts/size, render inspection, syntax and whitespace checks. No simulator run or training; historical unit-test count was not rerun."
+  },
+  "editorial_comment_revision": {
+    "removed": [
+      "Training-graph explanatory caption",
+      "WHAT DID IT LEARN? heading, rule and definition block",
+      "Five-scenario agent-check caption"
+    ],
+    "first_test_caption": "Reworded in plain conversational language while retaining 50 scenarios per agent, relative results, controller reference and three-run variability.",
+    "human_conclusion": "This run shows that the policy can achieve a score comparable to an experienced player's.",
+    "requested_conclusion_adjustment": "The requested general inferiority-to-experts claim is not established by this single recorded tie; the conclusion is limited to comparable score in this run.",
+    "layout": "Moved lower sections upward and enlarged the endless screenshot. Existing behavior arrows, human scores, references and one-attempt/best-of-three labels retained.",
+    "validation": "PDF rebuilt and visually checked; exact A1 dimensions, embedded fonts, content assertions, 35 analysis input hashes, unchanged evidence files, source syntax and git whitespace checks."
+  },
+  "hardware_future_work_revision": {
+    "local_date": "2026-11-30",
+    "equipment_caption": "We ablate the agent's equipment by changing one item at a time, keeping the other gear iron and the policies fixed. Five-wave wins: 20 scenarios per agent, 3 agents.",
+    "terminology": "All visible poster decision counts changed to training actions, including chart axes and legends. These count environment actions, not PPO optimizer updates.",
+    "hardware_inventory": "hardware-inventory.json",
+    "hardware_timing_evidence": "hardware-summary.json",
+    "hardware_description": "Ryzen 7 9800X3D (8 cores), RTX 3080 Ti (12 GB VRAM), 32 GB RAM. PPO ran on CPU with one Minecraft instance and a 128/128 MLP.",
+    "timing_description": "Original approximately 1M-action runs took 1.3-1.9 hours in monitor elapsed wall time. Described as a compute/time budget constraint, not a maximum model capacity benchmark.",
+    "future_work": "Proposed CNN adapter from RGB to C-like state features followed by fine-tuning toward visual control; shields, food and more mechanically complex items. Not implemented in this project.",
+    "layout": "Reflowed into nine sections on one A1 portrait page; retained human/endless comparison, learning annotations and all study results.",
+    "validation": {
+      "analysis_input_hashes": 37,
+      "hardware_source_hashes": 11,
+      "training_timing_runs": 9,
+      "visible_embedded_fonts": 7,
+      "unchanged_core_results": true,
+      "unchanged_training_curve_bins": true,
+      "no_decision_word_in_pdf": true
+    }
+  },
+  "conversational_rewrite_revision": {
+    "local_date": "2026-11-30",
+    "tone_reference": "Author-supplied prose explaining scientific checks in direct, conversational language. Used as a tone reference only; none of its unrelated research claims were imported.",
+    "scope": "Subtitle, result summary, all nine sections, chart axes, controller label and behavior annotations. Scientific title, author names, references and concise numeric labels retained where appropriate.",
+    "style": "First-person explanations of what we did, what numbers mean and why choices matter. PPO linked to reward learning; CNN explained as a neural network for images; compact network size spelled out.",
+    "scientific_limits_retained": [
+      "Unchanged scores, rewards, hardware and measured training times",
+      "Three training runs and stated sample counts",
+      "Combined training/settings changes cannot be separated causally",
+      "Detected crit sounds and geometric aim-band proxy, not confirmed hit rate",
+      "Human one attempt versus agent best of three recordings; score comparison limited to these runs",
+      "CNN and additional items remain future work"
+    ],
+    "validation": {
+      "verified_analysis_inputs": 37,
+      "unchanged_packet_files_before_manifest": 73,
+      "changed_presentation_files": [
+        "behavior-milestones.json",
+        "CS557_A1_Research_Poster.pdf",
+        "figures/abc-test.pdf",
+        "figures/abc-test.png",
+        "figures/equipment-transfer.pdf",
+        "figures/learning-curves.pdf",
+        "figures/learning-curves.png",
+        "figures/reserved-test.pdf",
+        "figures/reserved-test.png",
+        "poster-preview.png",
+        "README.md"
+      ],
+      "unchanged_core_results": true,
+      "unchanged_training_curve_bins": true,
+      "embedded_fonts": 6,
+      "links": 6,
+      "pages": 1,
+      "page_mm": [
+        594,
+        841
+      ]
+    }
+  },
+  "publication_revision": {
+    "local_date": "2026-11-30",
+    "raw_evidence": "Preserved the original CRCRLF line endings in human-events.txt. Its Git whitespace check is disabled by a path-specific attribute; recorded event bytes and hash are unchanged."
   }
 }

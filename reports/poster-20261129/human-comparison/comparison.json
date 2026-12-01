@@ -1,0 +1,14 @@
+{
+  "human_kills": 42,
+  "human_batches": 14,
+  "human_game_seconds": 192.55,
+  "agent_kills": 42,
+  "agent_batches": 14,
+  "agent_game_seconds": 196.25,
+  "agent_model_sha256": "5758584a0e8aa07d667ed039caa5165c8ec1c2b54925146fd8e7f39ab4c0076f",
+  "scenario_seed": 52002,
+  "human_attempts": 1,
+  "agent_selection": "Selected best of three previously recorded episodes",
+  "interpretation": "Tied kills and completed batches in these two runs. Not evidence of equal population performance.",
+  "interface_difference": "Human uses ordinary keyboard/mouse and rendered view; policy uses structured observations and discrete actions."
+}
