@@ -42,7 +42,7 @@
     "passed": 94,
     "skipped": 0
   },
-  "visual_qa": "November 30 revision rendered at 2400 pixels and visually inspected: readable charts, reward explanation, endless showcase, reserved human table, no clipping or overlap; one-page A1 size and embedded visible text fonts verified.",
+  "visual_qa": "Agent-results update rendered at 2400 pixels and visually inspected: one-page A1 layout, readable comparison table with three human Pending cells and agent 4.2 / 12.2 / 2/5; no clipping or overlap. Embedded visible text fonts and exact size verified.",
   "human_data": "Pending; preparation and interface tests only",
   "equipment_episodes": 300,
   "equipment_cleanup": "Original supervisor receipt is not clean; independent postflight found no project runtime. See both receipts and README. PID-reuse guard was fixed afterward.",
@@ -51,7 +51,7 @@
     "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
     "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
     "scripts/analyze_poster.py": "d04e6388a1f9cd345ab3bc7adebabce7ec7869f75586f6d6203b3f6c7c7e34ca",
-    "scripts/build_a1_poster.py": "8910be1bd51c2b99fd85c2155e7cc72c81b16ced3e9bb97dc0715c9511fdafae",
+    "scripts/build_a1_poster.py": "df37a9d048ec3f96e9e8541cfb3081f6029634c4ea2cb46c430d6a869bfa4b1b",
     "scripts/start_human_session.ps1": "ada07984cb312780c3f6b25948f807b1d7a56d8b8bed1f95f8f8201e693db7e2",
     "scripts/windows_run.py": "7e4addb82800cf7d15ee0fae23094e5875a99486cc64fbb8b7faa1384b10223a",
     "tests/test_equipment_eval.py": "73df35d32c43839a9fb4c50d4b560775c35de6353f2711dceb6c55cc9538e835",
@@ -80,8 +80,8 @@
       "sha256": "c4b9b08c4a58fe1ec3ae9bfd6d636471dd5c0d623695738a0891d4daa08f80db"
     },
     "CS557_A1_Research_Poster.pdf": {
-      "bytes": 277187,
-      "sha256": "a4f9c746e4f10ecf5888486650318359814c83f368dcab90c7f4608cac8265ef"
+      "bytes": 277206,
+      "sha256": "b2079e00697e752d9b5399424db733e713aeaad622f9792787e6b58c820d4220"
     },
     "equipment/diamond_armor_seed0.csv": {
       "bytes": 2197,
@@ -260,8 +260,8 @@
       "sha256": "4817e4a380248841a91ceb7479536e1c63a69500a0093a0378ee6b264fcffed6"
     },
     "HUMAN_SESSION.md": {
-      "bytes": 4016,
-      "sha256": "664b30ec0747d3372e80a237b9e63ba1749d85f82d84d495bf5ac71938fd9feb"
+      "bytes": 4317,
+      "sha256": "bccdc3273858ac1d5a0f83b26841ba27d2b7cb78665fddc67382bd98642e88d8"
     },
     "learning-curve-bins.csv": {
       "bytes": 9018,
@@ -276,12 +276,44 @@
       "sha256": "4d6623f4cbcf2abad0857fb311d4a4aa3001f4b9b0a1851bbd58855c78f64402"
     },
     "poster-preview.png": {
-      "bytes": 740657,
-      "sha256": "2645ed2a0b179042329d04241b133d37febe342701e36f9e612e1b600d8c20bb"
+      "bytes": 744352,
+      "sha256": "948364d93e0ee9491a5a0b653a9038246e0f1de0baf74c7409adae915bf84279"
     },
     "README.md": {
-      "bytes": 7363,
-      "sha256": "9907505e6ae8461f20980f211e4d6c3e0975e7101c9c41eb063b6ab864bd7598"
+      "bytes": 7708,
+      "sha256": "fa1445ab72e945e23630f4e45622f5fe3812f62f3dae0b99b92513e170ee528d"
+    },
+    "human-comparison/agent-episodes.csv": {
+      "bytes": 972,
+      "sha256": "0cb667ff1faf19b5950370af356669e201bbd49d4c7d0d232a19007886a0feb3"
+    },
+    "human-comparison/agent-evaluation.json": {
+      "bytes": 2082,
+      "sha256": "4785c79c41efc35a74496a5b75c5608fa2b756875e48bc1bffbf3bb856e469a5"
+    },
+    "human-comparison/agent-postflight.json": {
+      "bytes": 210,
+      "sha256": "46a6fc8e84516e22a2cccab96642303d8168ff45acebe85d5f6cb9758255b4db"
+    },
+    "human-comparison/agent-protocol.json": {
+      "bytes": 1164,
+      "sha256": "dd802402527f496ed91c080c53594fd3714ac1cc85317098af3be5d9a290e7b3"
+    },
+    "human-comparison/agent-runtime.txt": {
+      "bytes": 836,
+      "sha256": "61f03d8831863c617e92cf79babe350cc7c37c43aba8d69fa13881f220bf2b0e"
+    },
+    "human-comparison/agent-summary.json": {
+      "bytes": 910,
+      "sha256": "8fc53de54997368e07b3046947269600e8c81b25c737d937e1fffccbda2cf2f7"
+    },
+    "human-comparison/agent-supervisor.json": {
+      "bytes": 653,
+      "sha256": "00407a85d243ce338e4dee1306cad34ec941111d9a0322aa3476c94d59f3a7e0"
+    },
+    "human-comparison/README.md": {
+      "bytes": 2368,
+      "sha256": "916ce2078c5fd018fd0d1251947c01cc5f227a631ab58ed166fcc0fb5604f539"
     }
   },
   "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes",
@@ -325,7 +357,7 @@
     ],
     "note": "No unique evaluation results, checkpoints, training logs, behavior traces or human-session files were removed."
   },
-  "updated_utc": "2026-11-30T18:51:10.974430+00:00",
+  "updated_utc": "2026-12-01T03:08:57.913966+00:00",
   "poster_revision": {
     "date": "2026-11-30",
     "branch": "submission-ready",
@@ -347,5 +379,25 @@
     },
     "validation": "Offline figure and poster rebuild, full-page visual review, PDF text/size/font/link checks, Python syntax checks. Existing unit_tests entry is the prior 94-test run; runtime code was unchanged and those tests were not rerun for this presentation-only revision.",
     "human_results": "Pending; no human or matched-agent scores have been invented."
+  },
+  "agent_comparison_revision": {
+    "date": "2026-11-30",
+    "episodes": 5,
+    "policy": "survival10_4M_seed0",
+    "mean_waves": 4.2,
+    "mean_kills": 12.2,
+    "wins": 2,
+    "scenarios": [
+      300100,
+      300101,
+      300102,
+      300103,
+      300104
+    ],
+    "human_results": "Pending; no human session started",
+    "source": "human-comparison/agent-episodes.csv",
+    "evidence_files_copied_exactly": 7,
+    "numeric_analysis_unchanged_from_commit": "9b14521e10f22d852fa91ceb7ec2c4874f42d9e0",
+    "validation": "CSV statistics recalculated; all 32 original analysis-input hashes verified; original checkpoint/metadata hashes unchanged; poster rendered and visually inspected; PDF table text, A1 size and embedded fonts checked; Python syntax and git whitespace checks. No simulator or training rerun. Historical unit_tests entry was not rerun for this presentation edit."
   }
 }

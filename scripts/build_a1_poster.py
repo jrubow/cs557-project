@@ -3,6 +3,7 @@
 Requires reportlab and pypdf. Run analyze_poster.py first using the training Python.
 """
 import argparse
+import csv
 import io
 import json
 from pathlib import Path
@@ -44,6 +45,16 @@ def main():
     batch=json.loads((ROOT/"reports/final-study-20261122/batch-evidence.json").read_text())
     confirmation=next(sample for sample in batch["samples"] if sample["label"]=="Confirmation")
     showcase=json.loads((ROOT/"reports/meeting-20261125/media/batch-42-kills.episode.json").read_text())["metrics"]
+    comparison=OUT/"human-comparison"
+    protocol=json.loads((comparison/"agent-protocol.json").read_text())
+    with (comparison/"agent-episodes.csv").open(newline="") as stream:
+        agent_rows=list(csv.DictReader(stream))
+    if [int(row["scenario_seed"]) for row in agent_rows] != protocol["scored_seeds"]:
+        raise ValueError("Agent comparison must contain every predeclared scenario in order")
+    agent_count=len(agent_rows)
+    agent_values=(f"{sum(int(row['waves_completed']) for row in agent_rows)/agent_count:.1f}",
+                  f"{sum(int(row['kills']) for row in agent_rows)/agent_count:.1f}",
+                  f"{sum(row['success']=='True' for row in agent_rows)}/{agent_count}")
     buffer=io.BytesIO()
     c=canvas.Canvas(buffer,pagesize=(W,H))
     c.setTitle("Learning to Survive: Reinforcement Learning for Minecraft Combat")
@@ -145,8 +156,8 @@ def main():
     para(f"<b>Fresh check, 20 attempts:</b> {confirmation['selected']['mean_kills']:.1f} average kills versus {confirmation['parent']['mean_kills']:.1f} before batch training. The gain missed our 2-kill target.",M+235,2213,CW-235,size=20,leading=25,max_h=75)
 
     section("07 / HUMAN COMPARISON","Human vs. agent",RIGHT,1998)
-    para("Planned: 2 practice attempts, then 5 scored attempts using a diagram and the same controls. Test the agent on the same 5 scenarios.",RIGHT,2084,size=21,leading=27,max_h=81)
-    text("RESULTS PENDING",RIGHT,2178,18,True,GREEN)
+    para("Agent: final policy on 5 fixed scenarios. Human session pending: 2 practice attempts, then the same 5 scored scenarios using the diagram and same controls.",RIGHT,2084,size=21,leading=27,max_h=81)
+    text("5-SCENARIO CHECK",RIGHT,2178,18,True,GREEN)
     col_x=RIGHT+CW*.48; col_width=CW*.26
     centered("Human",col_x,2178,col_width,size=19,bold=True)
     centered("Agent",col_x+col_width,2178,col_width,size=19,bold=True)
@@ -155,7 +166,7 @@ def main():
         line(RIGHT,yy-5,CW)
         text(label,RIGHT,yy,20)
         centered("Pending",col_x,yy,col_width,size=19,color=MUTED)
-        centered("Pending",col_x+col_width,yy,col_width,size=19,color=MUTED)
+        centered(agent_values[index],col_x+col_width,yy,col_width,size=20,bold=True,color=GREEN)
 
     # Sources remain small; the reserved human section contains no invented data.
     line(M,2300,W-2*M,GREEN)

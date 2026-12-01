@@ -2,6 +2,8 @@
 
 **Prepared, not yet collected.** Allow about 10-15 minutes for instructions, Minecraft startup, two practice rounds, five scored rounds and the automated comparison. Long survival can make the session longer (the unchanged episode limit is 600 game seconds). Do not start while another Minecraft evaluation is active.
 
+**Agent results are now available:** the frozen policy completed scenarios 300100-300104 on November 30, averaging 4.2 waves and 12.2 kills, with 2/5 full clears. See the [saved agent comparison and evidence](human-comparison/README.md). Human play has not started; the human column remains pending.
+
 On this PC, open PowerShell in the project folder and run:
 
 ```powershell

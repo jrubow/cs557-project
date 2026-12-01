@@ -21,7 +21,7 @@ The new equipment study shows strong dependence on gear: **10/60 iron-reference 
 - Original nine-run training curves, with equal weight per training seed, saved in `learning-curve-bins.csv` and vector figures. The changing curriculum is labeled explicitly.
 - Successful five-wave completion time: `completion-times.csv` / JSON. Failed-episode duration is excluded; no wins means an undefined successful-completion time, not zero seconds.
 - Frozen-policy equipment transfer: `equipment/` holds the protocol, complete per-model/per-profile episodes, receipts and saved configurations; `equipment-summary.json` gives seed-level results. Three preselected policies x five profiles x 20 fresh scenarios = 300 episodes. No policy was trained or reselected.
-- An executable human benchmark: two practice plus five scored rounds, separate files, anonymous IDs, ready screens and matched PPO scenarios. **Actual human results remain pending.**
+- An executable human benchmark: two practice plus five scored rounds, separate files, anonymous IDs, ready screens and matched PPO scenarios. **Actual human results remain pending.** The frozen agent has completed the five comparison scenarios: **4.2 average waves, 12.2 average kills, and 2/5 five-wave wins**. The poster's agent column is calculated from [the saved episode records](human-comparison/README.md); this small comparison does not replace the larger reserved test.
 - A traceable audit of the original two-page plan, including approved compact actions and explicitly optional RGB/mixed-enemy work.
 
 ## Rebuild
@@ -40,7 +40,7 @@ The poster builder uses Windows Arial fonts. The build used NumPy 2.4.6, Matplot
 
 The submission build exports PNG/PDF figures without recreating the removed SVGs. An optional layout diagnostic can be written outside the packet with `scripts/build_a1_poster.py --layout-report <path>`. Neither is required to view the poster or reproduce its numerical analysis.
 
-The November 30 poster revision simplifies the language, explains the actual reward values, adds the endless batch showcase and its separate fresh-check average, and reserves a table for matched human/agent results. Human scores remain pending. The equipment results now use a compact table; the full equipment chart is still available in `figures/`. Poster links and the QR code point to `submission-ready`.
+The November 30 poster revision simplifies the language, explains the actual reward values, adds the endless batch showcase and its separate fresh-check average, and includes a table for matched human/agent results. The agent's five-scenario results are filled in; human scores remain pending. The equipment results now use a compact table; the full equipment chart is still available in `figures/`. Poster links and the QR code point to `submission-ready`.
 
 The packet's `.gitattributes` preserves its exact file bytes, including CSV newlines. Manifest hashes of repository source code normalize CRLF to LF for cross-platform checkouts; the equipment protocol separately retains the raw hashes of files actually used on this Windows PC.
 
