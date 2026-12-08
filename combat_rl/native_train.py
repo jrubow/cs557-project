@@ -25,10 +25,13 @@ def main():
     parser.add_argument('--run-dir', type=Path, required=True)
     parser.add_argument('--resume', type=Path, help='Native .pt checkpoint; use import_sb3 first for library models')
     parser.add_argument('--recipe', choices=['survival10', 'endless3'], help='Apply once when continuing a native parent')
+    parser.add_argument('--wall-seconds',type=float,help='Save and pause at a rollout boundary after this allowance')
     parser.add_argument('--port', type=int, default=8000)
     args = parser.parse_args()
     if args.steps < 1:
         parser.error('Positive action budget required')
+    if args.wall_seconds is not None and args.wall_seconds <= 0:
+        parser.error('Positive wall-clock allowance required')
     if args.recipe and not args.resume:
         parser.error('A stage recipe requires --resume')
     if args.run_dir.exists() and any(args.run_dir.iterdir()):
@@ -69,6 +72,7 @@ def main():
         parser.error('Target must exceed the starting action count')
     args.run_dir.mkdir(parents=True, exist_ok=True)
     record.update(runtime=runtime_metadata(), requested_total_steps=args.steps,
+                  wall_budget_seconds=args.wall_seconds,
                   starting_steps=agent.total_steps, effective_ppo_settings=vars(agent.settings),
                   checkpoint_note='Saved after full rollout updates; resume starts a fresh episode.')
     write_json(args.run_dir/'config.json', record)
@@ -111,6 +115,10 @@ def main():
             collector = RolloutCollector(env, agent, record['seed'], on_episode, progress)
             last_saved = agent.total_steps
             while agent.total_steps < args.steps:
+                if args.wall_seconds is not None and time.monotonic()-started >= args.wall_seconds:
+                    save_checkpoint(agent,args.run_dir/'interrupted.pt',record)
+                    progress('stopped_after_rollout',reason='active_time_budget')
+                    return 2
                 batch = collector.collect()
                 progress('updating')
                 metrics = agent.update(batch)

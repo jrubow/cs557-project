@@ -1,6 +1,10 @@
 # Eight-seed stability study
 
-**Prepared December 8; not started.** This queue waits for an explicit start
+**Superseded December 8; never started.** Use the [five-seed deadline plan](native-deadline-study.md)
+instead. The old local queue is blocked from launching; the protocol below is
+retained as the earlier plan.
+
+**Original preparation:** This queue waited for an explicit start
 signal. It has no scheduled start or 3 a.m. fallback. Every model in this study
 uses our PPO for its entire training history and for evaluation.
 

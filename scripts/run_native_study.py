@@ -1,7 +1,7 @@
 """Prepare or manually launch a serial, resumable study of project-owned PPO.
 
-Preparation only writes files. --run is the explicit start signal. Training has
-no wall-clock deadline; a 10-minute *lack of progress* triggers recovery.
+Preparation only writes files. --run is the explicit start signal. Optional time
+budgets save and pause; a 10-minute *lack of progress* triggers recovery.
 """
 import argparse
 import csv
@@ -185,6 +185,26 @@ def verify_completed(job, result, model=None):
             raise RuntimeError('Evaluation task does not match the protocol')
 
 
+def remaining_work_budget(protocol,state):
+    """Cumulative supervised time survives manual pause/resume; reserve cleanup time."""
+    if 'active_budget_seconds' not in protocol:
+        return None
+    used=0.
+    for record in state['jobs'].values():
+        for attempt in record.get('attempts',[]):
+            if 'receipt' in attempt:
+                used+=attempt['receipt'].get('wall_seconds',0.)
+            else:
+                # A crashed supervisor may leave its durable child receipt behind.
+                receipt=Path(attempt['log']).with_suffix('.status.json') if attempt.get('log') else None
+                if receipt and receipt.exists():
+                    used+=read_json(receipt)['wall_seconds']
+                else:
+                    # Conservatively include unaccounted time after an abnormal exit.
+                    used+=max(0.,time.time()-attempt.get('started_unix',time.time()))
+    return protocol['active_budget_seconds']-protocol.get('graceful_reserve_seconds',0)-used
+
+
 def run_job(path, protocol, state, job, env):
     record = state['jobs'].setdefault(job['id'], dict(attempts=[], phase='pending'))
     directory = path/'jobs'/job['id']
@@ -208,6 +228,10 @@ def run_job(path, protocol, state, job, env):
     # Deliberate overnight pauses must not exhaust the failure-recovery budget.
     failures = sum(a.get('receipt', {}).get('exit_code') not in (0, 2) for a in record['attempts'])
     for index in range(first_attempt, first_attempt+max(0, protocol['max_attempts']-failures)):
+        remaining=remaining_work_budget(protocol,state)
+        if remaining is not None and remaining <= 0:
+            record['phase']='paused'
+            raise InterruptedError('Active-time budget reached; saved work retained. No additional jobs started.')
         ensure_idle(protocol['port'])
         attempt = directory/f'attempt-{index}'
         attempt.mkdir()
@@ -215,6 +239,8 @@ def run_job(path, protocol, state, job, env):
         if job['kind'] == 'train':
             checkpoint = resume_checkpoint(directory) or model
             args = ['-m', 'combat_rl.native_train', '--steps', str(job['target']), '--run-dir', str(attempt)]
+            if remaining is not None:
+                args += ['--wall-seconds',str(remaining)]
             if checkpoint:
                 args += ['--resume', str(checkpoint)]
                 if job.get('recipe') and checkpoint == model:
@@ -295,7 +321,7 @@ def run(path):
                         rows.append(dict(job=job['id'], episodes=result['episodes'], mean_waves=result['mean_waves'],
                                          mean_kills=result['mean_kills'], wins=result['wins'], model_sha256=result['model_sha256']))
                 write_json(path/'results.json', dict(protocol_sha256=state['protocol_sha256'], results=rows))
-                if protocol.get('profile') == 'eight-seed-native':
+                if protocol.get('profile') in ('eight-seed-native','five-seed-deadline'):
                     from scripts.summarize_native_eight_seed import summarize
                     summarize(path)
         except (Exception, KeyboardInterrupt) as error:

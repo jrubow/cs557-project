@@ -1,15 +1,18 @@
 # Submission TODOs
 
-## Requested eight-seed extension - prepared, not running
+## Five-seed deadline extension - prepared, not running
 
-- [x] Prepare eight seeds per A/B/C condition, reusing five completed native runs.
-- [x] Prepare eight C continuations to 2M, survival10 to 4M, then +1M endless.
-- [x] Fix 3,200 new evaluation episodes and seed-level stability summaries.
+- [x] Prepare five seeds per A/B/C condition at 1M, reusing five native runs.
+- [x] Prepare five C continuations with +250k survival10 and +100k endless.
+- [x] Fix 1,200 new evaluation episodes and five-seed stability summaries.
 - [x] Validate stage changes and repeated manual pause/resume offline.
+- [x] Add cumulative time accounting and checkpoint-saving pause near 20 hours.
+- [x] Supersede the 73-hour eight-seed plan and block its local launcher.
 - [ ] Receive a new explicit start signal; no scheduled start is active.
-- [ ] Complete the roughly 73-hour queue and update the paper with eight-seed results.
+- [ ] Complete the roughly 17-hour queue, update the six-page paper, proofread,
+  and finish submission repository cleanup.
 
-See `docs/native-eight-seed.md`. All training and evaluation in this new queue
+See `docs/native-deadline-study.md`. All training and evaluation in this new queue
 uses our implementation, with entirely native policy ancestry.
 
 ## Implementation track - current status, December 8

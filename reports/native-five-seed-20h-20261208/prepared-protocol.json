@@ -1,0 +1,963 @@
+{
+  "schema": 2,
+  "profile": "five-seed-deadline",
+  "seed_count": 5,
+  "episodes_per_policy": 30,
+  "prepared_unix": 1796756690.2205107,
+  "study": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\runs\\native-five-seed-20h-20261208",
+  "python": "C:\\Users\\Admin\\Documents\\Codex\\cs557-env\\python.exe",
+  "source_sha256": {
+    "combat_rl/behavior.py": "218a2cc47d53593e484e7931a63e691d6785a36067e943d535eb082caf8754a5",
+    "combat_rl/behavior_eval.py": "176e2805cbc77ea618be8aa5a5d2b86b51b1b7ea9d05140be045199125f77a53",
+    "combat_rl/config.py": "f7c91399b08228eaee9787f2cd825ffc8c3ca00054728f889720750f7c104091",
+    "combat_rl/crit_probe.py": "3c6013ca8f796a72a0e4361072154eeea8cf425167baf205701ac13856aedba0",
+    "combat_rl/endless.py": "3b0b35821d9288422af53573d4099a208bfa9f9273412f4fc9a2085ff8474cdb",
+    "combat_rl/env.py": "9c082bd3c9ce1d08e1d2d4a7f74d29b5a0f942ec190c0005a9802f6ea8a71a63",
+    "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
+    "combat_rl/evaluate.py": "6ea45597866b5cfaabfa6c57704ca423266b6d714196d28531328d8601ccb802",
+    "combat_rl/focus.py": "a60d096a4232c63121f9b67167ba854880bcbccb982151c6200fbde8c84f04a4",
+    "combat_rl/human.py": "7f57a730f9d5d8408d9bb5b3d9e907ab4880f6ec1c7220a2b77d3deee7240b80",
+    "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
+    "combat_rl/import_sb3.py": "f936d38b0b2e8b81473f05080fba015586423c6174a0559e4fcf0fdc8fda4a5e",
+    "combat_rl/native_evaluate.py": "e5dae312acd6c8929169f0075ef364a365b1ec49ce5eb7bf6e7b949aa50d34d7",
+    "combat_rl/native_human_pack.py": "3da7b6dfa678c61d2ba247c906f49bf49c78a6a3dc3139fda620cf648ed5a621",
+    "combat_rl/native_io.py": "1060a9b96dc68afdd182c652961730e7a8e0550ef9142c2a01cc75b1f9ca97d2",
+    "combat_rl/native_recipes.py": "1bc840aa45c9452fa395da2af0449fcede55711760debf4cdf9ebdef6a0c53b0",
+    "combat_rl/native_train.py": "8072a2e893da97ef9007d0f86bae1b0977256d4a4b6dad2d2f9dd91b99084e19",
+    "combat_rl/policies.py": "96df9a0c674958d8cab83aee85930ec9fd683bc5fdb363a49e9b40117ae20d12",
+    "combat_rl/ppo.py": "f4b08119662fb6cda297030d61c733553608fbbb7f2eb916907d597ab7495cac",
+    "combat_rl/record_episode.py": "dccf2095affe2d4a7e2becb2542d556487021a97954e8acc9d05130b45fe9b54",
+    "combat_rl/report.py": "ce4b6e7de6862501d611190145c743856a2ae79682bac13306f13038d705cf88",
+    "combat_rl/smoke.py": "ccc7baea1bacd446765fbfbdbe308f0434b3b710db5c2609af97584bae1973b4",
+    "combat_rl/survival_task.py": "4b5b2fa88a4707ac0ecf067a477c26606aeaa0cfcaa8eca1a44211b36067447a",
+    "combat_rl/task.py": "36e39bc34b9d724302f7410898e4ef8efe38ffb745adbfa995ff3feefc7dbb87",
+    "combat_rl/telemetry.py": "d98c9b27e8b44d5fe79972a0260a3ff4406d9395a349a5bb4cb8c28b6451fb8a",
+    "combat_rl/train.py": "6f9bb61e96e2a4876320a1f735381e43519ebd88d37812c13be3e964b0724e26",
+    "combat_rl/windows_runtime.py": "4a536d25563b179c77d60a15ef4d641bb2a2bf66af96d78a19138b1ea9e3e9af",
+    "combat_rl/__init__.py": "cae9479af507ad88d6a2f9d8c524011bb2e64612b041bebcab9e3d50438b77a0",
+    "scripts/analyze_attack_timing.py": "55ea663ab5947191ee51754382e33d40b1fc4933b79d000785d3e2720ee5a9b9",
+    "scripts/analyze_poster.py": "aa3cfa66c9c0d4835b277561168ef73e7064ba5b9ba7fa15baba596ea67251e3",
+    "scripts/build_a1_poster.py": "b194818f21e5d22b1816bb0cbb64e5cc4fee3247a3c525bc9d522f57c33a481a",
+    "scripts/build_playtest_package.py": "bca11b2baa6f12a8f8f4f1c8b0f67fef510e67a2363d8e88c47aef94a03d1dec",
+    "scripts/continue_behavior_windows.py": "6a22437f4376a8ef9ab231e08e6b9423c073466b5eee403b018de4326da36314",
+    "scripts/continue_survival_windows.py": "2c2c8fc8b5ff45b2692c202e05eff588a95eeb30c5364230dfb3774af2b64fde",
+    "scripts/export_native_study.py": "00675daf56c4bc2bf78e01d93178eead42e9c4852d51a97bdb5ae0fa94a4ea31",
+    "scripts/finish_endless_windows.py": "585104033c11a3de7e59c24c60ff7172f18a1632d48881502a5f6cd1fa6aef2d",
+    "scripts/package_meeting_assets.py": "49fe0b37b67a72dc6e98532f96613f085e393a9c0b4dfc2c95b9cfaf2ebeaca9",
+    "scripts/prepare_native_deadline.py": "99829284a031312eff21df8cecb34dcdae9e580fd338f90cd627447acd13018e",
+    "scripts/prepare_native_eight_seed.py": "1f721199eca3004f0e6831bb095087e5e2023424f75ac9a7e6b933fef7c9b527",
+    "scripts/queue_behavior_windows.py": "81a47c01232073d322ad9a47ca780f4ee08d10733f8a20ab4a0db4f602cf98a5",
+    "scripts/queue_demos_windows.py": "1869f209595a79d6c12a82238d42ef0f416f491e95395af004dd01d40971bb67",
+    "scripts/queue_endless_windows.py": "e774f087d8b473c7182e82baef275563b081c6a9d253c5f83cccf23f0c81f5c5",
+    "scripts/queue_optimization_windows.py": "d4a8a8691f253461125b679d8d1d5395667afe638fa2c9cd3a7f025c874f926c",
+    "scripts/queue_survival_windows.py": "d59f2e2a34d790e44ff16c2817e6055ee942f6914adc3e1076b8e482373f586f",
+    "scripts/record_native_human.py": "23d9b7750dfdd0a22423745341ee9402ba0f5d407f4370a8457208e06f11befd",
+    "scripts/render_project_walkthrough.py": "9ad3db65bcc3eced39f418c2b686d37aad58705839b28806574d4c7c8dc7a845",
+    "scripts/report_final_study.py": "f48fb3d57a42363239db4b159fc460b5bb6548f7b216f9f5347ae37091d0e056",
+    "scripts/run_experiments_windows.py": "210a8b10b27b7524b8a651c269d2f705e033b69c5b7008274a4c27fb1d25e7af",
+    "scripts/run_native_study.py": "e96f22728018ddf304f96896160a9e36c58c78477f6ef0621b40bfec398ee143",
+    "scripts/run_reserved_test_windows.py": "7f3e2a4a7f4de86b242c6369aefc05fa3697954607d851a80acb8834fedd71a9",
+    "scripts/run_test_evaluation_windows.py": "e2f017399964c3a0e2178592f58c69487056696a98886f39e5cd12d7542790d3",
+    "scripts/smoke_native_ppo.py": "78e00a9fd05113a61ac4ee2cc32db592b44c7476a608f57307f3a4dd96f7fe54",
+    "scripts/summarize_native_eight_seed.py": "5a3c53cf75b55f1f074a72cc596ccab93d67f0f57c5612bbb5cfaefbd7066342",
+    "scripts/validate_native_ppo.py": "f5857fe1b064082f9328f641563f0aefc91d93fcc3a07274ea455ef80f96beab",
+    "scripts/verify_meeting_packet.py": "5d3f717bb3e6d67356c8b56ffed0b410bc1581148b922d1615d08bd6223713ad",
+    "scripts/windows_run.py": "26e11537585086b0ca157f8d3cae3362f09b0c56bf19af11af60f195773159f9",
+    "configs/comparison.json": "4d58be3bd64dd465bee8bbd3a4dc16c10e41c1c77a8d076fe1cc18560a317106",
+    "configs/default.json": "e91ae8567ce14f567e05cf5a3587ece72787212b5188a181433fbd1618001815",
+    "pyproject.toml": "a38114b526c989d31d290e4255513b473b56e59b84671d13d533e0dba83b1f72"
+  },
+  "imports": {},
+  "native_inputs": {
+    "fresh_A_seed0": {
+      "path": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\runs\\native-five-seed-20h-20261208\\inputs\\fresh_A_seed0\\final.pt",
+      "sha256": "6b1029fc39ef4a0188f8c5a3799f5b442949cc21ff6b00bce58b6243619700db",
+      "origin": "project-owned-ppo",
+      "original": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\native-ppo-20261207\\study\\checkpoints\\fresh_A_seed0\\final.pt",
+      "original_sha256": "6b1029fc39ef4a0188f8c5a3799f5b442949cc21ff6b00bce58b6243619700db"
+    },
+    "fresh_B_seed0": {
+      "path": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\runs\\native-five-seed-20h-20261208\\inputs\\fresh_B_seed0\\final.pt",
+      "sha256": "4de0eb13b00a6d7111ef505789f69990cc5935ea7bceba25f922b2df0762aa6e",
+      "origin": "project-owned-ppo",
+      "original": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\native-ppo-20261207\\study\\checkpoints\\fresh_B_seed0\\final.pt",
+      "original_sha256": "4de0eb13b00a6d7111ef505789f69990cc5935ea7bceba25f922b2df0762aa6e"
+    },
+    "fresh_C_seed0": {
+      "path": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\runs\\native-five-seed-20h-20261208\\inputs\\fresh_C_seed0\\final.pt",
+      "sha256": "de041ace234eadd4a2722382bd5e2faa7f55394575ed98b321811978c824da3c",
+      "origin": "project-owned-ppo",
+      "original": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\native-ppo-20261207\\study\\checkpoints\\fresh_C_seed0\\final.pt",
+      "original_sha256": "de041ace234eadd4a2722382bd5e2faa7f55394575ed98b321811978c824da3c"
+    },
+    "fresh_C_seed1": {
+      "path": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\runs\\native-five-seed-20h-20261208\\inputs\\fresh_C_seed1\\final.pt",
+      "sha256": "9010b80fae9d0a65c6d02e4f3728db7550c704ab140a491d3b2bef8ddd3f8025",
+      "origin": "project-owned-ppo",
+      "original": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\native-ppo-20261207\\study\\checkpoints\\fresh_C_seed1\\final.pt",
+      "original_sha256": "9010b80fae9d0a65c6d02e4f3728db7550c704ab140a491d3b2bef8ddd3f8025"
+    },
+    "fresh_C_seed2": {
+      "path": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\runs\\native-five-seed-20h-20261208\\inputs\\fresh_C_seed2\\final.pt",
+      "sha256": "67ca463a137a151c2bdccdaa353de6e149486802d6f95f4386c241dc524fa19a",
+      "origin": "project-owned-ppo",
+      "original": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\native-ppo-20261207\\study\\checkpoints\\fresh_C_seed2\\final.pt",
+      "original_sha256": "67ca463a137a151c2bdccdaa353de6e149486802d6f95f4386c241dc524fa19a"
+    }
+  },
+  "jobs": [
+    {
+      "id": "fresh_A_seed0",
+      "kind": "train",
+      "condition": "A",
+      "seed": 0,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": true
+    },
+    {
+      "id": "test_A_1M_seed0",
+      "kind": "evaluate",
+      "parent": "fresh_A_seed0",
+      "group": "A_1M",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_B_seed0",
+      "kind": "train",
+      "condition": "B",
+      "seed": 0,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": true
+    },
+    {
+      "id": "test_B_1M_seed0",
+      "kind": "evaluate",
+      "parent": "fresh_B_seed0",
+      "group": "B_1M",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_C_seed0",
+      "kind": "train",
+      "condition": "C",
+      "seed": 0,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": true
+    },
+    {
+      "id": "test_C_1M_seed0",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed0",
+      "group": "C_1M",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_A_seed1",
+      "kind": "train",
+      "condition": "A",
+      "seed": 1,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_A_1M_seed1",
+      "kind": "evaluate",
+      "parent": "fresh_A_seed1",
+      "group": "A_1M",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_B_seed1",
+      "kind": "train",
+      "condition": "B",
+      "seed": 1,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_B_1M_seed1",
+      "kind": "evaluate",
+      "parent": "fresh_B_seed1",
+      "group": "B_1M",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_C_seed1",
+      "kind": "train",
+      "condition": "C",
+      "seed": 1,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": true
+    },
+    {
+      "id": "test_C_1M_seed1",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed1",
+      "group": "C_1M",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_A_seed2",
+      "kind": "train",
+      "condition": "A",
+      "seed": 2,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_A_1M_seed2",
+      "kind": "evaluate",
+      "parent": "fresh_A_seed2",
+      "group": "A_1M",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_B_seed2",
+      "kind": "train",
+      "condition": "B",
+      "seed": 2,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_B_1M_seed2",
+      "kind": "evaluate",
+      "parent": "fresh_B_seed2",
+      "group": "B_1M",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_C_seed2",
+      "kind": "train",
+      "condition": "C",
+      "seed": 2,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": true
+    },
+    {
+      "id": "test_C_1M_seed2",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed2",
+      "group": "C_1M",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_A_seed3",
+      "kind": "train",
+      "condition": "A",
+      "seed": 3,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_A_1M_seed3",
+      "kind": "evaluate",
+      "parent": "fresh_A_seed3",
+      "group": "A_1M",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_B_seed3",
+      "kind": "train",
+      "condition": "B",
+      "seed": 3,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_B_1M_seed3",
+      "kind": "evaluate",
+      "parent": "fresh_B_seed3",
+      "group": "B_1M",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_C_seed3",
+      "kind": "train",
+      "condition": "C",
+      "seed": 3,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_C_1M_seed3",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed3",
+      "group": "C_1M",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_A_seed4",
+      "kind": "train",
+      "condition": "A",
+      "seed": 4,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_A_1M_seed4",
+      "kind": "evaluate",
+      "parent": "fresh_A_seed4",
+      "group": "A_1M",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_B_seed4",
+      "kind": "train",
+      "condition": "B",
+      "seed": 4,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_B_1M_seed4",
+      "kind": "evaluate",
+      "parent": "fresh_B_seed4",
+      "group": "B_1M",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "fresh_C_seed4",
+      "kind": "train",
+      "condition": "C",
+      "seed": 4,
+      "stage": "fresh_1M",
+      "target": 1000000,
+      "starting_steps": 0,
+      "reuse": false
+    },
+    {
+      "id": "test_C_1M_seed4",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed4",
+      "group": "C_1M",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": null
+    },
+    {
+      "id": "test_C_1M_endless_seed0",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed0",
+      "group": "C_1M_endless",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "survival_C_plus250k_seed0",
+      "kind": "train",
+      "parent": "fresh_C_seed0",
+      "seed": 0,
+      "stage": "survival_plus250k",
+      "speed_category": "survival",
+      "recipe": "survival10",
+      "target": 1250448,
+      "starting_steps": 1000448
+    },
+    {
+      "id": "test_survival_1p25M_waves_seed0",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed0",
+      "group": "survival_1p25M_waves",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_survival_1p25M_endless_seed0",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed0",
+      "group": "survival_1p25M_endless",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_C_1M_endless_seed1",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed1",
+      "group": "C_1M_endless",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "survival_C_plus250k_seed1",
+      "kind": "train",
+      "parent": "fresh_C_seed1",
+      "seed": 1,
+      "stage": "survival_plus250k",
+      "speed_category": "survival",
+      "recipe": "survival10",
+      "target": 1250448,
+      "starting_steps": 1000448
+    },
+    {
+      "id": "test_survival_1p25M_waves_seed1",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed1",
+      "group": "survival_1p25M_waves",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_survival_1p25M_endless_seed1",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed1",
+      "group": "survival_1p25M_endless",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_C_1M_endless_seed2",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed2",
+      "group": "C_1M_endless",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "survival_C_plus250k_seed2",
+      "kind": "train",
+      "parent": "fresh_C_seed2",
+      "seed": 2,
+      "stage": "survival_plus250k",
+      "speed_category": "survival",
+      "recipe": "survival10",
+      "target": 1250448,
+      "starting_steps": 1000448
+    },
+    {
+      "id": "test_survival_1p25M_waves_seed2",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed2",
+      "group": "survival_1p25M_waves",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_survival_1p25M_endless_seed2",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed2",
+      "group": "survival_1p25M_endless",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_C_1M_endless_seed3",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed3",
+      "group": "C_1M_endless",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "survival_C_plus250k_seed3",
+      "kind": "train",
+      "parent": "fresh_C_seed3",
+      "seed": 3,
+      "stage": "survival_plus250k",
+      "speed_category": "survival",
+      "recipe": "survival10",
+      "target": 1250448,
+      "starting_steps": 1000448
+    },
+    {
+      "id": "test_survival_1p25M_waves_seed3",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed3",
+      "group": "survival_1p25M_waves",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_survival_1p25M_endless_seed3",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed3",
+      "group": "survival_1p25M_endless",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_C_1M_endless_seed4",
+      "kind": "evaluate",
+      "parent": "fresh_C_seed4",
+      "group": "C_1M_endless",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "survival_C_plus250k_seed4",
+      "kind": "train",
+      "parent": "fresh_C_seed4",
+      "seed": 4,
+      "stage": "survival_plus250k",
+      "speed_category": "survival",
+      "recipe": "survival10",
+      "target": 1250448,
+      "starting_steps": 1000448
+    },
+    {
+      "id": "test_survival_1p25M_waves_seed4",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed4",
+      "group": "survival_1p25M_waves",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_survival_1p25M_endless_seed4",
+      "kind": "evaluate",
+      "parent": "survival_C_plus250k_seed4",
+      "group": "survival_1p25M_endless",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "before_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "endless_C_plus100k_seed0",
+      "kind": "train",
+      "parent": "survival_C_plus250k_seed0",
+      "seed": 0,
+      "stage": "endless_plus100k",
+      "speed_category": "endless",
+      "recipe": "endless3",
+      "target": 1351328,
+      "starting_steps": 1251328
+    },
+    {
+      "id": "test_endless_plus100k_seed0",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed0",
+      "group": "endless_plus100k",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "after_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_endless_transfer_waves_seed0",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed0",
+      "group": "endless_transfer_waves",
+      "seed": 0,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "endless_C_plus100k_seed1",
+      "kind": "train",
+      "parent": "survival_C_plus250k_seed1",
+      "seed": 1,
+      "stage": "endless_plus100k",
+      "speed_category": "endless",
+      "recipe": "endless3",
+      "target": 1351328,
+      "starting_steps": 1251328
+    },
+    {
+      "id": "test_endless_plus100k_seed1",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed1",
+      "group": "endless_plus100k",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "after_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_endless_transfer_waves_seed1",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed1",
+      "group": "endless_transfer_waves",
+      "seed": 1,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "endless_C_plus100k_seed2",
+      "kind": "train",
+      "parent": "survival_C_plus250k_seed2",
+      "seed": 2,
+      "stage": "endless_plus100k",
+      "speed_category": "endless",
+      "recipe": "endless3",
+      "target": 1351328,
+      "starting_steps": 1251328
+    },
+    {
+      "id": "test_endless_plus100k_seed2",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed2",
+      "group": "endless_plus100k",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "after_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_endless_transfer_waves_seed2",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed2",
+      "group": "endless_transfer_waves",
+      "seed": 2,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "endless_C_plus100k_seed3",
+      "kind": "train",
+      "parent": "survival_C_plus250k_seed3",
+      "seed": 3,
+      "stage": "endless_plus100k",
+      "speed_category": "endless",
+      "recipe": "endless3",
+      "target": 1351328,
+      "starting_steps": 1251328
+    },
+    {
+      "id": "test_endless_plus100k_seed3",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed3",
+      "group": "endless_plus100k",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "after_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_endless_transfer_waves_seed3",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed3",
+      "group": "endless_transfer_waves",
+      "seed": 3,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "endless_C_plus100k_seed4",
+      "kind": "train",
+      "parent": "survival_C_plus250k_seed4",
+      "seed": 4,
+      "stage": "endless_plus100k",
+      "speed_category": "endless",
+      "recipe": "endless3",
+      "target": 1351328,
+      "starting_steps": 1251328
+    },
+    {
+      "id": "test_endless_plus100k_seed4",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed4",
+      "group": "endless_plus100k",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 540000,
+      "task": "endless3",
+      "estimate_reference": [
+        "after_batch_plus1M_seed0",
+        30
+      ]
+    },
+    {
+      "id": "test_endless_transfer_waves_seed4",
+      "kind": "evaluate",
+      "parent": "endless_C_plus100k_seed4",
+      "group": "endless_transfer_waves",
+      "seed": 4,
+      "episodes": 30,
+      "first_seed": 530000,
+      "task": "five-wave",
+      "estimate_reference": [
+        "after_survival10_4M_seed0",
+        30
+      ]
+    }
+  ],
+  "port": 8000,
+  "stall_seconds": 600,
+  "max_attempts": 3,
+  "training_actions": 11760640,
+  "retained_prior_actions": 5002240,
+  "evaluation_episodes": 1200,
+  "estimate": {
+    "training_stages": [
+      {
+        "stage": "fresh_1M",
+        "runs": 10,
+        "new_actions": 10004480,
+        "observed_actions_per_second": 210.85994652035586,
+        "hours": 13.179469444444456
+      },
+      {
+        "stage": "survival_plus250k",
+        "runs": 5,
+        "new_actions": 1254400,
+        "observed_actions_per_second": 193.8292636759429,
+        "hours": 1.7976874999999888
+      },
+      {
+        "stage": "endless_plus100k",
+        "runs": 5,
+        "new_actions": 501760,
+        "observed_actions_per_second": 201.02443294611558,
+        "hours": 0.6933375000000018
+      }
+    ],
+    "evaluation_jobs": 40,
+    "evaluation_episodes": 1200,
+    "evaluation_hours": 1.2141805555555625,
+    "central_hours": 16.88467500000001,
+    "planning_range_hours": [
+      16,
+      21
+    ],
+    "basis": "December 7\u20138 measured throughput; serial Minecraft on the same PC. Includes evaluation, excludes long manual pauses. Retries, PC load and later-policy behavior can change runtime.",
+    "input_sha256": {
+      "queue-status.json": "ce2d8d9ff1a426b497ae244142d5ad2ae99d372d26e6fddb13a248db71881977"
+    }
+  },
+  "hypothesis": "Measure stability across 5 independently initialized native PPO lineages per condition and repeated C survival/endless continuations.",
+  "analysis": "Average each model over 30 scenarios, then mean/sample SD and t-based 95% CI across 5 training seeds. Compare paired lineage changes; episodes are nested within models.",
+  "selection": "Every seed and final budget checkpoint is retained. Recipes are fixed from the earlier project; no selection or tuning from these held-out tests.",
+  "start_policy": "Prepare only. No automatic start, no 3 a.m. fallback. Await explicit author start signal.",
+  "ancestry": "All models start from project-owned PPO; no SB3 weights, importer, training, or evaluation jobs.",
+  "pause_policy": "STOP_AFTER_CURRENT pauses between jobs. STOP_AFTER_ROLLOUT in the active training attempt saves and pauses. Deliberate pauses do not consume retry allowance.",
+  "active_budget_seconds": 72000,
+  "graceful_reserve_seconds": 900,
+  "budget_policy": "Request checkpoint-saving pause after 19h45m of cumulative supervised work; reserve 15 minutes for a rollout, episode/job completion and cleanup. No destructive wall-clock kill.",
+  "paired_groups": [
+    [
+      "A_1M",
+      "B_1M"
+    ],
+    [
+      "B_1M",
+      "C_1M"
+    ],
+    [
+      "C_1M",
+      "survival_1p25M_waves"
+    ],
+    [
+      "C_1M_endless",
+      "survival_1p25M_endless"
+    ],
+    [
+      "survival_1p25M_endless",
+      "endless_plus100k"
+    ],
+    [
+      "survival_1p25M_waves",
+      "endless_transfer_waves"
+    ]
+  ]
+}

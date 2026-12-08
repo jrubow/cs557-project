@@ -5,6 +5,9 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $studyPath = if ([System.IO.Path]::IsPathRooted($Study)) { $Study } else { Join-Path $projectRoot $Study }
 $studyPath = (Resolve-Path -LiteralPath $studyPath).Path
+if (Test-Path -LiteralPath (Join-Path $studyPath 'SUPERSEDED.json')) {
+    throw 'This queue was superseded. Use scripts\start_native_deadline.ps1 for the current five-seed plan.'
+}
 $protocol = Get-Content -LiteralPath (Join-Path $studyPath 'protocol.json') -Raw | ConvertFrom-Json
 $pythonPath = $protocol.python
 $queueScript = Join-Path $studyPath 'source\scripts\run_native_study.py'

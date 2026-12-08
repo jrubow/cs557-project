@@ -1,4 +1,4 @@
-"""Explicit stage changes for the native eight-seed study."""
+"""Explicit stage changes for the native repeated-seed studies."""
 from copy import deepcopy
 from dataclasses import replace
 
@@ -17,7 +17,7 @@ def apply_recipe(agent, metadata, recipe):
     """Change settings once at a stage boundary; retain weights and Adam moments."""
     record = deepcopy(metadata)
     if record['origin']['implementation'] != 'project-owned-ppo' or agent.native_steps != agent.total_steps:
-        raise ValueError('Eight-seed recipes require entirely native training ancestry')
+        raise ValueError('These recipes require entirely native training ancestry')
     if record['condition'] != 'C':
         raise ValueError('These continuation recipes are specified for condition C')
     if recipe not in ('survival10', 'endless3'):

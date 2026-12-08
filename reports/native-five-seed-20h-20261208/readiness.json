@@ -1,0 +1,28 @@
+{
+  "verified_on": "2026-12-08",
+  "phase": "ready_waiting_for_user",
+  "training_started": false,
+  "new_evaluations_started": false,
+  "active_native_job_pids": [],
+  "prepared_protocol_sha256": "ee0b1de36566271a18365f99646545c5b759c104c56da3044fe03a042d1ae123",
+  "snapshot_files_verified": 59,
+  "reused_native_checkpoints_verified": 5,
+  "new_training_jobs": 20,
+  "new_actions": 11760640,
+  "evaluation_jobs": 40,
+  "evaluation_episodes": 1200,
+  "expected_hours": 16.88467500000001,
+  "active_budget_hours": 20,
+  "graceful_pause_request_hours": 19.75,
+  "offline_tests": {
+    "total": 124,
+    "passed": 123,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 16.716
+  },
+  "old_launcher_refusal_verified": true,
+  "start_policy": "Prepare only. No automatic start, no 3 a.m. fallback. Await explicit author start signal.",
+  "real_minecraft_validation": "No Minecraft training or evaluation launched; offline tests include saving a complete PPO update at budget expiration in a tiny test environment."
+}

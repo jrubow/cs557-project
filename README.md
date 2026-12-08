@@ -3,10 +3,12 @@
 CS557 project: a small PPO agent learns combat in a controlled CraftGround arena.
 This is an implementation of the midterm plan, with the agreed smaller action set.
 
-**Eight-seed extension, prepared but not started:** [plan and manual launcher](docs/native-eight-seed.md).
-Eight seeds each for A/B/C, then eight C survival and endless lineages, all using
-our PPO. Five completed native runs are reused. About 51M new actions and 3,200
-evaluations remain; estimated runtime is 73 hours (roughly 70–90).
+**Five-seed extension, prepared but not started:** [current plan and manual launcher](docs/native-deadline-study.md).
+Five seeds each for A/B/C at 1M, followed by five short survival and endless
+continuations, all using our PPO. Five completed native runs are reused.
+About 11.76M new actions and 1,200 evaluations remain: **16.9 hours expected**,
+with a checkpoint-saving pause near the 20-hour work budget. This replaces the
+73-hour eight-seed plan so there is time for submission cleanup and proofreading.
 
 **December 8 final report:** [six-page PDF](reports/final-paper-20261203/CS557_Final_Report.pdf)
 and [editable sources and evidence map](reports/final-paper-20261203/README.md).
