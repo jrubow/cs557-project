@@ -1,0 +1,322 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,cite}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Learning to Survive: Reinforcement Learning for Minecraft Combat},pdfauthor={Yuyang Chen, Josh Rubow, Saket Iyengar, Michael Crothers},pdfsubject={CS 557 Final Project Report}}
+\hyphenation{Mine-craft Craft-Ground}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\HP}{\mathrm{HP}}
+\begin{document}
+
+\title{Learning to Survive: Reinforcement Learning for Minecraft Combat}
+\author{Yuyang~Chen, Josh~Rubow, Saket~Iyengar, and~Michael~Crothers%
+\thanks{CS 557 Final Project Report. December 2026.}}
+\maketitle
+
+\begin{abstract}
+We investigate whether a small reinforcement learning agent can learn Minecraft combat well enough to compete with a person. Our approved proposal covered rewards, enemy information, equipment, and human play. We built a controlled CraftGround arena and implemented Proximal Policy Optimization (PPO). Our fresh three-seed condition C averaged 2.48 completed waves after 1M actions, close to 2.51 for the earlier reference policies on the same scenarios. Continuing an existing survival policy with our implementation increased five-wave wins from 4/30 to 12/30. Earlier equipment tests reached 57/60 wins with diamond armor. We also developed endless combat and tracked aiming, critical attacks, retreating, and target focus. One recorded experienced human attempt and the best of three agent recordings both defeated 42 zombies. The agent learned useful combat skills, while consistent survival, focused attacks, and escaping walls remain open problems.
+\end{abstract}
+
+\section{Introduction}
+\IEEEPARstart{O}{ur} CS 557 project asked whether an RL agent could survive increasingly difficult Minecraft combat. It needed to coordinate movement, aiming, positioning, and target selection while balancing aggression against survival. We studied rewards, equipment strength, and available enemy information, with outperforming a human player as an ambitious goal.
+
+Our first three reward and information settings learned basic combat but failed to finish all five waves. Could further training help them preserve health for later encounters? We tested additional training and survival-focused settings on held-out scenarios.
+
+We then tested equipment and endless combat, replayed checkpoints to examine learned behavior, and compared the agent with native Minecraft human play.
+
+\section{Background and Motivation}
+Combat creates competing demands: approaching allows attacks, retreating can preserve health, and focusing on one enemy can expose the player's back. With health carried between waves, mistakes accumulate.
+
+CraftGround connects Minecraft actions and observations to our learning code~\cite{craftground}. PPO alternates between collecting experience and updating a policy with a clipped policy-gradient objective~\cite{ppo}.
+
+We chose PPO before Homework 2 also covered it and stated this choice in our midterm. The project applies it to Minecraft combat, with an implementation and experiments tailored to that task.
+
+We compared damage feedback and enemy information, using a curriculum that introduced harder encounters during training~\cite{curriculum}.
+
+\section{Methodology}
+\subsection{Controlled Combat Environment}
+The environment uses Minecraft Java Edition 1.21 in a flat arena with bedrock boundaries at horizontal coordinates $\pm12$ from its center. Difficulty is normal and time is fixed at midnight. Natural spawning, health regeneration, weather changes, and mob griefing are disabled. Saturation keeps hunger constant, and equipment is unbreakable. The task focuses on combat with a fixed loadout.
+
+Each episode starts with 20 health points, an iron sword, and iron armor. Five waves contain one, two, three, four, and five adult zombies. Zombies carry no equipment and cannot pick up items. Health carries between waves, and the next wave begins after the previous group is killed. Episodes end at death, five-wave completion, or 3,000 actions, normally 600 game seconds. Death takes precedence over a simultaneous final kill.
+
+Spawn distances range from four to ten blocks from the arena center, with angles around the full circle and at least 1.5 blocks between enemies in a group. The player's starting orientation also varies. Scenario seeds select these layouts and orientations within the same arena; Minecraft's internal enemy behavior adds variation between repeated runs.
+
+\subsection{Structured Observations}
+Each frame contains seven player features: health, horizontal position, sine and cosine of yaw, pitch, and wave. Five enemy slots contain relative right, forward and vertical offsets, health, and a presence mask. The nearest eligible enemies fill the slots; others are zero. Values are normalized and clipped.
+
+A/B receive enemies from all directions; C filters them to a forward $100^\circ$ cone before sorting. Four frames and their preceding seven-component actions give $4(32+7)=156$ inputs, retaining recently visible enemies. All conditions use structured simulator information.
+
+\subsection{Actions and Timing}
+Seven categorical controls select movement, strafing, yaw, pitch, jump, sprint, and attack together. Their cardinalities are $(3,3,5,3,2,2,2)$. Yaw choices are $\{-30,-10,0,10,30\}^\circ$ and pitch choices are $\{-10,0,10\}^\circ$.
+
+Each action lasts four game ticks, or 0.2 game seconds. Camera movement is applied once; attacks use a press followed by release. Minecraft's cooldown remains active.
+
+Budgets count control vectors as environment actions. Labels such as 1M and 4M round counts; complete rollouts can slightly exceed the requested budget.
+
+\subsection{PPO and Reward Design}
+The actor and critic are separate multilayer perceptrons with two 128-unit Tanh hidden layers each. The shared starting settings are one environment, 1,024 actions per rollout, minibatches of 256, ten epochs per rollout, learning rate $3\times10^{-4}$, discount factor $0.99$, GAE parameter $0.95$, entropy coefficient $0.01$, and clipping range $0.2$.
+
+Let $\Delta K_t$ be the increase in player-attributed zombie kills, $W_t$ indicate a completed wave, $D_t$ indicate player death, and $n_t$ count elapsed game ticks. The outcome reward was
+\begin{equation}
+ r_t^{\mathrm{outcome}}=\Delta K_t+3W_t-5D_t-0.001n_t.
+\end{equation}
+The shaped reward added damage feedback:
+\begin{equation}
+ r_t^{\mathrm{shaped}}=r_t^{\mathrm{outcome}}
+       +5\frac{\Delta d_t^{\mathrm{dealt}}}{20}
+       -1.5\frac{\Delta d_t^{\mathrm{taken}}}{20}.
+\end{equation}
+Damage terms come from player gameplay statistics, with a fresh counter baseline after reset. Death is penalized once.
+
+The time cost is 0.02 reward per game second, and discounting also favors earlier rewards. Aiming, critical hits, retreating, and focus fire can help through their effects on damage and survival; they receive no separate behavior bonuses.
+
+\begin{table}[t]
+\caption{Original Training Conditions}
+\label{tab:conditions}
+\centering\small
+\begin{tabular}{cll}
+\toprule
+Condition & Reward & Enemy information\\
+\midrule
+A & Outcome-based & All directions\\
+B & Damage-shaped & All directions\\
+C & Damage-shaped & Forward $100^\circ$ cone\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:conditions} separates the comparisons: A versus B adds damage feedback, and B versus C restricts enemy information. Waves, kills, and wins provide common performance measures across reward settings.
+
+\subsection{Common Curriculum and Initialization}
+Training began with one wave, increased to three at 100,000 actions, and reached five at 300,000. Early first encounters used closer enemies and easier orientations: initially 2.5--3 blocks away with $10^\circ$ facing variation. Assistance decreased in stages, reaching ordinary distances and full orientation variation by 200,000 actions. Evaluation always used ordinary starts and all five waves.
+
+Original policies shared an initial bias toward attacking with steady movement and aim, without jumping. This helped exploration produce combat experience. Continued training retained the learned action distribution. Jump and timing patterns needed for critical attacks developed during training.
+
+\subsection{Our PPO Implementation}
+Our code implements the networks, rollout collection, generalized advantage estimation, and minibatch updates. The seven action probabilities factor independently, so their log probabilities add. For probability ratio $\rho_t=\pi_\theta(a_t|s_t)/\pi_{\mathrm{old}}(a_t|s_t)$ and estimated advantage $\hat A_t$, the policy loss is
+\begin{equation}
+ L_\pi=-\mathbb{E}_t\!\left[\min\!\left(\rho_t\hat A_t,
+ \operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t\right)\right].
+\end{equation}
+We add value mean-squared error with weight 0.5, subtract entropy with weight 0.01, and clip gradient norm at 0.5. PyTorch supplies tensors, automatic differentiation, and Adam.
+
+Returns bootstrap from the final observation at a time limit or rollout boundary; death and completion have zero future value. Advantage traces stop at episode boundaries. Checkpoints preserve weights, optimizer and random-generator state, and training counts. We support both fresh initialization and importing an existing policy for continued training.
+
+\section{Experimental Setup}
+\subsection{Two Stages of the Project}
+We initially used Stable-Baselines3 PPO~\cite{sb3}, as stated in the midterm. After preparing the poster, we recognized that the implementation-based track required our own learning algorithm. We implemented PPO and ran the additional study reported here. The poster's numbers come from the earlier study, which also supplied the equipment, behavior, and recorded human results. The new study adds fresh training and continuations of existing policies. Our main goal stayed the same: build the strongest endless-combat agent we could and compare it with human play. The recorded human comparison is unchanged.
+
+\subsection{Environment Validation}
+We checked resets, damage units, kill attribution, wave transitions, attack pulses, and terminal conditions. Queues saved checkpoints, configurations, source revisions, results, and model hashes.
+
+Tests check returns, clipping, action probabilities, gradients, checkpoint resume, and learning a small contextual bandit. Three imported policies matched the reference outputs on 512 inputs each; one matched optimizer update differed by at most $5.96\times10^{-8}$ per parameter. Short Minecraft checks preceded the full study.
+
+\subsection{Hardware and Practical Budget}
+Experiments ran on one Windows PC with a Ryzen 7 9800X3D, an RTX 3080 Ti with 12 GB VRAM, and 32 GB RAM, using Python 3.11, Java 21, CraftGround 2.7.4, and Gymnasium 1.2.2. PPO used the CPU, one Minecraft environment, and one PyTorch thread.
+
+Original 1M-action runs took 1.27--1.93 hours. Our new study completed 5.2M training actions and 620 evaluations in 7.48 hours. Two early reset failures recovered from checkpoints. This single-PC budget motivated the small network and bounded searches.
+
+\subsection{Development, Testing, and Repeated Seeds}
+The original study trained A/B/C with seeds 0, 1, and 2 for approximately 1M actions each. Development scenarios selected a condition and continuation budget. The first test covered nine fresh policies, three C/2M continuations, and four reference controllers on 50 scenarios each: 800 episodes.
+
+After examining the original test, survival optimization used fresh development scenarios and a separately reserved five-wave test. Policies were selected before opening reserved scenarios, and evaluation used trained parameters without further updates.
+
+Compared policies shared scenario lists. We averaged each policy first, then equally across training seeds; standard deviations describe variation between policies. Later studies included 350 reserved-test, 300 equipment, and 170 behavior episodes. Endless adaptation used separate development and confirmation samples.
+
+Primary outcomes are completed waves and five-wave wins, with kills, health, damage, and game time as supporting measures. Completion times describe successful episodes.
+
+\subsection{Automated Reference Controllers}
+We evaluated random and hand-coded controllers under both information settings. The hand-coded controller aims at the nearest visible zombie's torso, approaches beyond 2.2 blocks, and retreats below 1.5 blocks when aligned. It attacks within three blocks and $20^\circ$ yaw alignment every four actions, or 16 ticks. With no visible enemy, it turns right by $10^\circ$ to search. Movement is limited to approaching, retreating, and turning.
+
+\section{Results}
+\subsection{Results with Our PPO Implementation}
+We trained fresh C policies with three seeds and A/B with one seed each, all for 1M actions. Each policy and its earlier counterpart received 50 new scenarios (seeds 400000--400049), giving 500 evaluations. Budgets and comparisons were fixed before testing. Figure~\ref{fig:learning} shows our training curves.
+
+\begin{table}[t]
+\caption{Fresh 1M-Action Policies on New Scenarios. Parentheses Give Training Seeds; $\pm$ Is Their Sample SD.}
+\label{tab:native}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Waves} & \multicolumn{2}{c}{Kills}\\
+Condition & Ours & Earlier & Ours & Earlier\\
+\midrule
+\input{tables/native.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{learning-curves.pdf}
+\caption{Our PPO's training outcomes in 50,000-action bins. C shows the mean and sample SD of three seeds; A/B each show one seed. Dotted lines mark increases to three waves at 0.1M actions and five at 0.3M. First-encounter assistance ends by 0.2M.}
+\label{fig:learning}
+\end{figure*}
+
+Our C policies averaged 2.48 waves versus 2.51 for the earlier policies; both averaged 5.04 kills. B was also close, while A performed worse (Table~\ref{tab:native}). A/B have only one fresh seed, so their differences need further repetition. None of these 1M policies cleared all five waves. The C results show that our implementation learned useful combat from scratch at a similar level to the earlier implementation.
+
+We also imported the existing survival and endless seed-0 policies, including optimizer state, and trained each for 100,352 additional actions. Before/after tests used 30 new scenarios per policy and task: 410000--410029 for five waves and 420000--420029 for endless combat. Five-wave wins rose from 4/30 to 12/30 (13.3\% to 40.0\%); mean waves rose from 4.07 to 4.27 and kills from 11.43 to 12.47. Endless mean kills changed little, from 20.4 to 20.7, with a best score of 42. These are continuations of earlier policies, with one training lineage each. The gains reflect additional training with our implementation. The new 42-kill episode was logged without video; the recorded human comparison uses the original showcase.
+
+\subsection{The Original Reward and Information Comparison}
+The earlier three-seed study established the design choices. A averaged 1.31 waves, B 2.45, and C 2.49; kills averaged 2.27, 4.97, and 5.09. All had zero five-wave wins. The hand-coded full-view controller averaged 2.54 waves, its restricted version 2.22, and random controllers made zero kills.
+
+C was selected for further work. We screened 1.5M and 2M continuations and a fresh lower-learning-rate candidate. The 2M continuation passed development confirmation across three seeds and reached 2.79 waves and 6.08 kills on the original test. Five-wave wins remained at zero, motivating survival-focused training.
+
+\subsection{Responding to the Survival Bottleneck}
+Videos helped explain the remaining difficulty. Three C/2M episodes entered wave three with only 8.96, 6.20, and 7.58 health out of 20. One reached wave four with 4.82. Accumulated damage left little room for later mistakes.
+
+Starting from C/2M seed 0, we screened unchanged continuation and settings called \emph{survival10} and \emph{survival25}. These raised the damage-taken weight from 1.5 to 10 or 25 per 20 health points, reduced the learning rate to $10^{-4}$, and increased the discount factor to $0.995$. We evaluated checkpoints at 2.5M and 3M total actions and extended the selected branch to 4M and 5M. Selection ranked five-wave success first, followed by waves and kills.
+
+Survival10 at 4M was selected and repeated from the seed-1 and seed-2 parents. Development mean waves rose from 2.78 to 4.01. Seed 0 won 22/50 and 17/50 episodes in two passes; its 5M continuation won 17/50, so 4M remained the demonstration choice.
+
+\begin{table}[t]
+\caption{Reserved Five-Wave Test. Win Time Is Mean Game Seconds Among Successful Episodes.}
+\label{tab:reserved}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Waves & Kills & Wins & Win time\\
+\midrule
+\input{tables/reserved.tex}
+\end{tabular}
+\end{table}
+
+On the reserved test, the survival policies won 24/150 episodes, compared with 0/150 for their C/2M parents. Mean waves increased from $2.79\pm0.15$ to $3.89\pm0.32$, and kills from $5.99\pm0.67$ to $10.90\pm1.26$. All three lineages improved, although win rates varied from 4\% to 28\% (Table~\ref{tab:reserved}). These gains reflect the combined changes to training duration, damage penalty, learning rate, and discount factor.
+
+Successful episodes took roughly 64--70 game seconds on average. A recorded five-wave showcase completed 15 kills in 67.4 seconds.
+
+\subsection{Equipment Tests}
+The three survival/4M C policies each received five equipment profiles on 20 new scenarios: 300 episodes. One component changed while the other remained iron, with no additional training.
+
+\begin{table}[t]
+\caption{Equipment Transfer: 20 New Scenarios for Each of Three Trained Survival/4M Policies.}
+\label{tab:equipment}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Changed equipment & Wins & Waves, mean $\pm$ SD & Kills\\
+\midrule
+\input{tables/equipment.tex}
+\end{tabular}
+\end{table}
+
+The iron reference won 10/60 episodes. Wooden swords and leather armor produced no wins, while diamond swords reached 27/60 and diamond armor 57/60, or 95\% (Table~\ref{tab:equipment}). Each seed improved in mean waves with diamond armor. Protection had the largest observed effect.
+
+
+
+\subsection{From Five Waves to Endless Encounters}
+To test endurance, we extended combat beyond a final winning wave. Timed mode starts with one zombie and adds another every two, four, or six game seconds. Batch mode spawns $k$ zombies and starts the next group after all $k$ are killed, for $k\in\{1,2,3,5\}$.
+
+Both modes use iron equipment, carried health, and a 300-game-second limit. The wave input is fixed to five in timed mode and to $k$ in batch mode. The observation still holds at most five enemies.
+
+\begin{table}[t]
+\caption{Endless Calibration Using the Parent Policy. Ten Scenarios per Profile; Times Are Game Seconds.}
+\label{tab:calibration}
+\centering\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Profile & Mean kills & Median kills & Median time\\
+\midrule
+\input{tables/calibration.tex}
+\end{tabular}
+\end{table}
+
+Calibration exposed a large difference between arrival rules (Table~\ref{tab:calibration}). We selected the largest batch with median survival of at least 60 seconds and median kills of at least ten. Batches of three met both criteria; batches of five ended too quickly. One batch-of-one episode reached the time limit.
+
+We fine-tuned survival/4M seed 0 on batches of three, checking approximately 250k, 500k, 1M, and 2M additional actions. Each cleared batch received the existing wave reward. The +1M checkpoint was selected on development results.
+
+Mean kills rose from 17.35 to 21.60 in development, but fresh confirmation improved only from 17.70 to 19.10, missing the predeclared minimum gain of two kills. Mean survival rose from 89.42 to 93.45 seconds. A later behavior sample averaged 18.85 versus 21.55 kills. Each comparison used 20 episodes per policy; the confirmation result kept this adaptation exploratory.
+
+Three batch recordings scored 12, 24, and 42 kills. The best cleared 14 batches in 196.25 game seconds. With timed two-second arrivals, the same policy scored five kills in 30.3 seconds. On the reserved five-wave transfer test, it won 16/50 episodes. The previously selected survival seed-0 policy remained the five-wave demonstration choice, and the batch policy supplied the endless showcase.
+
+\section{Learned Behavior}
+We replayed ten saved checkpoints from one C seed-0 lineage, from 10,240 through 5,000,192 actions, on ten matched scenarios each. References, batch comparisons, and a five-wave transfer check brought the analysis to 170 episodes. Passive simulator traces measured how the agent fought at each stage (Fig.~\ref{fig:behavior}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{behavior-history.pdf}
+\caption{Behavior in ten-scenario checkpoint replays from one C seed-0 lineage. The dashed line marks the 2M parent stage, after which survival-focused training begins. The arrow marks the first sampled critical cues at 102,400 actions. Checkpoints locate observed behavior along the training history; rare behavior may occur between samples.}
+\label{fig:behavior}
+\end{figure*}
+
+\subsection{Aiming and Attack Efficiency}
+An attack request was in the geometric aiming band when the nearest eligible visible zombie was within four horizontal blocks, $15^\circ$ of yaw, and $20^\circ$ of approximate torso pitch. This measures alignment with a nearby target; successful contact also depends on Minecraft's reach and collision rules.
+
+The share of requests in this band rose from 13.4\% at 102k to 27.8\% at 1M and 48.9\% at 4M. At 4M, 1,151 of 1,837 measured camera turns reduced yaw error by more than one degree. The calculation holds pre-tick player and target positions fixed to isolate camera movement. Damage per request rose from 0.84 health points at 102k to 2.35 at 4M, indicating better coordination of aiming and attacking.
+
+\subsection{Critical-Attack Evidence}
+We tracked critical attacks through Minecraft sound cues exposed by CraftGround, removing lingering duplicates and reset leftovers. Scripted grounded and falling strikes against an immobile zombie validated the sensor: both dealt damage, and only the falling strike produced a critical cue. The policy received neither sound observations nor a critical-hit bonus.
+
+The 10k and 51k checkpoints produced zero cues in their replay samples. First sampled evidence appeared at 102,400 actions: two cues across 859 attack requests. At 1M, there were 44 cues across 943 requests, or 4.7 per 100. At 4M, this reached 184 across 1,032 requests, or 17.8 per 100; at 5M, it reached 22.0 per 100. Critical-attack behavior became substantially more frequent later in training.
+
+Manual review of the recorded 42-kill run found consistently recurring critical strikes. Its trace contained 93 critical cues across 353 attack requests. Sound cues can merge simultaneous events, and checkpoint spacing limits how precisely we can locate their emergence.
+
+\subsection{Attacking While Retreating}
+We measured hit-and-retreat behavior in one-second windows. A qualifying window required a nearby visible enemy, at least ten backward-command ticks, six ticks of player movement away from the enemy, and an attack pulse. An unanswered window dealt damage while receiving none. Displacement used the player's movement relative to the enemy direction.
+
+First sampled unanswered windows appeared near 502k actions: seven across six of ten episodes. At 4M, 134 of 237 retreat windows were unanswered, with examples in all ten episodes. Their rate rose from 4.01 per game minute at 2M to 13.46 at 4M, supporting the development of useful kiting-like behavior.
+
+The measure captures local exchanges within each window; player knockback and damage just outside the window can affect interpretation.
+
+\subsection{Focus Fire and Time to Kill}
+For each zombie, we measured time from its first observed health decrease to its first zero-health state, requiring a prior full-health observation and uninterrupted tracking. Damaged enemies alive at episode end were counted as incomplete.
+
+Mean completed kill time fell from 6.44 seconds at 102k to 5.01 at 4M. Samples contained 29 completed and 15 incomplete clocks at 102k, and 111 completed and 25 incomplete clocks at 4M. Target focus remained weak: at 4M the policy switched away from a living target in 96 of 168 eligible transitions, or 57.1\%. Multiple enemies were wounded during 39.7\% of multi-enemy ticks, up from 26.2\% at 102k. Faster kills accompanied continued spreading of damage.
+
+\subsection{Walls, Search, and Attack Timing}
+Wall exposure remained high: 64.6\% of observed ticks at 4M were within two blocks of a wall, down from 89.4\% at 102k. Incoming damage averaged 0.436 health points per second near walls and 0.185 away. Of 16 completed wall escapes, only one took at most five seconds; ten more intervals ended unfinished.
+
+Enemy reacquisition showed no consistent improvement. Median attack spacing was 12 ticks at both 102k and 4M.
+
+We also revisited saved traces to compare attack timing. A gap of at least 12 ticks (0.6 seconds) is consistent with the iron sword's damage cooldown~\cite{cooldown}. Across 20 endless-policy episodes, these requests averaged 68.8 damage-producing attacks per episode, versus 0.4 for earlier swings. Damage followed 41.3\% of spaced requests and 2.3\% of early requests. In the 42-kill video, the counts were 128/302 versus 2/50. We linked damage feedback within three ticks of a request, excluding unknown first intervals and incomplete final windows. Spacing is a cooldown proxy; aim, range, and combat context also affect contact.
+
+\section{Human Comparison and Live Demonstrations}
+\subsection{A Recorded Native Minecraft Attempt}
+
+
+We used three-zombie endless combat for native Minecraft human play. An experienced player expected the five-wave task to be easy, while the 42-kill endless result presented a more interesting challenge. The participant used ordinary keyboard and mouse controls with the same iron equipment, 20 starting health, no healing, scenario seed 52002, and 300-game-second cap.
+
+The experienced human played once, without endless practice or retry, knowing the agent's target score. We compared this attempt with the best of three agent recordings. Both killed 42 zombies and cleared 14 batches before dying: 192.55 game seconds for the human and 196.25 for the agent. This demonstration showed comparable performance, with one human attempt, a selected agent run, and different inputs: images for the human and structured observations for the agent.
+
+Saved game events verified the human score.
+
+\subsection{Informal Classroom Play}
+During the December 3 presentation, five different inexperienced players used the same three-zombie batches and iron equipment. Reported scores were 0, 0, 1, 1, and 3 kills. An experienced player made two attempts, recalled as approximately 16 and 50 kills. These sessions were unrecorded, and the scores are team-reported observations; the experienced scores are approximate.
+
+The project also produced five-wave and endless videos, an A1 poster, and a Windows playtest package with a resettable native arena and result exporter.
+
+An earlier interface pilot included a separate five-scenario agent check: 4.2 mean waves, 12.2 kills, and two wins.
+
+\section{Discussion and Future Work}
+Better aiming, critical attacks, and retreating accompanied improved performance. Focus fire and wall escape remain weaknesses.
+
+Our repeated-seed evidence covers C in one zombie arena; fresh A/B and the new continuations each use one seed. Equal-budget ablations could separate survival settings, and balanced human attempts would strengthen the comparison.
+
+A CNN visual adapter could infer C's input features from RGB images. Handling lighting, occlusion, distance, and tracking errors would require further training beyond our budget.
+
+Shields could add blocking, and food could trade slower movement for health recovery. Both require new use actions and task rules. Ranged enemies and varied terrain would test broader positioning strategies.
+
+\section{Conclusion}
+We implemented PPO, demonstrated fresh combat learning, and continued an existing policy to 12 wins in 30 five-wave tests. The earlier studies established the value of damage feedback, survival-focused training, and armor. Our central endless-combat demonstration matched one experienced human's 42-kill attempt. The next improvements should make that performance more consistent.
+
+Code, checkpoints, episode records, videos, and report-generation materials are available in the project repository~\cite{project}.
+
+\begin{thebibliography}{6}
+\bibitem{craftground}
+CraftGround contributors, ``CraftGround: Reinforcement learning environment for Minecraft,'' software repository. [Online]. Available: \url{https://github.com/yhs0602/CraftGround}. Project runtime used: version 2.7.4.
+\bibitem{ppo}
+J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, ``Proximal policy optimization algorithms,'' arXiv:1707.06347, 2017. [Online]. Available: \url{https://arxiv.org/abs/1707.06347}.
+\bibitem{sb3}
+A. Raffin, A. Hill, A. Gleave, A. Kanervisto, M. Ernestus, and N. Dormann, ``Stable-Baselines3: Reliable reinforcement learning implementations,'' \emph{Journal of Machine Learning Research}, vol. 22, no. 268, pp. 1--8, 2021.
+\bibitem{curriculum}
+Y. Bengio, J. Louradour, R. Collobert, and J. Weston, ``Curriculum learning,'' in \emph{Proceedings of the 26th International Conference on Machine Learning}, 2009, pp. 41--48.
+\bibitem{cooldown}
+Minecraft Wiki contributors, ``Melee attack,'' accessed Dec. 8, 2026. [Online]. Available: \url{https://minecraft.wiki/w/Melee_attack}.
+\bibitem{project}
+Y. Chen, J. Rubow, S. Iyengar, and M. Crothers, ``Learning to Survive: CS 557 project code and experimental artifacts,'' 2026. [Online]. Available: \url{https://github.com/jrubow/cs557-project/tree/submission-ready}. Includes the December 8 PPO study.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,383 @@
+{
+  "status": "completed_verified",
+  "verified_date": "2026-12-08",
+  "jobs": 21,
+  "evaluation_episodes": 620,
+  "wall_hours": 7.47671815249655,
+  "started_est": "2026-12-07T22:58:41.490739-05:00",
+  "completed_est": "2026-12-08T06:27:17.676088-05:00",
+  "native_training_actions": 5202944,
+  "groups": [
+    {
+      "condition": "A",
+      "implementation": "project-owned PPO",
+      "training_seeds": 1,
+      "episodes": 50,
+      "wins": 0,
+      "mean_waves": 0.62,
+      "sd_waves": null,
+      "mean_kills": 0.62,
+      "sd_kills": null
+    },
+    {
+      "condition": "A",
+      "implementation": "earlier reference",
+      "training_seeds": 1,
+      "episodes": 50,
+      "wins": 0,
+      "mean_waves": 1.74,
+      "sd_waves": null,
+      "mean_kills": 2.94,
+      "sd_kills": null
+    },
+    {
+      "condition": "B",
+      "implementation": "project-owned PPO",
+      "training_seeds": 1,
+      "episodes": 50,
+      "wins": 0,
+      "mean_waves": 2.16,
+      "sd_waves": null,
+      "mean_kills": 4.34,
+      "sd_kills": null
+    },
+    {
+      "condition": "B",
+      "implementation": "earlier reference",
+      "training_seeds": 1,
+      "episodes": 50,
+      "wins": 0,
+      "mean_waves": 2.22,
+      "sd_waves": null,
+      "mean_kills": 4.4,
+      "sd_kills": null
+    },
+    {
+      "condition": "C",
+      "implementation": "project-owned PPO",
+      "training_seeds": 3,
+      "episodes": 150,
+      "wins": 0,
+      "mean_waves": 2.48,
+      "sd_waves": 0.2497999199359359,
+      "mean_kills": 5.04,
+      "sd_kills": 0.7158212067269314
+    },
+    {
+      "condition": "C",
+      "implementation": "earlier reference",
+      "training_seeds": 3,
+      "episodes": 150,
+      "wins": 0,
+      "mean_waves": 2.506666666666667,
+      "sd_waves": 0.25794056162870804,
+      "mean_kills": 5.04,
+      "sd_kills": 0.7343023900274326
+    }
+  ],
+  "evaluations": [
+    {
+      "job": "test_fresh_C_seed0",
+      "episodes": 50,
+      "mean_waves": 2.76,
+      "mean_kills": 5.86,
+      "wins": 0,
+      "max_kills": 10.0,
+      "mean_game_seconds": 46.398,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 1000448,
+      "origin": "project-owned-ppo",
+      "model_sha256": "de041ace234eadd4a2722382bd5e2faa7f55394575ed98b321811978c824da3c"
+    },
+    {
+      "job": "reference_C_seed0",
+      "episodes": 50,
+      "mean_waves": 2.58,
+      "mean_kills": 5.36,
+      "wins": 0,
+      "max_kills": 8.0,
+      "mean_game_seconds": 48.217,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "175b0547a550656b088c180c87711f682f03a3d83daa84171be22e4a4bf7b5da"
+    },
+    {
+      "job": "test_fresh_A_seed0",
+      "episodes": 50,
+      "mean_waves": 0.62,
+      "mean_kills": 0.62,
+      "wins": 0,
+      "max_kills": 1.0,
+      "mean_game_seconds": 388.278,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 1000448,
+      "origin": "project-owned-ppo",
+      "model_sha256": "6b1029fc39ef4a0188f8c5a3799f5b442949cc21ff6b00bce58b6243619700db"
+    },
+    {
+      "job": "reference_A_seed0",
+      "episodes": 50,
+      "mean_waves": 1.74,
+      "mean_kills": 2.94,
+      "wins": 0,
+      "max_kills": 6.0,
+      "mean_game_seconds": 41.268,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "254a0bb21276c2cfcaeb415c4b1332da51f7c4219ea2994a1a388092c8e813ea"
+    },
+    {
+      "job": "test_fresh_B_seed0",
+      "episodes": 50,
+      "mean_waves": 2.16,
+      "mean_kills": 4.34,
+      "wins": 0,
+      "max_kills": 6.0,
+      "mean_game_seconds": 45.121,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 1000448,
+      "origin": "project-owned-ppo",
+      "model_sha256": "4de0eb13b00a6d7111ef505789f69990cc5935ea7bceba25f922b2df0762aa6e"
+    },
+    {
+      "job": "reference_B_seed0",
+      "episodes": 50,
+      "mean_waves": 2.22,
+      "mean_kills": 4.4,
+      "wins": 0,
+      "max_kills": 8.0,
+      "mean_game_seconds": 43.881,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "ca84c32ac9a4e3b69ffaeee2126c266387a64817752aa7d22d0d9303a2b9ad80"
+    },
+    {
+      "job": "test_fresh_C_seed1",
+      "episodes": 50,
+      "mean_waves": 2.28,
+      "mean_kills": 4.54,
+      "wins": 0,
+      "max_kills": 6.0,
+      "mean_game_seconds": 45.512,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 1000448,
+      "origin": "project-owned-ppo",
+      "model_sha256": "9010b80fae9d0a65c6d02e4f3728db7550c704ab140a491d3b2bef8ddd3f8025"
+    },
+    {
+      "job": "reference_C_seed1",
+      "episodes": 50,
+      "mean_waves": 2.22,
+      "mean_kills": 4.2,
+      "wins": 0,
+      "max_kills": 6.0,
+      "mean_game_seconds": 44.078,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "ae8ca383e9b03dd95c79fbea9a250f29da32e1b755ea43569c295363c431e849"
+    },
+    {
+      "job": "test_fresh_C_seed2",
+      "episodes": 50,
+      "mean_waves": 2.4,
+      "mean_kills": 4.72,
+      "wins": 0,
+      "max_kills": 7.0,
+      "mean_game_seconds": 46.062,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 1000448,
+      "origin": "project-owned-ppo",
+      "model_sha256": "67ca463a137a151c2bdccdaa353de6e149486802d6f95f4386c241dc524fa19a"
+    },
+    {
+      "job": "reference_C_seed2",
+      "episodes": 50,
+      "mean_waves": 2.72,
+      "mean_kills": 5.56,
+      "wins": 0,
+      "max_kills": 7.0,
+      "mean_game_seconds": 49.656,
+      "first_seed": 400000,
+      "last_seed": 400049,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "635a1729a7d41652e804ea58476a03c82d8a6dfdb0a6d0859d7fbe8d9d9d6442"
+    },
+    {
+      "job": "before_survival10_4M_seed0",
+      "episodes": 30,
+      "mean_waves": 4.066666666666666,
+      "mean_kills": 11.433333333333334,
+      "wins": 4,
+      "max_kills": 15.0,
+      "mean_game_seconds": 59.85666666666667,
+      "first_seed": 410000,
+      "last_seed": 410029,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "1f8319f5c9a755ffbb3319a1af95b717d4c961a56f0928c931ba302412667329"
+    },
+    {
+      "job": "after_survival10_4M_seed0",
+      "episodes": 30,
+      "mean_waves": 4.266666666666667,
+      "mean_kills": 12.466666666666667,
+      "wins": 12,
+      "max_kills": 15.0,
+      "mean_game_seconds": 59.931666666666665,
+      "first_seed": 410000,
+      "last_seed": 410029,
+      "native_training_steps": 100352,
+      "origin": "stable-baselines3",
+      "model_sha256": "5aa52ddf9f790ec063b7edd9ef661305052a541997da4b4d80f383229f7e6366"
+    },
+    {
+      "job": "before_batch_plus1M_seed0",
+      "episodes": 30,
+      "mean_waves": 0.0,
+      "mean_kills": 20.4,
+      "wins": 0,
+      "max_kills": 29.0,
+      "mean_game_seconds": 98.77333333333334,
+      "first_seed": 420000,
+      "last_seed": 420029,
+      "native_training_steps": 0,
+      "origin": "stable-baselines3",
+      "model_sha256": "c0959d935e59a9dc81e0ee05ea74d5a1fd589245b000b1a54a8a11cb3e3d3667"
+    },
+    {
+      "job": "after_batch_plus1M_seed0",
+      "episodes": 30,
+      "mean_waves": 0.0,
+      "mean_kills": 20.7,
+      "wins": 0,
+      "max_kills": 42.0,
+      "mean_game_seconds": 102.655,
+      "first_seed": 420000,
+      "last_seed": 420029,
+      "native_training_steps": 100352,
+      "origin": "stable-baselines3",
+      "model_sha256": "dfc44a97b91cb7f6700056494f327df056056e919cbd786af3a36e19eace265c"
+    }
+  ],
+  "training": [
+    {
+      "job": "fresh_C_seed0",
+      "total_actions": 1000448,
+      "native_actions": 1000448,
+      "origin": {
+        "implementation": "project-owned-ppo",
+        "inherited_training_steps": 0
+      },
+      "attempts": 3,
+      "checkpoint_sha256": "de041ace234eadd4a2722382bd5e2faa7f55394575ed98b321811978c824da3c"
+    },
+    {
+      "job": "fresh_A_seed0",
+      "total_actions": 1000448,
+      "native_actions": 1000448,
+      "origin": {
+        "implementation": "project-owned-ppo",
+        "inherited_training_steps": 0
+      },
+      "attempts": 1,
+      "checkpoint_sha256": "6b1029fc39ef4a0188f8c5a3799f5b442949cc21ff6b00bce58b6243619700db"
+    },
+    {
+      "job": "fresh_B_seed0",
+      "total_actions": 1000448,
+      "native_actions": 1000448,
+      "origin": {
+        "implementation": "project-owned-ppo",
+        "inherited_training_steps": 0
+      },
+      "attempts": 1,
+      "checkpoint_sha256": "4de0eb13b00a6d7111ef505789f69990cc5935ea7bceba25f922b2df0762aa6e"
+    },
+    {
+      "job": "fresh_C_seed1",
+      "total_actions": 1000448,
+      "native_actions": 1000448,
+      "origin": {
+        "implementation": "project-owned-ppo",
+        "inherited_training_steps": 0
+      },
+      "attempts": 1,
+      "checkpoint_sha256": "9010b80fae9d0a65c6d02e4f3728db7550c704ab140a491d3b2bef8ddd3f8025"
+    },
+    {
+      "job": "fresh_C_seed2",
+      "total_actions": 1000448,
+      "native_actions": 1000448,
+      "origin": {
+        "implementation": "project-owned-ppo",
+        "inherited_training_steps": 0
+      },
+      "attempts": 1,
+      "checkpoint_sha256": "67ca463a137a151c2bdccdaa353de6e149486802d6f95f4386c241dc524fa19a"
+    },
+    {
+      "job": "continue_survival10_4M_seed0",
+      "total_actions": 4101120,
+      "native_actions": 100352,
+      "origin": {
+        "implementation": "stable-baselines3",
+        "version": "2.7.1",
+        "checkpoint": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\survival10_4M_seed0\\final.zip",
+        "checkpoint_sha256": "78c0f90d86c1e0511fba739e1712497dca4d0fb00b06db49696a2a5aeeb04519",
+        "metadata_sha256": "4aec1f1fdff872ee52c629796ec149155c41f3c90ebf3595f1ab8e07edaa1060",
+        "inherited_training_steps": 4000768
+      },
+      "attempts": 1,
+      "checkpoint_sha256": "5aa52ddf9f790ec063b7edd9ef661305052a541997da4b4d80f383229f7e6366"
+    },
+    {
+      "job": "continue_batch_plus1M_seed0",
+      "total_actions": 5101568,
+      "native_actions": 100352,
+      "origin": {
+        "implementation": "stable-baselines3",
+        "version": "2.7.1",
+        "checkpoint": "C:\\Users\\Admin\\Documents\\Codex\\2026-11-19\\metaphorical-thing-you-might-not-have\\work\\cs557-project\\reports\\meeting-20261125\\checkpoints\\batch_plus1M_seed0\\final.zip",
+        "checkpoint_sha256": "5758584a0e8aa07d667ed039caa5165c8ec1c2b54925146fd8e7f39ab4c0076f",
+        "metadata_sha256": "86293b35840086d26196cd48c637f7a63a058f3481d0638f7ffd77305cbca620",
+        "inherited_training_steps": 5001216
+      },
+      "attempts": 1,
+      "checkpoint_sha256": "dfc44a97b91cb7f6700056494f327df056056e919cbd786af3a36e19eace265c"
+    }
+  ],
+  "recovered_interruptions": [
+    {
+      "job": "fresh_C_seed0",
+      "attempt": 1,
+      "retained_through": 61440,
+      "errors": [
+        "RuntimeError: Reset failed: expected full health, center position, and 1 zombies"
+      ]
+    },
+    {
+      "job": "fresh_C_seed0",
+      "attempt": 2,
+      "retained_through": 174080,
+      "errors": [
+        "RuntimeError: Reset failed: expected full health, center position, and 1 zombies"
+      ]
+    }
+  ],
+  "protocol_sha256": "eacf4d283644a7f92f5b1076ca2dcba24e0f6a6e40a264f9e8b907da66f4853e",
+  "interpretation": "C has three training seeds; A/B and each continuation have one. Continuations add training to existing SB3 policies. Scenario seeds hold layouts fixed, while Minecraft dynamics can vary. The 42-kill evaluation episode was logged without video recording."
+}

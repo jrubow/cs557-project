@@ -3,6 +3,25 @@
 CS557 project: a small PPO agent learns combat in a controlled CraftGround arena.
 This is an implementation of the midterm plan, with the agreed smaller action set.
 
+**Eight-seed extension, prepared but not started:** [plan and manual launcher](docs/native-eight-seed.md).
+Eight seeds each for A/B/C, then eight C survival and endless lineages, all using
+our PPO. Five completed native runs are reused. About 51M new actions and 3,200
+evaluations remain; estimated runtime is 73 hours (roughly 70–90).
+
+**December 8 final report:** [six-page PDF](reports/final-paper-20261203/CS557_Final_Report.pdf)
+and [editable sources and evidence map](reports/final-paper-20261203/README.md).
+Our PPO study completed **5.2M new training actions and 620 evaluations in 7.48 hours**.
+Fresh C policies averaged 2.48 waves versus 2.51 for the earlier policies on the
+same scenarios. A survival continuation improved from 4/30 to 12/30 wins; endless
+mean kills changed from 20.4 to 20.7. See the [results and portable checkpoints](reports/native-ppo-20261207/README.md),
+[implementation](docs/native-ppo.md), and [course-track audit](docs/course-track-audit.md).
+The earlier poster, equipment, behavior, and recorded human results used SB3.
+The report explains the switch to our implementation and keeps that history explicit.
+
+**Attack timing analysis:** [retrospective results](reports/attack-timing-20261208/README.md)
+compare cooldown-spaced attacks with early swings across saved traces and the
+original 42-kill video, which contains 93 critical-hit sound cues.
+
 **Windows collaborator playtest:** [arena package and instructions](playtest/README.md)
 for playing the same endless-batch task in normal Minecraft Java Edition 1.21,
 recording an attempt, and exporting the result.

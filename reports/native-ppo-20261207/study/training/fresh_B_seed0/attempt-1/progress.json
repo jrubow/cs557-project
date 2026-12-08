@@ -1,0 +1,11 @@
+{
+  "phase": "completed",
+  "total_steps": 1000448,
+  "native_steps": 1000448,
+  "updates": 977,
+  "episodes": 5083,
+  "wall_seconds": 4721.813000000002,
+  "heartbeat_unix": 1796716968.6940463,
+  "session_actions": 1000448,
+  "actions_per_second": 211.87793756338922
+}

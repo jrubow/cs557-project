@@ -1,0 +1,10 @@
+{
+  "phase": "failed",
+  "total_steps": 178128,
+  "native_steps": 177152,
+  "updates": 173,
+  "episodes": 838,
+  "wall_seconds": 704.234000000004,
+  "heartbeat_unix": 1796703415.2018964,
+  "error": "RuntimeError('Reset failed: expected full health, center position, and 1 zombies')"
+}

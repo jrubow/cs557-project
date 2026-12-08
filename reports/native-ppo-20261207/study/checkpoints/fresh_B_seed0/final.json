@@ -1,0 +1,163 @@
+{
+  "condition": "B",
+  "seed": 0,
+  "config": {
+    "environment": {
+      "arena_radius": 12,
+      "arena_center_x": 0,
+      "arena_center_z": 0,
+      "max_waves": 5,
+      "max_episode_steps": 3000,
+      "action_repeat": 4,
+      "history": 4,
+      "fov_degrees": 100,
+      "image_width": 160,
+      "image_height": 90,
+      "world_seed": 557,
+      "weapon": "iron_sword",
+      "armor": "iron",
+      "use_vglrun": false,
+      "curriculum": [
+        [
+          0,
+          1
+        ],
+        [
+          100000,
+          3
+        ],
+        [
+          300000,
+          5
+        ]
+      ],
+      "encounter_curriculum": [
+        [
+          0,
+          2.5,
+          3.0,
+          10.0
+        ],
+        [
+          50000,
+          3.0,
+          5.0,
+          45.0
+        ],
+        [
+          100000,
+          4.0,
+          8.0,
+          90.0
+        ],
+        [
+          200000,
+          4.0,
+          10.0,
+          180.0
+        ]
+      ]
+    },
+    "reward": {
+      "kill": 1.0,
+      "wave": 3.0,
+      "death": -5.0,
+      "time": -0.001,
+      "damage_dealt": 5.0,
+      "damage_taken": 1.5
+    },
+    "training": {
+      "total_timesteps": 1000000,
+      "n_envs": 1,
+      "n_steps": 1024,
+      "batch_size": 256,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.01,
+      "clip_range": 0.2,
+      "n_epochs": 10,
+      "policy_layers": [
+        128,
+        128
+      ],
+      "checkpoint_every": 10000,
+      "torch_threads": 1,
+      "initial_action_bias": 2.5
+    },
+    "evaluation": {
+      "episodes": 50,
+      "validation_seed": 50000,
+      "test_seed": 100000
+    }
+  },
+  "task_spec": null,
+  "origin": {
+    "implementation": "project-owned-ppo",
+    "inherited_training_steps": 0
+  },
+  "runtime": {
+    "python": "3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]",
+    "packages": {
+      "torch": "2.15.0",
+      "numpy": "2.4.6",
+      "gymnasium": "1.2.2",
+      "craftground": "2.7.4"
+    },
+    "git_revision": "9a666b6ec53a80ea0113f79f798af5fe8665a822",
+    "source_sha256": {
+      "combat_rl/__init__.py": "cae9479af507ad88d6a2f9d8c524011bb2e64612b041bebcab9e3d50438b77a0",
+      "combat_rl/behavior.py": "218a2cc47d53593e484e7931a63e691d6785a36067e943d535eb082caf8754a5",
+      "combat_rl/behavior_eval.py": "176e2805cbc77ea618be8aa5a5d2b86b51b1b7ea9d05140be045199125f77a53",
+      "combat_rl/config.py": "f7c91399b08228eaee9787f2cd825ffc8c3ca00054728f889720750f7c104091",
+      "combat_rl/crit_probe.py": "3c6013ca8f796a72a0e4361072154eeea8cf425167baf205701ac13856aedba0",
+      "combat_rl/endless.py": "3b0b35821d9288422af53573d4099a208bfa9f9273412f4fc9a2085ff8474cdb",
+      "combat_rl/env.py": "9c082bd3c9ce1d08e1d2d4a7f74d29b5a0f942ec190c0005a9802f6ea8a71a63",
+      "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
+      "combat_rl/evaluate.py": "6ea45597866b5cfaabfa6c57704ca423266b6d714196d28531328d8601ccb802",
+      "combat_rl/focus.py": "a60d096a4232c63121f9b67167ba854880bcbccb982151c6200fbde8c84f04a4",
+      "combat_rl/human.py": "7f57a730f9d5d8408d9bb5b3d9e907ab4880f6ec1c7220a2b77d3deee7240b80",
+      "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
+      "combat_rl/import_sb3.py": "f936d38b0b2e8b81473f05080fba015586423c6174a0559e4fcf0fdc8fda4a5e",
+      "combat_rl/native_evaluate.py": "28f8fcbd51a6cbbaa1ae75e4999303698037f1bdc73979a8833c1d3d3e116a24",
+      "combat_rl/native_human_pack.py": "3da7b6dfa678c61d2ba247c906f49bf49c78a6a3dc3139fda620cf648ed5a621",
+      "combat_rl/native_io.py": "1060a9b96dc68afdd182c652961730e7a8e0550ef9142c2a01cc75b1f9ca97d2",
+      "combat_rl/native_train.py": "775a83c181ea3c8d06b8472d8036bed9c8b29ff885f86cd3cc36b80a89891fe3",
+      "combat_rl/policies.py": "96df9a0c674958d8cab83aee85930ec9fd683bc5fdb363a49e9b40117ae20d12",
+      "combat_rl/ppo.py": "f4b08119662fb6cda297030d61c733553608fbbb7f2eb916907d597ab7495cac",
+      "combat_rl/record_episode.py": "dccf2095affe2d4a7e2becb2542d556487021a97954e8acc9d05130b45fe9b54",
+      "combat_rl/report.py": "ce4b6e7de6862501d611190145c743856a2ae79682bac13306f13038d705cf88",
+      "combat_rl/smoke.py": "ccc7baea1bacd446765fbfbdbe308f0434b3b710db5c2609af97584bae1973b4",
+      "combat_rl/survival_task.py": "4b5b2fa88a4707ac0ecf067a477c26606aeaa0cfcaa8eca1a44211b36067447a",
+      "combat_rl/task.py": "36e39bc34b9d724302f7410898e4ef8efe38ffb745adbfa995ff3feefc7dbb87",
+      "combat_rl/telemetry.py": "d98c9b27e8b44d5fe79972a0260a3ff4406d9395a349a5bb4cb8c28b6451fb8a",
+      "combat_rl/train.py": "6f9bb61e96e2a4876320a1f735381e43519ebd88d37812c13be3e964b0724e26",
+      "combat_rl/windows_runtime.py": "4a536d25563b179c77d60a15ef4d641bb2a2bf66af96d78a19138b1ea9e3e9af",
+      "configs/comparison.json": "4d58be3bd64dd465bee8bbd3a4dc16c10e41c1c77a8d076fe1cc18560a317106",
+      "configs/default.json": "e91ae8567ce14f567e05cf5a3587ece72787212b5188a181433fbd1618001815",
+      "scripts/run_native_study.py": "b56781ddb473e56cf471742f6c390999f86701668ee7d445a689a0ad649c1dd9",
+      "scripts/windows_run.py": "26e11537585086b0ca157f8d3cae3362f09b0c56bf19af11af60f195773159f9"
+    }
+  },
+  "requested_total_steps": 1000000,
+  "starting_steps": 0,
+  "effective_ppo_settings": {
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "adam_eps": 1e-05,
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 10
+  },
+  "checkpoint_note": "Saved after full rollout updates; resume starts a fresh episode.",
+  "implementation": "project-owned-ppo",
+  "timesteps": 1000448,
+  "native_training_steps": 1000448,
+  "native_updates": 977,
+  "checkpoint_sha256": "4de0eb13b00a6d7111ef505789f69990cc5935ea7bceba25f922b2df0762aa6e"
+}

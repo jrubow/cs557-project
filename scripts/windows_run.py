@@ -30,9 +30,11 @@ def original_processes_alive(processes):
     return alive
 
 
-def supervise(command, env, log_path, timeout):
+def supervise(command, env, log_path, timeout, *, heartbeat_path=None, stall_seconds=None):
     """Always persist observed child/cleanup outcomes, including supervisor errors."""
     started, known, errors = time.monotonic(), {}, []
+    last_progress, last_stamp = started, None
+    stop_reason = None
     process, root, code, child_code = None, None, 1, None
     with log_path.open('x', encoding='utf-8') as log:
         try:
@@ -48,8 +50,18 @@ def supervise(command, env, log_path, timeout):
                             known[(child.pid, child.create_time())] = child
                     except psutil.NoSuchProcess:
                         pass
-                if time.monotonic()-started > timeout:
+                if heartbeat_path is not None and heartbeat_path.exists():
+                    stamp = heartbeat_path.stat().st_mtime_ns
+                    if stamp != last_stamp:
+                        last_stamp, last_progress = stamp, time.monotonic()
+                if timeout is not None and time.monotonic()-started > timeout:
                     log.write('\nEXTERNAL TIMEOUT\n')
+                    stop_reason = 'wall_timeout'
+                    code = 124
+                    break
+                if stall_seconds is not None and time.monotonic()-last_progress > stall_seconds:
+                    log.write('\nNO PROGRESS: inactivity watchdog\n')
+                    stop_reason = 'no_progress'
                     code = 124
                     break
                 time.sleep(.2)
@@ -89,7 +101,8 @@ def supervise(command, env, log_path, timeout):
                     code = 1
     record = dict(exit_code=code, child_exit_code=child_code,
                   wall_seconds=time.monotonic()-started, command=command,
-                  remaining_descendant_pids=[p.pid for p in alive], supervisor_errors=errors)
+                  remaining_descendant_pids=[p.pid for p in alive], supervisor_errors=errors,
+                  stop_reason=stop_reason)
     write_json(log_path.with_suffix('.status.json'), record)
     return record
 

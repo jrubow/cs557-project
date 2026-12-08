@@ -1,0 +1,23 @@
+{
+  "status": "ready_waiting_for_user",
+  "date": "2026-12-07",
+  "overnight_started": false,
+  "source_snapshot_verified": true,
+  "protocol_sha256": "eacf4d283644a7f92f5b1076ca2dcba24e0f6a6e40a264f9e8b907da66f4853e",
+  "offline_tests": {
+    "total": 113,
+    "passed": 112,
+    "skipped": 1,
+    "reason": "Optional video encoding dependency absent"
+  },
+  "training_actions_requested": 5200704,
+  "fresh_rollout_overshoot_actions": 2240,
+  "total_evaluation_episodes": 620,
+  "jobs": 21,
+  "estimated_hours": [
+    9,
+    12
+  ],
+  "overall_time_cutoff": null,
+  "launch_script": "scripts/start_native_study.ps1"
+}

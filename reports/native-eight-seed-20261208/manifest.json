@@ -1,0 +1,9 @@
+{
+  "files": {
+    "prepared-protocol.json": "a7f553bf3a9075a6959767593b190fbceb1c0a0e78458514d6ac627bdefe5477",
+    "prepared-source.zip": "5d08abc57ae5463ae83bb1ee54cb51c608978ae58404fd625945209265d0156c",
+    "readiness.json": "36b546b9b853a2feb249f36dc68cb899ea0e6a22984f87db8cf54c98f56d6e06",
+    "runtime-estimate.json": "f1e3381f0918a2f33c0ecdee7499ed97b4e1106652199293b04f7101df5e0acc"
+  },
+  "note": "Prepared evidence only; no eight-seed results exist yet. Checkpoints are copied locally from the published December 8 native-study export."
+}

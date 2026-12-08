@@ -1,0 +1,20 @@
+{
+  "status": "running",
+  "started_local": "2026-12-07T22:58:41.490739-05:00",
+  "started_utc": "2026-12-08T03:58:41.490739+00:00",
+  "start_authorization": "Explicit user request: start them now",
+  "supervisor_pid": 1748,
+  "first_job": "fresh_C_seed0",
+  "verified_progress": {
+    "phase": "collecting",
+    "total_steps": 11137,
+    "native_steps": 10240,
+    "updates": 10,
+    "episodes": 96,
+    "wall_seconds": 99.82800000000134,
+    "heartbeat_unix": 1796702426.1030889
+  },
+  "fallback_automation_id": "c962c018-a688-44ca-8c24-884c52e8d8b0",
+  "fallback_status": "PAUSED",
+  "protocol_sha256": "eacf4d283644a7f92f5b1076ca2dcba24e0f6a6e40a264f9e8b907da66f4853e"
+}

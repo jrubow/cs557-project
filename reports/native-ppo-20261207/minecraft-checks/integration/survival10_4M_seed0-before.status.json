@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "child_exit_code": 0,
+  "wall_seconds": 37.34400000000096,
+  "command": [
+    "C:\\Users\\Admin\\Documents\\Codex\\cs557-env\\python.exe",
+    "-m",
+    "combat_rl.native_evaluate",
+    "--model",
+    "runs\\native-ppo-smoke-20261207\\integration\\imports\\survival10_4M_seed0.pt",
+    "--first-seed",
+    "59100",
+    "--episodes",
+    "3",
+    "--output",
+    "runs\\native-ppo-smoke-20261207\\integration\\survival10_4M_seed0-before.csv"
+  ],
+  "remaining_descendant_pids": [],
+  "supervisor_errors": [],
+  "stop_reason": null
+}

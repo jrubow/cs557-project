@@ -1,0 +1,67 @@
+{
+  "verified_on": "2026-12-08",
+  "pdf_filename": "CS557_Final_Report.pdf",
+  "pdf_sha256": "5ac0702d7c4b08a993446e7b96a59ecc2a229917022eb5f5a14f815fe0d08e27",
+  "pages": 6,
+  "page_size_points": [
+    612,
+    792
+  ],
+  "extracted_word_count": 4448,
+  "visual_review": {
+    "render": "Poppler pdftoppm, 1400-pixel longest side",
+    "pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "result": "All six final pages inspected. No clipping, text overlap, broken figures or unreadable table columns found."
+  },
+  "all_font_resources_embedded": true,
+  "font_resources": {
+    "/IHAIZV+NimbusRomNo9L-Regu": true,
+    "/BZIVMZ+NimbusRomNo9L-MediItal": true,
+    "/IXFAWU+NimbusRomNo9L-Medi": true,
+    "/TQTHRL+NimbusRomNo9L-ReguItal": true,
+    "/YEUUOC+CMSY10": true,
+    "/AKHCZK+CMR10": true,
+    "/VDVGTR+CMSY7": true,
+    "/CAFSZL+CMMI10": true,
+    "/DDIEWW+CMR9": true,
+    "/FKPJSN+CMSY6": true,
+    "/PVTTLK+CMR7": true,
+    "/JAGKKY+CMMI7": true,
+    "/NOMARO+MSBM10": true,
+    "/KPXLOM+CMEX10": true,
+    "/UTACNV+CMSY8": true,
+    "/FZDNHS+CMR8": true,
+    "/DZGKAF+CMMI8": true,
+    "/DJALHH+DejaVuSans": true,
+    "/YMEUPU+DejaVuSans": true
+  },
+  "undefined_references_or_citations": false,
+  "overfull_boxes": false,
+  "saved_input_hashes_verified": 15,
+  "figures": 2,
+  "tables": 5,
+  "wording_checks": {
+    "index_terms_removed": true,
+    "approval_mention_only_in_abstract": true,
+    "freeze_terminology_removed": true,
+    "existing_results_attributed_to_SB3": true,
+    "native_study_results_included": true,
+    "manual_critical_review_and_cooldown_analysis_included": true
+  },
+  "open_requirement": "Author review and external course interpretation of homework overlap; implementation study completed.",
+  "notes": [
+    "Two minor underfull paragraph warnings visually reviewed.",
+    "Initial TU font warnings precede T1 selection; final rendered fonts are embedded and visually correct.",
+    "Original font size and margins retained.",
+    "Classroom scores remain author-reported; experienced scores approximate.",
+    "Own-PPO fresh training and imported continuations have separate provenance; earlier studies and original human video retain SB3 ancestry.",
+    "All six final PDF pages visually inspected; attack-timing figure separately inspected."
+  ]
+}
