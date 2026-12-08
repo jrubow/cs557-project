@@ -50,10 +50,10 @@
     "combat_rl/human.py": "ea5770b8afb471c426c02f64e812aac4dd83395385eeef6978c48ad65a831ef5",
     "combat_rl/human_session.py": "9bc1f6f26da9944da1d05ea73ffc8ce817f49728cafdafab4146c9a685b0d6de",
     "combat_rl/equipment_eval.py": "9be1dc45d4c8946152de43bfd86316ace07d25fe1a80615e2967465e5805cf8d",
-    "scripts/analyze_poster.py": "aa3cfa66c9c0d4835b277561168ef73e7064ba5b9ba7fa15baba596ea67251e3",
+    "scripts/analyze_poster.py": "be6b55a3e680a36d26394094e4a28f8c1ffb6b554c03c0a295b776f7257b2778",
     "scripts/build_a1_poster.py": "b194818f21e5d22b1816bb0cbb64e5cc4fee3247a3c525bc9d522f57c33a481a",
     "scripts/start_human_session.ps1": "ada07984cb312780c3f6b25948f807b1d7a56d8b8bed1f95f8f8201e693db7e2",
-    "scripts/windows_run.py": "7e4addb82800cf7d15ee0fae23094e5875a99486cc64fbb8b7faa1384b10223a",
+    "scripts/windows_run.py": "26e11537585086b0ca157f8d3cae3362f09b0c56bf19af11af60f195773159f9",
     "tests/test_equipment_eval.py": "73df35d32c43839a9fb4c50d4b560775c35de6353f2711dceb6c55cc9538e835",
     "tests/test_human_session.py": "f9092428450da414ae5d25aee64bd889b7566d8bd2ad7012a243c3b65c6aa7a1",
     "tests/test_windows_supervisor.py": "14cefed38090d128ffa6f1a0e6c978a5da6d62dd846d53129cbcf390610cf541",
@@ -65,7 +65,9 @@
     "combat_rl/native_human_pack.py": "3da7b6dfa678c61d2ba247c906f49bf49c78a6a3dc3139fda620cf648ed5a621",
     "combat_rl/policies.py": "9b08e898294f81973b8b58b8e868126d316c539dbdf734fdb25a623388fb29d4",
     "combat_rl/task.py": "97cb2bcc46f946941cce59c77e7547162f3c95e881a80b45a78d32c6ad3aacb9",
-    "configs/comparison.json": "bb4f9a6bb17a1219d5405742a84bd70662fdb6bdf11b41be00156ecc9a0886f0"
+    "configs/comparison.json": "bb4f9a6bb17a1219d5405742a84bd70662fdb6bdf11b41be00156ecc9a0886f0",
+    "combat_rl/training_curves.py": "af013f891fc01b1332a40c411987333c390fdfbe45533f4033af1f5d6512b969",
+    "combat_rl/legacy_logs.py": "70abdf3f5105ce1a73620479879f3f58530c177177dfeb7f47b6f06ff92cc187"
   },
   "files": {
     ".gitattributes": {
@@ -73,8 +75,8 @@
       "sha256": "59fd58a9caa0d064b2aac2ba25d8948975ff181b34aabf2094f7aa51c4e2f112"
     },
     "analysis-summary.json": {
-      "bytes": 12359,
-      "sha256": "1c585bbc39f95b0181d21ca486fcdff403949c23aa340e34e17072ca55ec9ba7"
+      "bytes": 13943,
+      "sha256": "ff22bf2088eca148dd109a033b3812ea1669ca5cac92f9905c60aa2c7863df26"
     },
     "arena-frame.jpg": {
       "bytes": 36313,
@@ -333,8 +335,8 @@
       "sha256": "c8cbf992eb0ad0ca6685b635ddf70bda3685d77a60aa521b21cf0887bc94741f"
     },
     "hardware-summary.json": {
-      "bytes": 7069,
-      "sha256": "f2f4bc99b372511f1a3bd4e588638e1292250b28a71bc983f684b74df26d3e11"
+      "bytes": 6997,
+      "sha256": "0dc1189b770039793113111ebc89f27356200111337248d03821f2aeea7a5ccd"
     },
     "human-comparison/comparison.json": {
       "bytes": 648,
@@ -385,8 +387,8 @@
       "sha256": "3ba8bff8013a02b25eaca4feb55874e830d059dc1f87a742e0ec60a63fd014fe"
     },
     "learning-curve-bins.csv": {
-      "bytes": 9018,
-      "sha256": "e1648c2f35df7642a92a37526354d10b82535d35290ce9136ff8e2309f45f383"
+      "bytes": 12264,
+      "sha256": "64876a75d4448f06e6ef669b7c9d694092c4338dfb6d900abea58383bf7b12af"
     },
     "original-midterm-plan.pdf": {
       "bytes": 95227,
@@ -401,8 +403,8 @@
       "sha256": "44ebcd6fe3c1f2bbce95d52310e2ff3ea79d1e1533a6f450614cda89b054e251"
     },
     "README.md": {
-      "bytes": 16926,
-      "sha256": "744b5dd1680cf4fc8478e318090155ddfc9a692caaaa673ba5099ee7b98935ce"
+      "bytes": 17312,
+      "sha256": "f19987132934c31431f065441b93bd01f8ef2595ab3ebc4be5966aa39bf09014"
     }
   },
   "source_hash_normalization": "CRLF converted to LF before SHA-256; packet files below use exact bytes",
@@ -766,5 +768,13 @@
         "README.md"
       ]
     }
+  },
+  "log_schema_revision": {
+    "date": "2026-12-08",
+    "shared_curve_code": "combat_rl/training_curves.py",
+    "poster_bins_unchanged": 180,
+    "pixel_identical": true,
+    "pdf_unchanged": true,
+    "receipt": "reports/log-format-migration-20261208/verification.json"
   }
 }

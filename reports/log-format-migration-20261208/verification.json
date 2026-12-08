@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "date": "2026-12-08",
+  "sessions": 35,
+  "original_files": 70,
+  "canonical_files": 105,
+  "episode_rows": 98921,
+  "update_rows": 23451,
+  "all_original_cells_verified": true,
+  "identical_numeric_bins": {
+    "reports/poster-20261129/learning-curve-bins.csv": 180,
+    "reports/native-ppo-20261207/study/learning-curve-bins.csv": 100
+  },
+  "pixel_identical_figures": [
+    "reports/poster-20261129/figures/learning-curves.pdf",
+    "reports/final-paper-20261203/figures/learning-curves.pdf",
+    "reports/final-paper-20261203/figures/behavior-history.pdf",
+    "reports/poster-20261129/figures/learning-curves.png"
+  ],
+  "render_dpi": 180,
+  "original_commit": "95c7df4b6815aa265b86d3d8d76bcd783376cd6b",
+  "conversion_index_sha256": "2eb6dc42c04b6e9815ca8a074f9be36a77dce77534e5203c3d03515b0c69d14b",
+  "generated_files": {
+    "reports/poster-20261129/learning-curve-bins.csv": "64876a75d4448f06e6ef669b7c9d694092c4338dfb6d900abea58383bf7b12af",
+    "reports/native-ppo-20261207/study/learning-curve-bins.csv": "0200f106ae8c1130cacff4c10c5508781c87f78ff181399c30f4222626aa5592",
+    "reports/poster-20261129/figures/learning-curves.pdf": "6fb44bae3e9a8e9cc69ac2cb25dbed4b5b7aabec5419d1024260b2d8924a6b97",
+    "reports/final-paper-20261203/figures/learning-curves.pdf": "7d2180edb692b5ff347d1d5977739e4b16602c93935b7cc8b23fedcc3f650142",
+    "reports/final-paper-20261203/figures/behavior-history.pdf": "24e4bc6d7bc5769b07262d34f85ee6933133b796638793c85e14f1fdcb154ae5",
+    "reports/poster-20261129/figures/learning-curves.png": "ba4ecd10211da6828f722b02caee7b154dd43c283a5cbcbe9f0074b12520796f"
+  },
+  "source_sha256": {
+    "combat_rl/training_curves.py": "af013f891fc01b1332a40c411987333c390fdfbe45533f4033af1f5d6512b969",
+    "combat_rl/legacy_logs.py": "70abdf3f5105ce1a73620479879f3f58530c177177dfeb7f47b6f06ff92cc187",
+    "combat_rl/report.py": "f5cf2d492f2ed9496085809eeac71d9e5725c4b042bb42355db81306ac678a1c",
+    "scripts/normalize_legacy_logs.py": "a5feae9a3d4e67cd9dc09522d0275a117763d86b69c820536ff4ad024c0659dc",
+    "scripts/analyze_poster.py": "be6b55a3e680a36d26394094e4a28f8c1ffb6b554c03c0a295b776f7257b2778",
+    "scripts/export_native_study.py": "e8554a5e836015e509fa4f7c534077f4c014c06f822098984013b6ac59d9b405",
+    "reports/final-paper-20261203/build_assets.py": "49f3d05fd38f8b91d4720c226cbb6a0a59059112d1afa82a32c18aad52214990",
+    "scripts/verify_log_migration.py": "4806125ed5051763621443ca50e8c53b396ee67d2e159677ed886e10313bf914"
+  },
+  "source_hash_normalization": "CRLF converted to LF before SHA-256",
+  "note": "Converted data retain SB3 provenance. Native training logs were not rewritten. Raw originals backed up locally and retained in Git history. Training queue not launched.",
+  "cleanup": {
+    "removed_original_csvs": 70,
+    "remaining_legacy_csvs": 0,
+    "generators_passed_after_removal": true
+  },
+  "offline_suite": {
+    "command": "python -m unittest discover -s tests -q",
+    "tests": 135,
+    "passed": 134,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 39.949
+  }
+}

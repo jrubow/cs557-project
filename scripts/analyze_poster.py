@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import statistics
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -12,6 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from combat_rl.training_curves import read_episodes, episode_bins, plot_curve
 OUT = ROOT / "reports/poster-20261129"
 COLORS = ["#9C4F38", "#166D86", "#448748"]
 
@@ -104,25 +107,22 @@ def main():
     throughput = []
     for condition in "ABC":
         for seed in range(3):
-            matches = list((ROOT / f"reports/meeting-20261125/evidence/training-logs/cs557-live/{condition}_seed{seed}").glob("logs*/env0.monitor.csv"))
+            matches = list((ROOT / f"reports/meeting-20261125/evidence/training-logs/cs557-live/{condition}_seed{seed}").glob("logs*/episodes.csv"))
             if len(matches) != 1:
                 raise ValueError(f"Expected one original training log: {condition} {seed}")
             path = matches[0]
-            inputs.append(path)
-            rows = read_csv(path)
-            steps = np.cumsum([int(row["l"]) for row in rows])
+            inputs.extend((path, path.with_name('log-schema.json')))
+            rows = read_episodes(path)
+            steps = [int(row['total_steps']) for row in rows]
             coverage.append(dict(condition=condition, training_seed=seed, completed_episodes=len(rows), last_completed_step=int(steps[-1])))
-            wall_seconds=float(rows[-1]["t"])
+            wall_seconds=float(rows[-1]["wall_seconds"])
             throughput.append(dict(condition=condition,training_seed=seed,completed_actions=int(steps[-1]),
                 monitor_wall_seconds=wall_seconds,actions_per_second=float(steps[-1])/wall_seconds,
                 wall_hours=wall_seconds/3600,source=path.relative_to(ROOT).as_posix()))
-            for end in range(50000, 1000001, 50000):
-                chosen = [r for r, step in zip(rows, steps) if end-50000 < step <= end]
-                if not chosen:
-                    raise ValueError("Empty training bin")
-                learning.append(dict(condition=condition, training_seed=seed, end_step=end, episodes=len(chosen),
-                                     waves=statistics.mean(float(r["waves_completed"]) for r in chosen),
-                                     kills=statistics.mean(float(r["kills"]) for r in chosen)))
+            bins = episode_bins(rows, end_step=1_000_000, overflow='drop')
+            if [r['end_step'] for r in bins] != list(range(50000, 1000001, 50000)):
+                raise ValueError('Empty training bin')
+            learning.extend(dict(condition=condition, seed=seed, implementation='stable-baselines3', **r) for r in bins)
     with (OUT / "learning-curve-bins.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=learning[0]); writer.writeheader(); writer.writerows(learning)
     inventory_path=OUT/"hardware-inventory.json"
@@ -141,11 +141,8 @@ def main():
     milestones=behavior_milestones(inputs)
     fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
     for condition, color in zip("ABC", COLORS):
-        vals = np.array([[r["waves"] for r in learning if r["condition"] == condition and r["training_seed"] == seed] for seed in range(3)])
-        x = np.arange(50000, 1000001, 50000)/1e6
-        mean, sd = vals.mean(axis=0), vals.std(axis=0, ddof=1)
-        ax.plot(x, mean, color=color, linewidth=3, label=condition)
-        ax.fill_between(x, np.maximum(0, mean-sd), mean+sd, color=color, alpha=.13, linewidth=0)
+        x, mean, sd = plot_curve(ax, learning, condition, 'waves', color=color,
+            expected_seeds=3, linewidth=3, alpha=.13, shade_linewidth=0)
         if condition=="C": c_mean=mean
     curriculum=model["config"]["environment"]["curriculum"]
     for index,(step,_) in enumerate(curriculum[1:]):
@@ -170,6 +167,8 @@ def main():
         summary=json.loads((OUT/"analysis-summary.json").read_text())
         summary["training_coverage"]=coverage
         summary["behavior_annotations"]=milestones["caveat"]
+        summary['inputs']={k:v for k,v in summary['inputs'].items()
+                           if not k.endswith('.monitor.csv')}
         summary["inputs"].update({p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs})
         write_json(OUT/"analysis-summary.json",summary)
         print(json.dumps(dict(behavior_milestones=[e["steps"] for e in milestones["events"]])))

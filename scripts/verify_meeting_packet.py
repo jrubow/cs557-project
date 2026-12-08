@@ -31,9 +31,21 @@ def main():
             raise RuntimeError('Missing or changed artifact: '+name)
     if set(expected)!={x.relative_to(root).as_posix() for x in files}:
         raise RuntimeError('Manifest does not cover the complete packet')
-    for item in json.loads((root/'asset-provenance.json').read_text())['copied_files']:
+    provenance=json.loads((root/'asset-provenance.json').read_text())
+    for item in provenance['copied_files']:
         if expected[item['path']]!=item['sha256']:
             raise RuntimeError('Source-copy mismatch: '+item['path'])
+    if 'converted_training_logs' in provenance:
+        conversion=provenance['converted_training_logs']
+        index_path=root/conversion['index']
+        if sha(index_path)!=conversion['index_sha256']:
+            raise RuntimeError('Training conversion index changed')
+        index=json.loads(index_path.read_text())
+        for session in index['sessions']:
+            for name,digest in session['files'].items():
+                path=(index_path.parent/name).resolve()
+                if not path.is_relative_to(root) or sha(path)!=digest:
+                    raise RuntimeError('Converted training log changed: '+name)
     for item in json.loads((root/'checkpoint-index.json').read_text())['models']:
         if expected[item['path']]!=item['sha256']:
             raise RuntimeError('Checkpoint identity mismatch')

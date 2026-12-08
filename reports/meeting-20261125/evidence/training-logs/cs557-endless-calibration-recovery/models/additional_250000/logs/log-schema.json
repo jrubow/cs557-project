@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "implementation": "stable-baselines3",
+  "identity": {
+    "condition": "C",
+    "seed": 0
+  },
+  "starting_steps": 4000768,
+  "final_logged_steps": 4251648,
+  "rollout_actions": 1024,
+  "offset_method": "Constant total_steps minus rollout_iterations * observed rollout_actions across all progress rows; one monitored environment.",
+  "episode_rows": 651,
+  "update_rows": 245,
+  "sources": [
+    {
+      "file": "episodes.monitor.csv",
+      "sha256": "489ec298351e00a274e85e52a89bca5e5cf12eecc388a07d9e791cc9ae75e1fc",
+      "columns": [
+        "r",
+        "l",
+        "t",
+        "kills",
+        "elapsed_seconds",
+        "batches_completed"
+      ],
+      "comments": [
+        "#{\"t_start\": 1795368499.0138419, \"env_id\": \"None\"}"
+      ],
+      "column_map": {
+        "r": "episode_return",
+        "l": "length",
+        "t": "wall_seconds",
+        "kills": "kills",
+        "elapsed_seconds": "elapsed_seconds",
+        "batches_completed": "batches_completed"
+      },
+      "target": "episodes.csv"
+    },
+    {
+      "file": "progress.csv",
+      "sha256": "ae2106099d9efc94bfed73b360aaef48d7e86e2a78541e9ec3a7f1d88a565403",
+      "columns": [
+        "rollout/ep_rew_mean",
+        "time/time_elapsed",
+        "time/fps",
+        "rollout/ep_len_mean",
+        "time/total_timesteps",
+        "time/iterations",
+        "train/approx_kl",
+        "survival/batches_completed",
+        "train/learning_rate",
+        "train/policy_gradient_loss",
+        "train/clip_range",
+        "train/loss",
+        "train/n_updates",
+        "train/value_loss",
+        "train/entropy_loss",
+        "train/explained_variance",
+        "survival/kills",
+        "survival/elapsed_seconds",
+        "train/clip_fraction"
+      ],
+      "comments": [],
+      "column_map": {
+        "rollout/ep_rew_mean": "episode_return_mean",
+        "time/time_elapsed": "wall_seconds",
+        "time/fps": "fps",
+        "rollout/ep_len_mean": "length_mean",
+        "time/total_timesteps": "total_steps",
+        "time/iterations": "rollout_iterations",
+        "train/approx_kl": "approx_kl",
+        "survival/batches_completed": "batches_mean",
+        "train/learning_rate": "learning_rate",
+        "train/policy_gradient_loss": "policy_loss",
+        "train/clip_range": "clip_range",
+        "train/loss": "last_minibatch_loss",
+        "train/n_updates": "optimizer_epochs",
+        "train/value_loss": "value_loss",
+        "train/entropy_loss": "entropy",
+        "train/explained_variance": "explained_variance",
+        "survival/kills": "kills_mean",
+        "survival/elapsed_seconds": "elapsed_seconds_mean",
+        "train/clip_fraction": "clip_fraction"
+      },
+      "target": "updates.csv"
+    }
+  ],
+  "semantics": {
+    "total_steps": "Lifetime environment actions, including the parent checkpoint for continuations.",
+    "wall_seconds": "Elapsed session wall time. Episode elapsed_seconds, when recorded, is in-game time.",
+    "missing": "Blank fields were not recorded; they are not measured zeros.",
+    "entropy": "Positive entropy; sign reversed from SB3 entropy_loss.",
+    "native_steps": "Blank: this session used SB3, not the project-owned trainer.",
+    "updates": "Blank: SB3 records optimizer epochs, which are retained in optimizer_epochs. rollout_iterations counts this session only.",
+    "metric_steps": "Loss metrics belong to the preceding rollout; SB3 dumps progress before updating. First row has no update metrics. The final rollout update is absent from the original log.",
+    "loss": "Blank for SB3; last_minibatch_loss preserves its last-minibatch value. Native loss averages minibatches.",
+    "approx_kl": "SB3 averages the last epoch; native PPO averages all update minibatches.",
+    "episode_precision": "Original monitor precision retained (including rounded returns); no extra precision inferred."
+  },
+  "files": {
+    "episodes.csv": "458a40c32c17e5cd4bf4f95a4921c1e058199c2278196aa2a20c77dc6c105682",
+    "updates.csv": "49740cdb6e385600ceb9fd0fd29fa81c1f0000b9ef7990010236434772e16ecc"
+  }
+}

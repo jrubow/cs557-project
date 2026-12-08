@@ -20,6 +20,11 @@ mean kills changed from 20.4 to 20.7. See the [results and portable checkpoints]
 The earlier poster, equipment, behavior, and recorded human results used SB3.
 The report explains the switch to our implementation and keeps that history explicit.
 
+**Shared training logs and graphs:** [format and regeneration guide](docs/experiment-logs.md).
+Archived SB3 runs now use the same episode/update schema as our PPO, with their
+original training origin recorded. Poster and paper curves use one shared reader,
+binning function and plotting function; existing numerical results are unchanged.
+
 **Attack timing analysis:** [retrospective results](reports/attack-timing-20261208/README.md)
 compare cooldown-spaced attacks with early swings across saved traces and the
 original 42-kill video, which contains 93 critical-hit sound cues.

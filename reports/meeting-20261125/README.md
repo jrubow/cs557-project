@@ -64,7 +64,7 @@ The [checkpoint index](checkpoint-index.json) lists **23 distinct checkpoints** 
 - Exploratory batch demo: [batch +1M seed 0](checkpoints/batch_plus1M_seed0/).
 - [Development evidence](evidence/) includes calibration, screening, selections, confirmations, episode CSVs and metadata. Historical source paths inside metadata identify the original machine; use the portable checkpoint index to run locally.
 - [Behavior evidence](evidence/behavior/) includes all fifteen evaluation sets: per-episode detail, metadata and compressed per-tick traces.
-- [Training logs](evidence/training-logs/) retain episode-monitor and PPO-progress CSVs for the original comparison and later candidates.
+- [Training logs](evidence/training-logs/) use the same `episodes.csv` / `updates.csv` schema as our PPO. Each converted session retains its SB3 origin, source hashes and metric definitions. The [shared graphing guide](../../docs/experiment-logs.md) explains the conversion and reproduction commands.
 - [Asset provenance](asset-provenance.json) identifies the original source and hash of every copied artifact. [SHA256SUMS.txt](SHA256SUMS.txt) covers the final meeting packet.
 
 The original scientific reports remain intact. Intermediate checkpoint duplicates, full PNG frame sequences, local runtime caches and duplicate high-bitrate videos stay on the original PC. No Minecraft binaries are included. The submission packet retains three videos; individual files are below 33 MiB. The provenance file records the removed copies and their archived hashes.

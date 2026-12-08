@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import statistics
+import sys
 
 import matplotlib
 matplotlib.use('Agg')
@@ -12,6 +13,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from combat_rl.training_curves import plot_curve
 INPUTS = {}
 
 
@@ -92,15 +95,8 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(7.12, 2.35), layout='constrained')
     for condition, color, style in [('A', '#9a5634', ':'), ('B', '#20705b', '--'), ('C', '#315e9b', '-')]:
         for ax, metric, title in zip(axes, ['waves', 'kills'], ['Completed waves during training', 'Zombie kills during training']):
-            bins = sorted({int(r['end_step']) for r in curves if r['condition'] == condition})
-            values = [[float(r[metric]) for r in curves if r['condition'] == condition and int(r['end_step']) == b] for b in bins]
-            assert all(len(v) == (3 if condition == 'C' else 1) for v in values)
-            means = np.array([statistics.mean(v) for v in values])
-            sd = np.array([statistics.stdev(v) if len(v)>1 else 0 for v in values])
-            x = np.array(bins) / 1e6
-            ax.plot(x, means, color=color, linestyle=style, label=condition, lw=1.6)
-            if condition == 'C':
-                ax.fill_between(x, np.maximum(0, means-sd), means+sd, color=color, alpha=.12)
+            plot_curve(ax, curves, condition, metric, color=color, linestyle=style,
+                       expected_seeds=3 if condition=='C' else 1, shade=condition=='C')
             ax.set(title=title, xlabel='Training actions (millions)', xlim=(0, 1.01))
     for ax in axes:
         ax.axvline(.1, color='0.5', linestyle=':', lw=.8)

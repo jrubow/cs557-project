@@ -7,6 +7,8 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from .training_curves import read_episodes, episode_bins
+
 
 def number(value):
     if str(value).lower() in ("true", "false"):
@@ -125,20 +127,28 @@ def main():
         figure, axis = plt.subplots(figsize=(8, 4.5))
         plotted = False
         for directory in args.training_dirs:
-            metadata = json.loads((directory / "config.json").read_text())
+            config = directory/'config.json'
+            schema = directory/'log-schema.json'
+            metadata = (json.loads(config.read_text()) if config.exists() else
+                        json.loads(schema.read_text())['identity'] if schema.exists() else {})
             points = {}
-            for path in sorted(directory.glob("logs-*/progress.csv")):
-                with path.open() as stream:
-                    for row in csv.DictReader(stream):
-                        if row.get("time/total_timesteps") and row.get("combat/waves_completed"):
-                            points[int(float(row["time/total_timesteps"]))] = float(row["combat/waves_completed"])
+            paths = ([directory/'episodes.csv'] if (directory/'episodes.csv').exists()
+                     else sorted(directory.glob('logs*/episodes.csv')))
+            episodes = []
+            for path in paths:
+                episodes.extend(read_episodes(path))
+            if len({int(r['total_steps']) for r in episodes}) != len(episodes):
+                raise ValueError('Overlapping training sessions: select retained episodes first')
+            for row in episode_bins(episodes):
+                if row['waves'] != '':
+                    points[row['end_step']] = row['waves']
             if points:
                 steps = sorted(points)
                 axis.plot(steps, [points[step] for step in steps],
-                          label=f"{metadata['condition']} seed {metadata['seed']}")
+                          label=f"{metadata.get('condition', directory.name)} seed {metadata.get('seed', '?')}")
                 plotted = True
         if plotted:
-            axis.set(xlabel="Training environment steps", ylabel="Recent mean waves completed",
+            axis.set(xlabel="Training environment steps", ylabel="Mean waves completed (50k-action bins)",
                      title="Training encounters (curriculum changes difficulty)")
             axis.grid(alpha=0.25)
             axis.legend()

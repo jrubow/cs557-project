@@ -59,6 +59,11 @@ snapshot before this report was commit
 | Collaborator playtest package | `playtest/README.md` |
 
 `source-manifest.json` hashes the exports read by the figure/table generator.
+
+Training curves now use `combat_rl/training_curves.py`, shared with the poster.
+The old SB3 logs were converted to the same columns as our PPO logs, with their
+origin retained. The regenerated figures match the existing figures exactly;
+the six-page report PDF is unchanged. See `docs/experiment-logs.md` in the checkout.
 `provenance.json` additionally identifies the source manuscript, methods and
 protocol files. `verification.json` records the delivered PDF checks.
 

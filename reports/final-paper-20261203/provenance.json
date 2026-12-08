@@ -28,15 +28,15 @@
     "reports/meeting-20261125/evidence/cs557-batch-finish-20261122b/selection.json": "1e38a39555510a306a3265d04e295289da023f95fac484c4c3b025b647861da8",
     "playtest/README.md": "db2551c7f622ea5f69e3cdba092d0e228fdaf494194178e53233331f47ecd34a",
     "combat_rl/ppo.py": "f4b08119662fb6cda297030d61c733553608fbbb7f2eb916907d597ab7495cac",
-    "combat_rl/native_train.py": "e6c67cbb4aa8559909fba62ae0f3bccfe1f32bb28e7e717f1b9a3ae764168edf",
+    "combat_rl/native_train.py": "8072a2e893da97ef9007d0f86bae1b0977256d4a4b6dad2d2f9dd91b99084e19",
     "combat_rl/native_evaluate.py": "e5dae312acd6c8929169f0075ef364a365b1ec49ce5eb7bf6e7b949aa50d34d7",
     "combat_rl/import_sb3.py": "f936d38b0b2e8b81473f05080fba015586423c6174a0559e4fcf0fdc8fda4a5e",
     "combat_rl/native_io.py": "1060a9b96dc68afdd182c652961730e7a8e0550ef9142c2a01cc75b1f9ca97d2",
-    "scripts/run_native_study.py": "a2950fd636689237ae6819058ebae42968502a42a9b6f05d2bded66db0d93255",
-    "scripts/export_native_study.py": "00675daf56c4bc2bf78e01d93178eead42e9c4852d51a97bdb5ae0fa94a4ea31",
+    "scripts/run_native_study.py": "e96f22728018ddf304f96896160a9e36c58c78477f6ef0621b40bfec398ee143",
+    "scripts/export_native_study.py": "e8554a5e836015e509fa4f7c534077f4c014c06f822098984013b6ac59d9b405",
     "scripts/analyze_attack_timing.py": "55ea663ab5947191ee51754382e33d40b1fc4933b79d000785d3e2720ee5a9b9",
     "reports/native-ppo-20261207/study/summary.json": "7d989378f1ef5e3cc95e4181689bb544fbbb2b1fbcd1a5a30610732ae22ec069",
-    "reports/native-ppo-20261207/study/manifest.json": "5156963381cba5d729e9707861d8aa9b5d344d37ec3c035e123e883d0238b3c7",
+    "reports/native-ppo-20261207/study/manifest.json": "299fc2700b085ecf00ef92c70e837a0ce666383df3806709683b1993b5a2256b",
     "reports/attack-timing-20261208/summary.json": "5eac84a6e3705ac7cc6fd8004922820f77f7f952a224c9e0671dc4d320bdf7d1",
     "reports/attack-timing-20261208/README.md": "80c475f9c677faf6f9375c8376e9e0ae14a1c0339fc3f11a1ad6480c0cc5a36d"
   },
@@ -52,5 +52,15 @@
   "native_validation_evidence": "reports/native-ppo-20261207/",
   "native_study_status": "completed_verified; 21 jobs, 5202944 new training actions, 620 evaluation episodes",
   "base_evidence_commit": "9a666b6ec53a80ea0113f79f798af5fe8665a822",
-  "attack_analysis": "171 archived episodes including original 42-kill video; observational input-spacing and delayed-feedback analysis, with manual review attributed to the project author"
+  "attack_analysis": "171 archived episodes including original 42-kill video; observational input-spacing and delayed-feedback analysis, with manual review attributed to the project author",
+  "log_schema_revision": {
+    "date": "2026-12-08",
+    "receipt": "reports/log-format-migration-20261208/verification.json",
+    "receipt_sha256": "a6fd9a63c2848b8293d9bf69062e618553bb6966dd5460db7120a2dad3f3ea16",
+    "source_hash_normalization": "CRLF converted to LF before SHA-256",
+    "shared_curve_source_sha256": "af013f891fc01b1332a40c411987333c390fdfbe45533f4033af1f5d6512b969",
+    "source_generator_sha256": "49f3d05fd38f8b91d4720c226cbb6a0a59059112d1afa82a32c18aad52214990",
+    "numerical_results_unchanged": true,
+    "pdf_unchanged": true
+  }
 }

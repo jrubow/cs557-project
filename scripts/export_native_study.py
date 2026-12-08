@@ -3,7 +3,6 @@ import argparse
 import csv
 from datetime import datetime, timedelta, timezone
 import json
-import math
 from pathlib import Path
 import re
 import shutil
@@ -14,6 +13,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from combat_rl.native_io import sha256, write_json
+from combat_rl.training_curves import read_episodes, episode_bins
 from scripts.run_native_study import read_json, verify_completed, verify_sources
 
 
@@ -82,24 +82,17 @@ def export(study, output):
                 for file in ('config.json', 'progress.json', 'episodes.csv', 'updates.csv'):
                     if (folder/file).exists():
                         copy(folder/file, Path('training')/name/f'attempt-{attempt["number"]}'/file)
-                with (folder/'episodes.csv').open(newline='') as stream:
-                    for row in csv.DictReader(stream):
-                        if start < int(row['total_steps']) <= stop:
-                            retained.append(row)
+                retained.extend(row for row in read_episodes(folder/'episodes.csv')
+                                if start < int(row['total_steps']) <= stop)
                 if attempt['receipt']['exit_code']:
                     log = Path(attempt['log']).read_text(errors='replace')
                     interruptions.append(dict(job=name, attempt=attempt['number'], retained_through=stop,
                                               errors=[line for line in log.splitlines() if re.search(r'(Error|Exception):',line)][-5:]))
             retained_episodes.extend(dict(job=name, **row) for row in retained)
             if 'condition' in job:
-                bins = {}
-                for row in retained:
-                    step = min(1_000_000, math.ceil(int(row['total_steps'])/50_000)*50_000)
-                    bins.setdefault(step, []).append(row)
-                for step, rows in sorted(bins.items()):
-                    curves.append(dict(condition=job['condition'], seed=job['seed'], end_step=step, episodes=len(rows),
-                                       waves=statistics.mean(float(r['waves_completed']) for r in rows),
-                                       kills=statistics.mean(float(r['kills']) for r in rows)))
+                curves.extend(dict(condition=job['condition'], seed=job['seed'],
+                                   implementation='project-owned-ppo', **row)
+                              for row in episode_bins(retained, end_step=1_000_000, overflow='fold'))
     assert len(training)==7 and len(evaluations)==14 and sum(r['episodes'] for r in evaluations)==620
     groups = []
     for condition in ('A', 'B', 'C'):

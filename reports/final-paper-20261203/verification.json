@@ -63,5 +63,11 @@
     "Classroom scores remain author-reported; experienced scores approximate.",
     "Own-PPO fresh training and imported continuations have separate provenance; earlier studies and original human video retain SB3 ancestry.",
     "All six final PDF pages visually inspected; attack-timing figure separately inspected."
-  ]
+  ],
+  "log_schema_revision": {
+    "date": "2026-12-08",
+    "numerical_training_bins_unchanged": 100,
+    "training_figures_pixel_identical": true,
+    "pdf_unchanged": true
+  }
 }

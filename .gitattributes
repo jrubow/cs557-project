@@ -4,6 +4,7 @@ reports/attack-timing-20261208/** -text
 reports/final-paper-20261203/** -text
 reports/native-eight-seed-20261208/** -text
 reports/native-five-seed-20h-20261208/** -text
+reports/log-format-migration-20261208/** -text
 # These new sources are also identified by byte hashes in the report/protocol.
 combat_rl/ppo.py -text
 combat_rl/native_train.py -text

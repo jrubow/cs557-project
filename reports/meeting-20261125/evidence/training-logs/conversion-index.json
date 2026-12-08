@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "implementation": "stable-baselines3",
+  "sessions": [
+    {
+      "directory": "cs557-endless-calibration-recovery/models/additional_1000000/logs",
+      "sources": {
+        "cs557-endless-calibration-recovery/models/additional_1000000/episodes.monitor.csv": "1e02992091efd02f3bedbf71343ac90d3458137340d719d0467009a1ad121e6a",
+        "cs557-endless-calibration-recovery/models/additional_1000000/logs/progress.csv": "8c9147c4a7580e32ef41e4adbcca2b7f8a11705256a487f9f264d28ee2b1a9d7"
+      },
+      "files": {
+        "cs557-endless-calibration-recovery/models/additional_1000000/logs/episodes.csv": "8eec02861e1226919e62d5ed29546b5d4701e3d6faa4f4734e407e0a086e4e0d",
+        "cs557-endless-calibration-recovery/models/additional_1000000/logs/updates.csv": "e95fe4aeba79ab14edb8c122f6fa6d3826fc97dd89e43c35ff4ade0202f2edb7",
+        "cs557-endless-calibration-recovery/models/additional_1000000/logs/log-schema.json": "a96cd3310eece4416d4aac7f1394ee5532c4012cc00df5c857e3b40ff2397fd1"
+      },
+      "episodes": 1260,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-endless-calibration-recovery/models/additional_2000000/logs",
+      "sources": {
+        "cs557-endless-calibration-recovery/models/additional_2000000/episodes.monitor.csv": "6b8aac648424864d4d5a3b8c32b8dbae72852ae33ef959d7b5098f6d87f8da7c",
+        "cs557-endless-calibration-recovery/models/additional_2000000/logs/progress.csv": "a57b547463bc91debfe5861aad0b6cf6eb0620bc510f770278814714dd03e6a7"
+      },
+      "files": {
+        "cs557-endless-calibration-recovery/models/additional_2000000/logs/episodes.csv": "5905eb7350cd9eef744c4537c25a01ca34988c0bed6f57e9b6f4dcf2539e133d",
+        "cs557-endless-calibration-recovery/models/additional_2000000/logs/updates.csv": "f0c45dbef86080e7d749a495ed46059d28655db6a9773da9e66b77aa9ddf1a6d",
+        "cs557-endless-calibration-recovery/models/additional_2000000/logs/log-schema.json": "3576019691891e5509900e6b43f1e98851920d8521d1a735f2034df2278ce10c"
+      },
+      "episodes": 2332,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-endless-calibration-recovery/models/additional_250000/logs",
+      "sources": {
+        "cs557-endless-calibration-recovery/models/additional_250000/episodes.monitor.csv": "489ec298351e00a274e85e52a89bca5e5cf12eecc388a07d9e791cc9ae75e1fc",
+        "cs557-endless-calibration-recovery/models/additional_250000/logs/progress.csv": "ae2106099d9efc94bfed73b360aaef48d7e86e2a78541e9ec3a7f1d88a565403"
+      },
+      "files": {
+        "cs557-endless-calibration-recovery/models/additional_250000/logs/episodes.csv": "458a40c32c17e5cd4bf4f95a4921c1e058199c2278196aa2a20c77dc6c105682",
+        "cs557-endless-calibration-recovery/models/additional_250000/logs/updates.csv": "49740cdb6e385600ceb9fd0fd29fa81c1f0000b9ef7990010236434772e16ecc",
+        "cs557-endless-calibration-recovery/models/additional_250000/logs/log-schema.json": "b43355cc2547b9382f0e2c0dd8e2ed23ce0490e0a47594f2c088f23346ede7a5"
+      },
+      "episodes": 651,
+      "updates": 245
+    },
+    {
+      "directory": "cs557-endless-calibration-recovery/models/additional_500000/logs",
+      "sources": {
+        "cs557-endless-calibration-recovery/models/additional_500000/episodes.monitor.csv": "01df565603fd81a05306abb67459086931b9b7b4ebe89718d2d2667722536122",
+        "cs557-endless-calibration-recovery/models/additional_500000/logs/progress.csv": "d39c5c72cc1287195d584456ff2a2e36f78e5a3b9181343c477bfc3c1655878f"
+      },
+      "files": {
+        "cs557-endless-calibration-recovery/models/additional_500000/logs/episodes.csv": "7f6c95d5a4190cf88fc34cfb5bac7bf205c4df1d3849d4bf598250837b074d65",
+        "cs557-endless-calibration-recovery/models/additional_500000/logs/updates.csv": "4da54bf0c97177b56c1ad3cc8594d9418c2561f7fbfb1cdb820bf792ae92d80e",
+        "cs557-endless-calibration-recovery/models/additional_500000/logs/log-schema.json": "ba23a036324c5b99722d7daa204370a709190a13cf74cfc53d2f1824d695ef22"
+      },
+      "episodes": 651,
+      "updates": 244
+    },
+    {
+      "directory": "cs557-live/A_seed0/logs-20261120-221238",
+      "sources": {
+        "cs557-live/A_seed0/logs-20261120-221238/env0.monitor.csv": "ee5ea6f6374f9e9813e3bd78532d5c6e72af8cff1fb9875f33993df455d41f25",
+        "cs557-live/A_seed0/logs-20261120-221238/progress.csv": "244f96b6b87d3194da0e61f1203f7d6d17c41dd8843053f2cd6ec03de9947d5b"
+      },
+      "files": {
+        "cs557-live/A_seed0/logs-20261120-221238/episodes.csv": "7899c038342a16fe1fc4758b0d470c3e748ca94fe9f910747a9371267a3ec07d",
+        "cs557-live/A_seed0/logs-20261120-221238/updates.csv": "ab33987199c831effd6f917668c84d15065fc64fdf9d73414875b58baee4e3fc",
+        "cs557-live/A_seed0/logs-20261120-221238/log-schema.json": "a61273176c26e62c1bacc330cd96a4a235448d025161f5a1e66c6e52e2aa1410"
+      },
+      "episodes": 5118,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/A_seed1/logs-20261120-183204",
+      "sources": {
+        "cs557-live/A_seed1/logs-20261120-183204/env0.monitor.csv": "c87dd77ec9f74f6aa946b83db98d2d4f507a73b984951ce198984827cf64ebad",
+        "cs557-live/A_seed1/logs-20261120-183204/progress.csv": "21ec4b581dad5e457e39d449847be9d7a66f9e94d5f99a38df2b799599b259a4"
+      },
+      "files": {
+        "cs557-live/A_seed1/logs-20261120-183204/episodes.csv": "ae07e7959610db3848cd221fa6a299cc47acd46b731f8dd2514abb8111b2f571",
+        "cs557-live/A_seed1/logs-20261120-183204/updates.csv": "71a990d6a862136ef13e24ad1265be34f818ceef17033edef7b9f02899ab136d",
+        "cs557-live/A_seed1/logs-20261120-183204/log-schema.json": "1f23922269049d97a3e7ce621b062a5000751cbae2dce25317732fdd103c932d"
+      },
+      "episodes": 5131,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/A_seed2/logs-20261121-032537",
+      "sources": {
+        "cs557-live/A_seed2/logs-20261121-032537/env0.monitor.csv": "5306b6b21dc47d204557700371453ac4e9b0d12c616eae8bce7aff93b78656f8",
+        "cs557-live/A_seed2/logs-20261121-032537/progress.csv": "3e70c461d14d1d5d4cb63ad7fc52c358a0853ec4a041f31183619059b3296ddb"
+      },
+      "files": {
+        "cs557-live/A_seed2/logs-20261121-032537/episodes.csv": "821586cc3ca770166623df74624652a8010a10646b5f43f7140dcba69d2a380d",
+        "cs557-live/A_seed2/logs-20261121-032537/updates.csv": "fada3c219a520a73e75c086fb38defbbf2c88421038997eec16d3dc8418165e7",
+        "cs557-live/A_seed2/logs-20261121-032537/log-schema.json": "cda61e3638ff39f14c5e48e28aa5fba787b3e54897f09f8bb28288e2e1173957"
+      },
+      "episodes": 748,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/B_seed0/logs-20261120-234044",
+      "sources": {
+        "cs557-live/B_seed0/logs-20261120-234044/env0.monitor.csv": "2556ec06c63c20d42b279f0ac0e46832dbba5ec1a329c8cc3f7affc1fd5b4bc3",
+        "cs557-live/B_seed0/logs-20261120-234044/progress.csv": "0c6193e4a38ea6509892a8525ed1a158ab3259e2fa002a29b267de16c59334a5"
+      },
+      "files": {
+        "cs557-live/B_seed0/logs-20261120-234044/episodes.csv": "bab03cfe4a0537995ac9d5c23cbf335924f9999592a66171685a2b04b45b85cd",
+        "cs557-live/B_seed0/logs-20261120-234044/updates.csv": "174886f29a1a7006916852033f8fed7d5e6ab7ea538efff505ea573f446daf51",
+        "cs557-live/B_seed0/logs-20261120-234044/log-schema.json": "a01074e8cc24852b9c97d12fa34a21bc096aa0e6328b9c768d8b32f052f28c0f"
+      },
+      "episodes": 5217,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/B_seed1/logs-20261120-132437",
+      "sources": {
+        "cs557-live/B_seed1/logs-20261120-132437/env0.monitor.csv": "7cc816b2b929fdc35692fcf024b37b9bcc26789e2d044eb33dd786edf965c392",
+        "cs557-live/B_seed1/logs-20261120-132437/progress.csv": "79ca2849ac0c91fce53500affed5fad4d381151184ef9090393e8ca3a0da5977"
+      },
+      "files": {
+        "cs557-live/B_seed1/logs-20261120-132437/episodes.csv": "95d01981a6572757b8bb03c9569d010f3566a4cee414dba1181c37df398d0880",
+        "cs557-live/B_seed1/logs-20261120-132437/updates.csv": "2a8c9ce18eb67956420fd24467d5abf42a1d943a68b5dfd572ebf1b5c5e8643e",
+        "cs557-live/B_seed1/logs-20261120-132437/log-schema.json": "419a334bbe0c81b113ba25991f758e0dcb12cc38cf294c14d0d8d8b458e27064"
+      },
+      "episodes": 5050,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/B_seed2/logs-20261121-045235",
+      "sources": {
+        "cs557-live/B_seed2/logs-20261121-045235/env0.monitor.csv": "e224302ce4d9171ea800b31d7087af482d329fd502d3a65185dbfa27d2df83d6",
+        "cs557-live/B_seed2/logs-20261121-045235/progress.csv": "4daea1d9feacdc2abb817fb190bc2bf6703609bf87ecdb5b09def46f066163c4"
+      },
+      "files": {
+        "cs557-live/B_seed2/logs-20261121-045235/episodes.csv": "ed28dbdec8d54aec459cd3b07ab8f2886b47ee7f96b673c24ce5d3d11e7fbb86",
+        "cs557-live/B_seed2/logs-20261121-045235/updates.csv": "d1e855698e1a963d7b02bb40a587dfaff62fec8b0b05c9b5bdc0eb7a3a60d0a2",
+        "cs557-live/B_seed2/logs-20261121-045235/log-schema.json": "6cc0c8a60002776e9047fc72a89e8ccbf7ea4da441e73814bb41c9e1e937b305"
+      },
+      "episodes": 5072,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/C_seed0/logs-20261121-012705",
+      "sources": {
+        "cs557-live/C_seed0/logs-20261121-012705/env0.monitor.csv": "0bae6fc030a7845be2251e55a0255148721eda2e55a4e4eed1fd759efc5d1e27",
+        "cs557-live/C_seed0/logs-20261121-012705/progress.csv": "0e08df9c3a74376d4ed90ccb14fa70377adc52277ece87180505b4a75773dc58"
+      },
+      "files": {
+        "cs557-live/C_seed0/logs-20261121-012705/episodes.csv": "bbe0da5bdd30850655ada0f426595fcd750364f9e2c656bb99943f51d1a3ad6d",
+        "cs557-live/C_seed0/logs-20261121-012705/updates.csv": "de249621f891449aa4d96be7ba851a3b5cda5260038370218cbadb360f9c96bf",
+        "cs557-live/C_seed0/logs-20261121-012705/log-schema.json": "da71de81a96b39aa2ab8aad1d304998aaf20619e6edf72a34a4773e4633e1edd"
+      },
+      "episodes": 4951,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/C_seed1/logs-20261120-201837",
+      "sources": {
+        "cs557-live/C_seed1/logs-20261120-201837/env0.monitor.csv": "8e748bf552bd78d53d98f9dc8f63c1903e4fa1d5872174feb20a1de382c6b1d1",
+        "cs557-live/C_seed1/logs-20261120-201837/progress.csv": "dac239656b06e992abd38d134474748e290833258aab51c01564ead8de2d285f"
+      },
+      "files": {
+        "cs557-live/C_seed1/logs-20261120-201837/episodes.csv": "e81a37d95c8f0e6e2c7cca2ead340bca2239f086a506715be8450a652727258d",
+        "cs557-live/C_seed1/logs-20261120-201837/updates.csv": "8b4f74bb525514629e68eb634d430178e5b63d4bf34f1cfb5c83a3598c8d3398",
+        "cs557-live/C_seed1/logs-20261120-201837/log-schema.json": "7ac5071646cc396ad105f5c395ea9a1e7c1763164c26215bf61294682b4502fe"
+      },
+      "episodes": 5322,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-live/C_seed2/logs-20261121-061417",
+      "sources": {
+        "cs557-live/C_seed2/logs-20261121-061417/env0.monitor.csv": "864fb7985d0598159dce51e2dc7405f3a8bf05089be90eea4ac3295065b56771",
+        "cs557-live/C_seed2/logs-20261121-061417/progress.csv": "7cd8b01a2bb043e869f36e398e4b59aac50052cd62c0ade736dfd9d4e7bde02b"
+      },
+      "files": {
+        "cs557-live/C_seed2/logs-20261121-061417/episodes.csv": "de814b1162bf65ec134e0a06c658ba6c53bd7f5f642e5f0168d8ee8300c61bfd",
+        "cs557-live/C_seed2/logs-20261121-061417/updates.csv": "e11838f7182df4f7cbe2de89400b2d80e5b23c216be42e510324bd60fe8887a7",
+        "cs557-live/C_seed2/logs-20261121-061417/log-schema.json": "e94e1aaed0f8dcb2653117685b2c1bbf07d36f61ac7f3f1c8201e2f786766c54"
+      },
+      "episodes": 5163,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-optimization/models/lower_lr_seed0/logs-20261121-091814",
+      "sources": {
+        "cs557-optimization/models/lower_lr_seed0/logs-20261121-091814/env0.monitor.csv": "09d613ecf351176e440d2568515d7ab295466e80f0d81b38b6d3b1894a845af4",
+        "cs557-optimization/models/lower_lr_seed0/logs-20261121-091814/progress.csv": "034c0bbaa94629e69949b7e79529b53840c015dd2ad3e8931507d4b568fc9c45"
+      },
+      "files": {
+        "cs557-optimization/models/lower_lr_seed0/logs-20261121-091814/episodes.csv": "d2c4051e429dc4e3372dc687a06562f9d00964dde9be4621725b3802c3881658",
+        "cs557-optimization/models/lower_lr_seed0/logs-20261121-091814/updates.csv": "52d946d0e16443c88dfcffe4128c3700e26d4ae7be8648cb26ca5df86757acdb",
+        "cs557-optimization/models/lower_lr_seed0/logs-20261121-091814/log-schema.json": "582ebe9eeebe03cc512b63a20d1596841048aa7837b2d0214845f025bbb90043"
+      },
+      "episodes": 4580,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-optimization/models/more_1500000_seed0/logs-20261121-074647",
+      "sources": {
+        "cs557-optimization/models/more_1500000_seed0/logs-20261121-074647/env0.monitor.csv": "8c34afc53bc88477b783899cc1edf3c5d1ce0d8d691db73074a7ebafe4acdf65",
+        "cs557-optimization/models/more_1500000_seed0/logs-20261121-074647/progress.csv": "f0db4010b1eef6ddbb2246f8e717195c4c1344fc114d8223593e34a6c896b5c8"
+      },
+      "files": {
+        "cs557-optimization/models/more_1500000_seed0/logs-20261121-074647/episodes.csv": "1e7666beacb545fd4bc8ea61e23ab575c6bc92258c816520156b6c9a397874c4",
+        "cs557-optimization/models/more_1500000_seed0/logs-20261121-074647/updates.csv": "5f866cfb59a9585f35031af4f097a55f4d07bac21d3eb5337b2dc8d667ad3c22",
+        "cs557-optimization/models/more_1500000_seed0/logs-20261121-074647/log-schema.json": "3171f61f72b8ba62b362cbee1a04eeb4eb5ec062e2a8fb0ec8e6c8458fdb80c9"
+      },
+      "episodes": 2171,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-optimization/models/more_1500000_seed1/logs-20261121-104232",
+      "sources": {
+        "cs557-optimization/models/more_1500000_seed1/logs-20261121-104232/env0.monitor.csv": "f4d0400d07661c46ef76927c0e757f8049b45dbde3a6b8256fe04af708feee46",
+        "cs557-optimization/models/more_1500000_seed1/logs-20261121-104232/progress.csv": "1e92a6696b93ba7729dc353afba1ca4b058f33381bef2eec573e0f71c27bec4e"
+      },
+      "files": {
+        "cs557-optimization/models/more_1500000_seed1/logs-20261121-104232/episodes.csv": "904bec00e4c4910a1bd547b51505d4bef5443a083c9430739eebd3d85f3793c3",
+        "cs557-optimization/models/more_1500000_seed1/logs-20261121-104232/updates.csv": "3c19e5209ec8ba1fa626d3471d5f15c0c5f8559c19e69cf0fc6d99b3b9290e13",
+        "cs557-optimization/models/more_1500000_seed1/logs-20261121-104232/log-schema.json": "1bef295c2687c744b88d764e6576c49c1f11860795262ad938887da9d37db9d7"
+      },
+      "episodes": 2409,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-optimization/models/more_1500000_seed2/logs-20261121-120736",
+      "sources": {
+        "cs557-optimization/models/more_1500000_seed2/logs-20261121-120736/env0.monitor.csv": "80f6b271f3167f3f46ec2c16d252c8bb12e482a38f2dd5c0d3f524286bced762",
+        "cs557-optimization/models/more_1500000_seed2/logs-20261121-120736/progress.csv": "0bd8041e09d963b6d2f31c61d52e6c9ed94dfa78b240c18baee08e6db0f4a358"
+      },
+      "files": {
+        "cs557-optimization/models/more_1500000_seed2/logs-20261121-120736/episodes.csv": "4dabb799b00db3dfc3f5b79e6744e9975815c336340fa93149f0214203b18cc7",
+        "cs557-optimization/models/more_1500000_seed2/logs-20261121-120736/updates.csv": "1f9f52ee81716179259e73490c23870619487b209b43cdc8c4fa89d7648d1bff",
+        "cs557-optimization/models/more_1500000_seed2/logs-20261121-120736/log-schema.json": "634a09c4a0237d4c1632199ef1af2e93358ecd51d4df4b1641d8d5ad25d45a12"
+      },
+      "episodes": 2143,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-optimization/models/more_2000000_seed0/logs-20261121-083203",
+      "sources": {
+        "cs557-optimization/models/more_2000000_seed0/logs-20261121-083203/env0.monitor.csv": "c12d49f3ecf3d36f810750f17f77b7affd9a563c5b1c83927f363f82340f578e",
+        "cs557-optimization/models/more_2000000_seed0/logs-20261121-083203/progress.csv": "dfaceb3c4e4cff798b1cd68c36be3a9a840fcce898fa3fb4fb4b101a0ed3f26a"
+      },
+      "files": {
+        "cs557-optimization/models/more_2000000_seed0/logs-20261121-083203/episodes.csv": "ac1d5267baaf330825c309d6c0e811ce3bd5900c15594e84bdcb90c4a7210844",
+        "cs557-optimization/models/more_2000000_seed0/logs-20261121-083203/updates.csv": "d6dc4a7e76ae3bf3707406f1b682127cb2469215d9f001f34639d101ca45493b",
+        "cs557-optimization/models/more_2000000_seed0/logs-20261121-083203/log-schema.json": "7d620c1df9c2837813c4f1fca129c168414a907b7372a0a0f1b621b25b92a700"
+      },
+      "episodes": 2124,
+      "updates": 489
+    },
+    {
+      "directory": "cs557-optimization/models/more_2000000_seed1/logs-20261121-112349",
+      "sources": {
+        "cs557-optimization/models/more_2000000_seed1/logs-20261121-112349/env0.monitor.csv": "3c6e68061a5bac43162a75eb95fd612794d635286af837f7ea56d5bb41382a21",
+        "cs557-optimization/models/more_2000000_seed1/logs-20261121-112349/progress.csv": "072cead3f9d701048e1d886707efae4562c2d218df5e59bf5b593b0ce10ba673"
+      },
+      "files": {
+        "cs557-optimization/models/more_2000000_seed1/logs-20261121-112349/episodes.csv": "3cbef7b02f80352a79c6fd9be164d1cdb92678ab24ad563ca56150f4a5f72434",
+        "cs557-optimization/models/more_2000000_seed1/logs-20261121-112349/updates.csv": "0da13bb5fc6e31f5c285323780efc52b5c3ca37f8cf2857cce6080a64ff74f09",
+        "cs557-optimization/models/more_2000000_seed1/logs-20261121-112349/log-schema.json": "219813b60676b13f366b42665fe1076cddc63fcc1f1dd7dfa42c8647d7ec3d55"
+      },
+      "episodes": 2472,
+      "updates": 489
+    },
+    {
+      "directory": "cs557-optimization/models/more_2000000_seed2/logs-20261121-124817",
+      "sources": {
+        "cs557-optimization/models/more_2000000_seed2/logs-20261121-124817/env0.monitor.csv": "e88508a6b9fe1efdb4c4ba2fb8d6c4b6f87cc8d8624a29ed063fe561dfe8e518",
+        "cs557-optimization/models/more_2000000_seed2/logs-20261121-124817/progress.csv": "35cb822884793fffe3b270e93f8d1394f1f350eb9e1078e37f495bdff4b13213"
+      },
+      "files": {
+        "cs557-optimization/models/more_2000000_seed2/logs-20261121-124817/episodes.csv": "a5c70780fa68fdacb0a7dcd87c08329403a0e6d2cc2100a89a58386572ee1de2",
+        "cs557-optimization/models/more_2000000_seed2/logs-20261121-124817/updates.csv": "de529618e1a9b53478d753655f3de1f86959de9d325a422deb6c389577d6d23a",
+        "cs557-optimization/models/more_2000000_seed2/logs-20261121-124817/log-schema.json": "5e590bebb43ea89632c65d82e35c729f05ead7346245795f1b8b5b08f5e0ca78"
+      },
+      "episodes": 2204,
+      "updates": 489
+    },
+    {
+      "directory": "cs557-survival/models/continue_2500000_seed0/logs-20261121-163602",
+      "sources": {
+        "cs557-survival/models/continue_2500000_seed0/logs-20261121-163602/env0.monitor.csv": "33aba8774275008934d9fdd802278b0ce5f5d9902c6790a0977be141befa4589",
+        "cs557-survival/models/continue_2500000_seed0/logs-20261121-163602/progress.csv": "8863b0f24e996623a3ad6908d6314300d2f45e2f2f3d6f4578c523fb4e896fea"
+      },
+      "files": {
+        "cs557-survival/models/continue_2500000_seed0/logs-20261121-163602/episodes.csv": "68ae86e72dc2bbbf83c359132b970eae0babf5c82f6013bd2fbab4a431c33b91",
+        "cs557-survival/models/continue_2500000_seed0/logs-20261121-163602/updates.csv": "f931ca831f940585bab00dd53bafe28159ac21d9f4474d81dfc716b24fee7c36",
+        "cs557-survival/models/continue_2500000_seed0/logs-20261121-163602/log-schema.json": "56bf601ead88d2622e59cb62a18a4c7f8ff4f9bac03963db902bc8caa3751c22"
+      },
+      "episodes": 2259,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/continue_3000000_seed0/logs-20261121-171926",
+      "sources": {
+        "cs557-survival/models/continue_3000000_seed0/logs-20261121-171926/env0.monitor.csv": "9164fcc65904f033b6a95d007b05d6d4ec0c6228dd4829511c915ed3ffdce3fe",
+        "cs557-survival/models/continue_3000000_seed0/logs-20261121-171926/progress.csv": "3469409b6922981eacbec294355dd4e8cd0ce070fca68f0e9296ec1bfd05a97d"
+      },
+      "files": {
+        "cs557-survival/models/continue_3000000_seed0/logs-20261121-171926/episodes.csv": "cbbfe9800131c8d5e9741aea15420beed505c82679b85664f3a1aba29f52d71a",
+        "cs557-survival/models/continue_3000000_seed0/logs-20261121-171926/updates.csv": "ec6da5f083b41a7cac7091cccc798b69dc64e65669836965068b531f4640836f",
+        "cs557-survival/models/continue_3000000_seed0/logs-20261121-171926/log-schema.json": "5e0b2038cd8e38f73febe78ea27c85c1da17e26489dae5d60fce7a1d0f730d68"
+      },
+      "episodes": 2330,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_2010000_seed0/logs-20261121-162457",
+      "sources": {
+        "cs557-survival/models/survival10_2010000_seed0/logs-20261121-162457/env0.monitor.csv": "f5a4645cfcde17637180ce49b7fbca7835251d5e6cc15e17a1c7a7cf0cc0ebb0",
+        "cs557-survival/models/survival10_2010000_seed0/logs-20261121-162457/progress.csv": "06644d8f7cbfbe488f17bf348ea9ec7e7ce1d6df0df5ee76b50aa80d859a8543"
+      },
+      "files": {
+        "cs557-survival/models/survival10_2010000_seed0/logs-20261121-162457/episodes.csv": "e6b8cc14e83815d3d39bfeacd1375c6c9b6124e803bae793ab9724079b09e243",
+        "cs557-survival/models/survival10_2010000_seed0/logs-20261121-162457/updates.csv": "81dbf1a903ed214fdab7e3473541ea50b23edf9051c22503ea7c2d577a87a45e",
+        "cs557-survival/models/survival10_2010000_seed0/logs-20261121-162457/log-schema.json": "cd312539cd2986dfcc1ac70a559e8cd72483ee496637785f201cb984ec958604"
+      },
+      "episodes": 40,
+      "updates": 9
+    },
+    {
+      "directory": "cs557-survival/models/survival10_2500000_seed0/logs-20261121-180345",
+      "sources": {
+        "cs557-survival/models/survival10_2500000_seed0/logs-20261121-180345/env0.monitor.csv": "4344c4593762661d6977adc33e31d1e26608923fd5f9ddda8cfdb32aac7f7ae8",
+        "cs557-survival/models/survival10_2500000_seed0/logs-20261121-180345/progress.csv": "273fb365d5ea63ca89af4d628c6e08efc64b97f49e43320b3204b951f31e860b"
+      },
+      "files": {
+        "cs557-survival/models/survival10_2500000_seed0/logs-20261121-180345/episodes.csv": "9c24d12fdcbd81fb9dc8bfc3167dc5bf99449b185d1a9772d675e7d173a3c936",
+        "cs557-survival/models/survival10_2500000_seed0/logs-20261121-180345/updates.csv": "b782d7113317a4c500c0a6ced08479f00c0f083cd28ab33c96e08496c8ca2c6f",
+        "cs557-survival/models/survival10_2500000_seed0/logs-20261121-180345/log-schema.json": "88669efcd45c43938ce61800a05bc29c1c868ff1902bb5f7251078f0e0f0c4c6"
+      },
+      "episodes": 1921,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_2500000_seed1/logs-20261122-001722",
+      "sources": {
+        "cs557-survival/models/survival10_2500000_seed1/logs-20261122-001722/env0.monitor.csv": "05fb1f5c5ece2e0a0bbd456484f37fac8456696a661ce1bbb2ecb41a4ad27493",
+        "cs557-survival/models/survival10_2500000_seed1/logs-20261122-001722/progress.csv": "6eff825134eb9309c023ff1ae6de0fe9aa1b6efaf46d489d3a36b14258f5a370"
+      },
+      "files": {
+        "cs557-survival/models/survival10_2500000_seed1/logs-20261122-001722/episodes.csv": "95823eaf5784b95844ffb4b3dafb0dc11cf678ccf96b63a3c01b541950e992eb",
+        "cs557-survival/models/survival10_2500000_seed1/logs-20261122-001722/updates.csv": "17e114ac781d4d6722300f9bc437ccfb12023dfc354a9ceaea41b5049421a788",
+        "cs557-survival/models/survival10_2500000_seed1/logs-20261122-001722/log-schema.json": "bbd8ad4ba23b49421b3e0f312a4a96226329987e62c3586a3d41ab147ca9f73c"
+      },
+      "episodes": 2131,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_2500000_seed2/logs-20261122-032922",
+      "sources": {
+        "cs557-survival/models/survival10_2500000_seed2/logs-20261122-032922/env0.monitor.csv": "a58cd18f21eb25ce032d530acd9d359fdd77d6bf8ea490a5b1013adfe17df456",
+        "cs557-survival/models/survival10_2500000_seed2/logs-20261122-032922/progress.csv": "b4e8e7f218b90cc78ae8cc347fa1b34c5c2158a59ee0eee80781ec7bc9b4fde9"
+      },
+      "files": {
+        "cs557-survival/models/survival10_2500000_seed2/logs-20261122-032922/episodes.csv": "fc30eba13db06c30dbd2595ba57bd4b047e323c08fde19ced79154c1533dcebc",
+        "cs557-survival/models/survival10_2500000_seed2/logs-20261122-032922/updates.csv": "f881940e7c3f99402a5ebdb0bf87cdc1edc6da5fff6262ef4e8b821448ccc1a1",
+        "cs557-survival/models/survival10_2500000_seed2/logs-20261122-032922/log-schema.json": "f9df8e7faf15c731be0b112158d1e2546058f99e7e00915cfaf9aa74f6792bbe"
+      },
+      "episodes": 1943,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_3000000_seed0/logs-20261121-184733",
+      "sources": {
+        "cs557-survival/models/survival10_3000000_seed0/logs-20261121-184733/env0.monitor.csv": "ff8a77d0192831174fcaa4aa85e71e23c57043b3328542661b099c0f69fc0459",
+        "cs557-survival/models/survival10_3000000_seed0/logs-20261121-184733/progress.csv": "77f4d8ea14eba8aa52e6e4659c770b1c744f4193bc7ddce1bf7d029362aa798d"
+      },
+      "files": {
+        "cs557-survival/models/survival10_3000000_seed0/logs-20261121-184733/episodes.csv": "a2151362e47adb38396243f222e46d327aa572c2111101e0827113d6a6f532b7",
+        "cs557-survival/models/survival10_3000000_seed0/logs-20261121-184733/updates.csv": "04af56543a9f008791c2aff0958bf596c9843a7953b390c37001cc23d3dfe30c",
+        "cs557-survival/models/survival10_3000000_seed0/logs-20261121-184733/log-schema.json": "aec2a10ea224d69b9563aa9cc13fe1b5069bd512d39313d463e56f9d08e7b56f"
+      },
+      "episodes": 1832,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_3000000_seed1/logs-20261122-011216",
+      "sources": {
+        "cs557-survival/models/survival10_3000000_seed1/logs-20261122-011216/env0.monitor.csv": "155a66babcef19fdd6e2adb47e9df551894d4d3d50f298f69200f70cbe0f7596",
+        "cs557-survival/models/survival10_3000000_seed1/logs-20261122-011216/progress.csv": "4bdfadfab3c77efbaac37452dcb1373f7ba70148dd762965484dd8cd0b975f84"
+      },
+      "files": {
+        "cs557-survival/models/survival10_3000000_seed1/logs-20261122-011216/episodes.csv": "834b508ca4cc48c59895ca8405a8cefd49933def6c98ce3ecd8592d7e01790af",
+        "cs557-survival/models/survival10_3000000_seed1/logs-20261122-011216/updates.csv": "ff950cdb3c109a0ae195d8f992cf9be365cf1566954a6891301aa35da4ea86fa",
+        "cs557-survival/models/survival10_3000000_seed1/logs-20261122-011216/log-schema.json": "baff19ebd6f0f5514fd961b88c2644c1ac02dccd1072a2d9916c2396c5aeb3f9"
+      },
+      "episodes": 1918,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_3000000_seed2/logs-20261122-041015",
+      "sources": {
+        "cs557-survival/models/survival10_3000000_seed2/logs-20261122-041015/env0.monitor.csv": "82236737e465eef8511c074613cf4f86f49754f3b9afbf945a2e62cdc7c5de4c",
+        "cs557-survival/models/survival10_3000000_seed2/logs-20261122-041015/progress.csv": "c0731e166d69850ed62f2ed1291a590a4a0456275155b0f63a372820957a3b2d"
+      },
+      "files": {
+        "cs557-survival/models/survival10_3000000_seed2/logs-20261122-041015/episodes.csv": "97921ccd7f6460df60832cf7e4d0b3ded620169d0def9e4782ea7745ffe78b12",
+        "cs557-survival/models/survival10_3000000_seed2/logs-20261122-041015/updates.csv": "83cacb79af1b98b8750998180accce43737f5f1dea2aa2f74669af71e297655f",
+        "cs557-survival/models/survival10_3000000_seed2/logs-20261122-041015/log-schema.json": "ee1c133ccd52b42be028553e24b0fb7d880a3723d98c6399e95d3303b8237d99"
+      },
+      "episodes": 1858,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival10_4000000_seed0/logs-20261121-205720",
+      "sources": {
+        "cs557-survival/models/survival10_4000000_seed0/logs-20261121-205720/env0.monitor.csv": "58e7332a48bd3d1d3c4ac57ee7db2a9d6e4e30a7e980f95e029e2753ba707339",
+        "cs557-survival/models/survival10_4000000_seed0/logs-20261121-205720/progress.csv": "d22fa0c3bf217ddfb2d47d1dc11c53e9e4f44224b51f5f6d1b015e1523232286"
+      },
+      "files": {
+        "cs557-survival/models/survival10_4000000_seed0/logs-20261121-205720/episodes.csv": "887a0320eb54d60fb2c6b0bfe9b9d19ece2ef66537ee6e408099ac4458764ea0",
+        "cs557-survival/models/survival10_4000000_seed0/logs-20261121-205720/updates.csv": "c3d0df6638161068bbd30c49eb25352e32a24bc056e7a7d16f92aeefa049367c",
+        "cs557-survival/models/survival10_4000000_seed0/logs-20261121-205720/log-schema.json": "9b48a50e75d60635dfc50f55cbb4a7362f9db037fc7b996b4bc0639c71a7dbb7"
+      },
+      "episodes": 3482,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-survival/models/survival10_4000000_seed1/logs-20261122-020522",
+      "sources": {
+        "cs557-survival/models/survival10_4000000_seed1/logs-20261122-020522/env0.monitor.csv": "8a1d1fa903188f51082209397501ea0f29f7c8e8a4005d498917d70d66db9769",
+        "cs557-survival/models/survival10_4000000_seed1/logs-20261122-020522/progress.csv": "aade443d9abb6b8f56323d7cb765b3c70e396d979cc037a8b3878627a9625687"
+      },
+      "files": {
+        "cs557-survival/models/survival10_4000000_seed1/logs-20261122-020522/episodes.csv": "0c04edc5a0a23da02d966bc5097086ce75cd14a701ee7816dc9924128702356d",
+        "cs557-survival/models/survival10_4000000_seed1/logs-20261122-020522/updates.csv": "48a08d00efd9b05e0245d2e99879c5d240b3ebc300583bf0a8ab6a35063b2ff1",
+        "cs557-survival/models/survival10_4000000_seed1/logs-20261122-020522/log-schema.json": "57e507e635ce1929b644d7ecd8274b5e6243534cc585a832b3f7d4425b99746a"
+      },
+      "episodes": 3723,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-survival/models/survival10_4000000_seed2/logs-20261122-045132",
+      "sources": {
+        "cs557-survival/models/survival10_4000000_seed2/logs-20261122-045132/env0.monitor.csv": "3464139c39f97929e4b519f7ba9dc2f2fdfee7724af2376017c28a4a54907552",
+        "cs557-survival/models/survival10_4000000_seed2/logs-20261122-045132/progress.csv": "e90bd7c61582675aa6774285d5fed29f133b91c1d25904943a858e67e5001bfe"
+      },
+      "files": {
+        "cs557-survival/models/survival10_4000000_seed2/logs-20261122-045132/episodes.csv": "a8b0d795ac3491e4d23436e41c25bf60178468499f868d468d4f0bf2ad1c7c8b",
+        "cs557-survival/models/survival10_4000000_seed2/logs-20261122-045132/updates.csv": "59aec1bd7008853e6ba891061785464b8768dc8b1a49b3bf68502506e1a2efbe",
+        "cs557-survival/models/survival10_4000000_seed2/logs-20261122-045132/log-schema.json": "79214f9a6b0425a377868b0b0c471350ce5baed57e18a21901bfcbb71db8809a"
+      },
+      "episodes": 3658,
+      "updates": 977
+    },
+    {
+      "directory": "cs557-survival/models/survival10_5000000_seed0/logs-20261121-222015",
+      "sources": {
+        "cs557-survival/models/survival10_5000000_seed0/logs-20261121-222015/env0.monitor.csv": "3c9f5998a36cc5d5cbef966d3e266c149e471846adb46842b67a8e3f34a5b698",
+        "cs557-survival/models/survival10_5000000_seed0/logs-20261121-222015/progress.csv": "71b38b31006e5fbb9889cb95e201ca386928a984ee71f5064ed31f3e07e0bb05"
+      },
+      "files": {
+        "cs557-survival/models/survival10_5000000_seed0/logs-20261121-222015/episodes.csv": "2ead1f08b0ba1ea0e0337d59c91498d38690983802faa84d07b16047e3c8dc5b",
+        "cs557-survival/models/survival10_5000000_seed0/logs-20261121-222015/updates.csv": "27b8fe38ba62a91947d790b0657997af5a1b0bda6785dad131786bafe44f0c5e",
+        "cs557-survival/models/survival10_5000000_seed0/logs-20261121-222015/log-schema.json": "d0d52b821274bd82f0d7f247162aad80e151b45c05cec05e571eab72e368e568"
+      },
+      "episodes": 3418,
+      "updates": 976
+    },
+    {
+      "directory": "cs557-survival/models/survival25_2500000_seed0/logs-20261121-193059",
+      "sources": {
+        "cs557-survival/models/survival25_2500000_seed0/logs-20261121-193059/env0.monitor.csv": "fe8e2c8a18eb79d066a119798fe88eb303e124a9cc95992af1f13b5a078d6316",
+        "cs557-survival/models/survival25_2500000_seed0/logs-20261121-193059/progress.csv": "f2a5fa2f16d82e2676c5cf2efa79a3d979fcf1d5f8710fb5d85106cbc8e3ebbf"
+      },
+      "files": {
+        "cs557-survival/models/survival25_2500000_seed0/logs-20261121-193059/episodes.csv": "454c97249aba00f9a7efbc3aba24e7548d9030cf269755add6ed2de98c84b870",
+        "cs557-survival/models/survival25_2500000_seed0/logs-20261121-193059/updates.csv": "a4b8ac68fcf7c383d750989e29c4ee3c8216dbd1d3b307a126a87794f77cfbd6",
+        "cs557-survival/models/survival25_2500000_seed0/logs-20261121-193059/log-schema.json": "7ff81ac62fd60e03e678ee5e99c2c51b9fd4de68ddfbfd4d9003a3b698befd03"
+      },
+      "episodes": 1880,
+      "updates": 488
+    },
+    {
+      "directory": "cs557-survival/models/survival25_3000000_seed0/logs-20261121-201357",
+      "sources": {
+        "cs557-survival/models/survival25_3000000_seed0/logs-20261121-201357/env0.monitor.csv": "f551e451805084df27ba86ca1358d7488a1cd8aeb5e3e926b0648d919e07d535",
+        "cs557-survival/models/survival25_3000000_seed0/logs-20261121-201357/progress.csv": "0ab03c1610b1d62369849cfaf831e114a3e90163d5e53fa2c4de262e3ab9eb45"
+      },
+      "files": {
+        "cs557-survival/models/survival25_3000000_seed0/logs-20261121-201357/episodes.csv": "7a0a43196d011e5f4c365ab6e7ef67d55e751a493195c778a3fd168cf075b8aa",
+        "cs557-survival/models/survival25_3000000_seed0/logs-20261121-201357/updates.csv": "3ffca4740f83652f05d67a5776e3288fb3d26478f0edd3e0e0f82311267a61b4",
+        "cs557-survival/models/survival25_3000000_seed0/logs-20261121-201357/log-schema.json": "8ff4eafcebd440c7c3e77f2c3f74d206869462fa80d0ea3a68ed126760f1bd7e"
+      },
+      "episodes": 1759,
+      "updates": 488
+    }
+  ],
+  "note": "Schema conversion only. Original trainer, measurements and source hashes retained. See docs/experiment-logs.md."
+}

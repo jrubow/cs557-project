@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "implementation": "stable-baselines3",
+  "identity": {
+    "condition": "C",
+    "seed": 0
+  },
+  "starting_steps": 4000768,
+  "final_logged_steps": 5000192,
+  "rollout_actions": 1024,
+  "offset_method": "Constant total_steps minus rollout_iterations * observed rollout_actions across all progress rows; one monitored environment.",
+  "episode_rows": 3418,
+  "update_rows": 976,
+  "sources": [
+    {
+      "file": "env0.monitor.csv",
+      "sha256": "3c9f5998a36cc5d5cbef966d3e266c149e471846adb46842b67a8e3f34a5b698",
+      "columns": [
+        "r",
+        "l",
+        "t",
+        "waves_completed",
+        "success",
+        "kills",
+        "wave_target"
+      ],
+      "comments": [
+        "#{\"t_start\": 1795317615.5575113, \"env_id\": \"None\"}"
+      ],
+      "column_map": {
+        "r": "episode_return",
+        "l": "length",
+        "t": "wall_seconds",
+        "waves_completed": "waves_completed",
+        "success": "success",
+        "kills": "kills",
+        "wave_target": "wave_target"
+      },
+      "target": "episodes.csv"
+    },
+    {
+      "file": "progress.csv",
+      "sha256": "71b38b31006e5fbb9889cb95e201ca386928a984ee71f5064ed31f3e07e0bb05",
+      "columns": [
+        "combat/success",
+        "time/fps",
+        "combat/wave_target",
+        "combat/waves_completed",
+        "rollout/ep_len_mean",
+        "time/iterations",
+        "rollout/ep_rew_mean",
+        "time/total_timesteps",
+        "time/time_elapsed",
+        "combat/kills",
+        "train/loss",
+        "train/policy_gradient_loss",
+        "train/learning_rate",
+        "train/n_updates",
+        "train/entropy_loss",
+        "train/value_loss",
+        "train/approx_kl",
+        "train/clip_range",
+        "train/clip_fraction",
+        "train/explained_variance"
+      ],
+      "comments": [],
+      "column_map": {
+        "combat/success": "success_rate",
+        "time/fps": "fps",
+        "combat/wave_target": "wave_target_mean",
+        "combat/waves_completed": "waves_mean",
+        "rollout/ep_len_mean": "length_mean",
+        "time/iterations": "rollout_iterations",
+        "rollout/ep_rew_mean": "episode_return_mean",
+        "time/total_timesteps": "total_steps",
+        "time/time_elapsed": "wall_seconds",
+        "combat/kills": "kills_mean",
+        "train/loss": "last_minibatch_loss",
+        "train/policy_gradient_loss": "policy_loss",
+        "train/learning_rate": "learning_rate",
+        "train/n_updates": "optimizer_epochs",
+        "train/entropy_loss": "entropy",
+        "train/value_loss": "value_loss",
+        "train/approx_kl": "approx_kl",
+        "train/clip_range": "clip_range",
+        "train/clip_fraction": "clip_fraction",
+        "train/explained_variance": "explained_variance"
+      },
+      "target": "updates.csv"
+    }
+  ],
+  "semantics": {
+    "total_steps": "Lifetime environment actions, including the parent checkpoint for continuations.",
+    "wall_seconds": "Elapsed session wall time. Episode elapsed_seconds, when recorded, is in-game time.",
+    "missing": "Blank fields were not recorded; they are not measured zeros.",
+    "entropy": "Positive entropy; sign reversed from SB3 entropy_loss.",
+    "native_steps": "Blank: this session used SB3, not the project-owned trainer.",
+    "updates": "Blank: SB3 records optimizer epochs, which are retained in optimizer_epochs. rollout_iterations counts this session only.",
+    "metric_steps": "Loss metrics belong to the preceding rollout; SB3 dumps progress before updating. First row has no update metrics. The final rollout update is absent from the original log.",
+    "loss": "Blank for SB3; last_minibatch_loss preserves its last-minibatch value. Native loss averages minibatches.",
+    "approx_kl": "SB3 averages the last epoch; native PPO averages all update minibatches.",
+    "episode_precision": "Original monitor precision retained (including rounded returns); no extra precision inferred."
+  },
+  "files": {
+    "episodes.csv": "2ead1f08b0ba1ea0e0337d59c91498d38690983802faa84d07b16047e3c8dc5b",
+    "updates.csv": "27b8fe38ba62a91947d790b0657997af5a1b0bda6785dad131786bafe44f0c5e"
+  }
+}

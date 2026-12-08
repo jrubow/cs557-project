@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from combat_rl.legacy_logs import convert_session, verify_session
+from scripts.normalize_legacy_logs import identity
 
 
 def read(path):
@@ -98,10 +103,27 @@ def build(args):
         if src.with_suffix('.json').exists():
             copy(src.with_suffix('.json'),Path('evidence/cs557-live')/src.parent.name/src.with_suffix('.json').name)
     # Learning logs from all trained candidates are useful for later report plots.
+    converted_sessions=[]
     for folder in ('cs557-live','cs557-optimization','cs557-survival','cs557-endless-calibration-recovery'):
-        for src in sorted((root/folder).rglob('*.csv')):
-            if src.name=='progress.csv' or src.name.endswith('.monitor.csv'):
-                copy(src,Path('evidence/training-logs')/src.relative_to(root))
+        for src in sorted((root/folder).rglob('progress.csv')):
+            monitors=list(src.parent.glob('*.monitor.csv')) or list(src.parent.parent.glob('*.monitor.csv'))
+            if len(monitors)!=1:
+                raise ValueError('Expected one monitored environment: '+str(src))
+            monitor=monitors[0]
+            relative=src.parent.relative_to(root)
+            destination=packet/'evidence/training-logs'/relative
+            if (destination/'log-schema.json').exists():
+                metadata=verify_session(src,monitor,destination)
+            else:
+                metadata=convert_session(src,monitor,destination,identity=identity(relative))
+            converted_sessions.append(dict(directory=relative.as_posix(),
+                sources={p.relative_to(root).as_posix():digest(p) for p in (monitor,src)},
+                files={(relative/name).as_posix():digest(destination/name)
+                       for name in ('episodes.csv','updates.csv','log-schema.json')},
+                episodes=metadata['episode_rows'],updates=metadata['update_rows']))
+    conversion_index=packet/'evidence/training-logs/conversion-index.json'
+    write(conversion_index,dict(schema_version=1,implementation='stable-baselines3',sessions=converted_sessions,
+        note='Schema conversion only. Original trainer, measurements and source hashes retained. See docs/experiment-logs.md.'))
     for item in behavior['history']+behavior['references']+behavior['batch_and_transfer']:
         source=Path(item['output'])
         for name in ('episodes.json','metadata.json','ticks.csv.gz'):
@@ -145,6 +167,9 @@ def build(args):
     write(packet/'media-index.json',dict(clips=clips,
         note='These are full development demonstrations, not reserved-test episodes or typical-performance estimates. No manual play or policy updates.'))
     write(packet/'asset-provenance.json',dict(copied_files=copied,models=len(model_index),
+        converted_training_logs=dict(index=conversion_index.relative_to(packet).as_posix(),
+            index_sha256=digest(conversion_index),sessions=len(converted_sessions),original_files=2*len(converted_sessions),
+            note='Converted logs retain original source hashes and field mappings.'),
         behavior_episodes=170,reserved_test_episodes=350,original_test_episodes=800,
         omitted='Intermediate checkpoint duplicates, full PNG frame sequences, runtime caches and raw duplicate videos remain local.'))
     print(json.dumps(dict(models=len(model_index),copied_files=len(copied),clips=len(clips),packet=str(packet))))
