@@ -31,13 +31,19 @@ def geometry(state, enemy):
 
 
 def visible_targets(state, settings, condition):
-    targets = [e for e in state.entities if condition != 'C'
-               or abs(geometry(state,e)[1]) <= settings['fov_degrees']/2]
+    targets_list = []
+    for e_item in state.entities:
+        if condition != 'C' or abs(geometry(state, e_item)[1]) <= settings['fov_degrees'] / 2:
+            targets_list.append(e_item)
+    targets = targets_list
     return sorted(targets, key=lambda e: ((e.x-state.x)**2+(e.y-state.y)**2+(e.z-state.z)**2,e.uuid))[:5]
 
 
 def ratio(numerator, denominator):
-    return numerator/denominator if denominator else None
+    if denominator:
+        return numerator / denominator
+    else:
+        return None
 
 
 def aggregate(episodes):
@@ -52,14 +58,26 @@ def aggregate(episodes):
         intervals.extend(episode['attack_intervals_ticks'])
     groups = {}
     for group in ('retreat','approach','strafe','other'):
-        rows = [w for w in windows if not w['partial'] and w['group']==group]
+        rows_list = []
+        for w_item in windows:
+            if not w_item['partial'] and w_item['group'] == group:
+                rows_list.append(w_item)
+        rows = rows_list
         groups[group] = dict(windows=len(rows), seconds=len(rows),
             damage_dealt=sum(w['damage_dealt'] for w in rows), damage_taken=sum(w['damage_taken'] for w in rows),
             unanswered_damage_windows=sum(w['damage_dealt']>0 and w['damage_taken']==0 for w in rows),
             mean_enemy_count=statistics.mean(w['mean_enemy_count'] for w in rows) if rows else None,
             mean_start_health=statistics.mean(w['start_health'] for w in rows) if rows else None)
-    completed_searches = [e for e in searches if e['outcome']=='acquired']
-    escaped = [e for e in walls if e['outcome']=='escaped']
+    completed_searches_list = []
+    for e_item2 in searches:
+        if e_item2['outcome'] == 'acquired':
+            completed_searches_list.append(e_item2)
+    completed_searches = completed_searches_list
+    escaped_list = []
+    for e_item3 in walls:
+        if e_item3['outcome'] == 'escaped':
+            escaped_list.append(e_item3)
+    escaped = escaped_list
     c = counts
     return dict(episodes=len(episodes), counts=dict(counts), movement_windows=groups,
         focus_fire=summarize_focus([e['focus_fire'] for e in episodes]),
@@ -103,9 +121,15 @@ class BehaviorTracker:
         self.windows, self.searches, self.walls, self.attack_intervals = [], [], [], []
         self.buffer = []
         self.last_attack = None
-        self.search_start = 0 if self.previous.entities and not visible_targets(self.previous,self.settings,self.condition) else None
+        if self.previous.entities and (not visible_targets(self.previous, self.settings, self.condition)):
+            self.search_start = 0
+        else:
+            self.search_start = None
         self.search_turn = 0.0
-        self.wall_start = 0 if self.gap(self.previous)<=2 else None
+        if self.gap(self.previous) <= 2:
+            self.wall_start = 0
+        else:
+            self.wall_start = None
         self.finished = False
 
     def observe(self, full, action, critical_cue=0):
@@ -115,7 +139,10 @@ class BehaviorTracker:
         self.tick += 1
         focus = self.focus.observe(full)
         targets = visible_targets(before,self.settings,self.condition)
-        target = targets[0] if targets else None
+        if targets:
+            target = targets[0]
+        else:
+            target = None
         pulse = int(bool(action.get('attack')))
         dealt, taken = max(0,after.damage_dealt-before.damage_dealt), max(0,after.damage_taken-before.damage_taken)
         yaw_change = wrap(after.yaw-before.yaw)

@@ -20,9 +20,13 @@ DEFINITIONS = dict(
 
 
 def healths(full):
-    return {e.unique_name: float(e.health)
-            for e in full.surrounding_entities[ENTITY_RANGE].entities
-            if e.translation_key == 'entity.minecraft.zombie'}
+    result_dict = {}
+    for e_item in full.surrounding_entities[ENTITY_RANGE].entities:
+        if e_item.translation_key == 'entity.minecraft.zombie':
+            entry_key = e_item.unique_name
+            entry_value = float(e_item.health)
+            result_dict[entry_key] = entry_value
+    return result_dict
 
 
 def summarize(episodes):
@@ -30,11 +34,30 @@ def summarize(episodes):
     for episode in episodes:
         records.extend(episode['zombies'])
         counts.update(episode['counts'])
-    completed = [r for r in records if r['kill_seconds'] is not None]
-    durations = [r['kill_seconds'] for r in completed]
-    damaged = [r for r in records if r['first_damage_tick'] is not None or r['initially_injured']]
-    incomplete = [r for r in damaged if r['death_tick'] is None]
-    divide = lambda n,d: n/d if d else None
+    completed_list = []
+    for r_item in records:
+        if r_item['kill_seconds'] is not None:
+            completed_list.append(r_item)
+    completed = completed_list
+    durations_list = []
+    for r_item2 in completed:
+        durations_list.append(r_item2['kill_seconds'])
+    durations = durations_list
+    damaged_list = []
+    for r_item3 in records:
+        if r_item3['first_damage_tick'] is not None or r_item3['initially_injured']:
+            damaged_list.append(r_item3)
+    damaged = damaged_list
+    incomplete_list = []
+    for r_item4 in damaged:
+        if r_item4['death_tick'] is None:
+            incomplete_list.append(r_item4)
+    incomplete = incomplete_list
+    def divide(n, d):
+        if d:
+            return n/d
+        else:
+            return None
     return dict(
         counts=dict(counts), tracked_zombies=len(records), damaged_zombies=len(damaged),
         completed_zombies=len(completed),
@@ -117,10 +140,16 @@ class FocusTracker:
                 previous_still_known = (uid == self.last_target or current.get(self.last_target,0)>0)
                 if (self.last_target is not None and previous_still_known
                         and sum(hp>0 for hp in self.previous.values()) >= 2):
-                    transition = 'same_target' if uid == self.last_target else 'switch_before_kill'
+                    if uid == self.last_target:
+                        transition = 'same_target'
+                    else:
+                        transition = 'switch_before_kill'
                     self.counts['focus_opportunities'] += 1
                     self.counts['same_target_events' if uid==self.last_target else 'switches_before_kill'] += 1
-                self.last_target = uid if current[uid]>0 else None
+                if current[uid] > 0:
+                    self.last_target = uid
+                else:
+                    self.last_target = None
         wounded = sum(0 < hp < 20-1e-5 for hp in current.values())
         live = sum(hp>0 for hp in current.values())
         kills = int(full.killed_statistics['zombie'])
@@ -141,7 +170,10 @@ class FocusTracker:
                     record['outcome'] = 'episode_end'
                 start = record['first_damage_tick']
                 if start is not None:
-                    endpoint = record['death_tick'] if record['death_tick'] is not None else record['last_seen_tick']
+                    if record['death_tick'] is not None:
+                        endpoint = record['death_tick']
+                    else:
+                        endpoint = record['last_seen_tick']
                     record['observed_seconds'] = (endpoint-start)/20
             self.finished = True
         return dict(counts=dict(self.counts), zombies=list(self.records.values()), events=self.events)

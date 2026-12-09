@@ -43,7 +43,11 @@ def import_checkpoint(path, *, restore_optimizer=True):
                'action_net.': 'action_head.', 'value_net.': 'value_head.'}
     converted = {}
     for key, tensor in weights.items():
-        candidates = [dst+key[len(src):] for src, dst in mapping.items() if key.startswith(src)]
+        candidates_list = []
+        for (src_item, dst_item) in mapping.items():
+            if key.startswith(src_item):
+                candidates_list.append(dst_item + key[len(src_item):])
+        candidates = candidates_list
         if len(candidates) != 1:
             raise ValueError(f"Unexpected SB3 parameter: {key}")
         converted[candidates[0]] = tensor

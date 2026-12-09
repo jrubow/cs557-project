@@ -41,7 +41,13 @@ def main():
                     full = env._raw.latest['full']
                     target_pitch = math.degrees(math.atan2(env.state.y+1.62-66, 2))
                     error = target_pitch-env.state.pitch
-                    action[3] = 2 if error > 5 else 0 if error < -5 else 1
+                    if error > 5:
+                        action[3] = 2
+                    else:
+                        if error < -5:
+                            action[3] = 0
+                        else:
+                            action[3] = 1
                     action[-1] = int(not attacked and not full.is_on_ground and full.velocity_y < -0.01)
                 else:
                     action[-1] = int(tick == 0)

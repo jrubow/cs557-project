@@ -29,7 +29,10 @@ class EndlessCombatEnv(CombatEnv):
         self.batches_completed = 0
 
     def _initial_enemy_count(self):
-        return self.batch_size if self.mode == 'batch' else 1
+        if self.mode == 'batch':
+            return self.batch_size
+        else:
+            return 1
 
     def reset(self, *, seed=None, options=None):
         self.spawn_commands_issued = self.peak_alive = self._initial_enemy_count()

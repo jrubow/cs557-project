@@ -61,15 +61,26 @@ def episode_bins(rows, *, width=50_000, end_step=None, overflow='drop'):
     for end, episodes in sorted(grouped.items()):
         record = dict(end_step=end, episodes=len(episodes))
         for source, target in [('waves_completed', 'waves'), ('kills', 'kills')]:
-            values = [float(r[source]) for r in episodes if r.get(source, '') != '']
+            values_list = []
+            for r_item2 in episodes:
+                if r_item2.get(source, '') != '':
+                    values_list.append(float(r_item2[source]))
+            values = values_list
             # missing a number, dont quietly average only whichever episodes have it
-            record[target] = statistics.mean(values) if len(values) == len(episodes) else ''
+            if len(values) == len(episodes):
+                record[target] = statistics.mean(values)
+            else:
+                record[target] = ''
         result.append(record)
     return result
 
 
 def curve_statistics(rows, condition, metric, *, expected_seeds=None):
-    selected = [r for r in rows if r['condition'] == condition]
+    selected_list = []
+    for r_item in rows:
+        if r_item['condition'] == condition:
+            selected_list.append(r_item)
+    selected = selected_list
     origins = {r['implementation'] for r in selected if r.get('implementation')}
     if len(origins) > 1:
         raise ValueError('Plot implementations separately; do not pool their training seeds')
@@ -97,7 +108,10 @@ def plot_curve(axis, rows, condition, metric, *, color, expected_seeds=None,
     axis.plot(x, mean, color=color, linewidth=linewidth, linestyle=linestyle,
               label=condition if label is None else label)
     if shade:
-        kwargs = {} if shade_linewidth is None else {'linewidth': shade_linewidth}
+        if shade_linewidth is None:
+            kwargs = {}
+        else:
+            kwargs = {'linewidth': shade_linewidth}
         axis.fill_between(x, np.maximum(0, mean-sd), mean+sd, color=color, alpha=alpha, **kwargs)
     return x, mean, sd
 

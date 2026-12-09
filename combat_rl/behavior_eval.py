@@ -52,7 +52,10 @@ def evaluate(args):
     model_hash,meta_hash = sha256(model_path),sha256(model_path.with_suffix('.json'))
     if args.output.exists():
         raise ValueError('Use a new behavior output directory')
-    model = PPO.load(model_path,device='cpu') if args.policy=='ppo' else None
+    if args.policy == 'ppo':
+        model = PPO.load(model_path, device='cpu')
+    else:
+        model = None
     if model is not None:
         model.set_random_seed(first)
     args.output.mkdir(parents=True)

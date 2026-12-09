@@ -32,7 +32,13 @@ def source_hashes(root=None):
     root = Path(root or Path(__file__).resolve().parents[1])
     files = list((root/'combat_rl').glob('*.py')) + list((root/'configs').glob('*.json'))
     files += list((root/'scripts').glob('*.py'))
-    return {p.relative_to(root).as_posix(): sha256(p) for p in sorted(files) if p.is_file()}
+    result_dict = {}
+    for p_item in sorted(files):
+        if p_item.is_file():
+            entry_key = p_item.relative_to(root).as_posix()
+            entry_value = sha256(p_item)
+            result_dict[entry_key] = entry_value
+    return result_dict
 
 
 def runtime_metadata():
@@ -42,7 +48,12 @@ def runtime_metadata():
                                            stderr=subprocess.DEVNULL, text=True).strip()
     except (OSError, subprocess.CalledProcessError):
         revision = None
-    versions = {p: importlib.metadata.version(p) for p in ('torch', 'numpy', 'gymnasium', 'craftground')}
+    versions_dict = {}
+    for p_item2 in ('torch', 'numpy', 'gymnasium', 'craftground'):
+        entry_key2 = p_item2
+        entry_value2 = importlib.metadata.version(p_item2)
+        versions_dict[entry_key2] = entry_value2
+    versions = versions_dict
     return dict(python=sys.version, packages=versions, git_revision=revision, source_sha256=source_hashes(root))
 
 

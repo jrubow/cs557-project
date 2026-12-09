@@ -111,7 +111,10 @@ def main():
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("python_args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    python_args = args.python_args[1:] if args.python_args[:1] == ["--"] else args.python_args
+    if args.python_args[:1] == ['--']:
+        python_args = args.python_args[1:]
+    else:
+        python_args = args.python_args
     if os.name != "nt" or args.timeout <= 0 or not python_args:
         parser.error("Requires Windows, a positive timeout, and Python arguments after --")
     prefix = Path(sys.executable).parent
@@ -131,7 +134,10 @@ def main():
     command = [sys.executable, *python_args]
     record = supervise(command, env, args.log, args.timeout)
     print(json.dumps(record), flush=True)
-    return record['exit_code'] if not record['remaining_descendant_pids'] else 1
+    if not record['remaining_descendant_pids']:
+        return record['exit_code']
+    else:
+        return 1
 
 
 if __name__ == "__main__":

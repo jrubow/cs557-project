@@ -50,7 +50,10 @@ def compare(path):
     reference.train()
     native.update(dict(observations=x.numpy(),actions=a.numpy(),old_log_probs=old_log_probs.numpy(),
                        advantages=advantages.numpy(),returns=returns.numpy()))
-    differences=[float((a-b).abs().max()) for a,b in zip(native.model.parameters(),reference.policy.parameters())]
+    differences_list = []
+    for (a_item, b_item) in zip(native.model.parameters(), reference.policy.parameters()):
+        differences_list.append(float((a_item - b_item).abs().max()))
+    differences = differences_list
     update_error=max(differences)
     assert update_error<2e-6, update_error
     assert sha256(path)==before
@@ -66,7 +69,10 @@ def main():
     torch.set_num_threads(1)
     root=Path(__file__).resolve().parents[1]
     folder=root/'sample_runs/sb3_reference'
-    rows=[compare(folder/name/'final.zip') for name in ('C_1M_seed0','survival10_4M_seed0','batch_plus1M_seed0')]
+    rows_list = []
+    for name_item in ('C_1M_seed0', 'survival10_4M_seed0', 'batch_plus1M_seed0'):
+        rows_list.append(compare(folder / name_item / 'final.zip'))
+    rows = rows_list
     result=dict(status='passed',scope='Network conversion and one shared-minibatch optimizer update; no simulator or learning-performance claim',
                 implementation_source_sha256=source_hashes(),records=rows)
     write_json(args.output,result)

@@ -9,9 +9,14 @@ from combat_rl.env import ENTITY_RANGE,read_state
 
 
 def full(x=0,z=0,yaw=0,pitch=0,enemies=None,dealt=0,taken=0,health=20):
-    enemies = [(0,2.5)] if enemies is None else enemies
-    entities = [NS(unique_name=str(i),translation_key='entity.minecraft.zombie',
-                   x=ex,y=65,z=ez,health=20) for i,(ex,ez) in enumerate(enemies)]
+    if enemies is None:
+        enemies = [(0, 2.5)]
+    else:
+        enemies = enemies
+    entities_list = []
+    for (i_item, (ex_item, ez_item)) in enumerate(enemies):
+        entities_list.append(NS(unique_name=str(i_item), translation_key='entity.minecraft.zombie', x=ex_item, y=65, z=ez_item, health=20))
+    entities = entities_list
     return NS(x=x,y=65,z=z,yaw=yaw,pitch=pitch,health=health,is_dead=health<=0,
         misc_statistics={'damage_dealt':dealt,'damage_taken':taken},killed_statistics={'zombie':0},
         surrounding_entities={ENTITY_RANGE:NS(entities=entities)},sound_subtitles=[],
@@ -58,9 +63,15 @@ class BehaviorTests(unittest.TestCase):
         for motion,hurt,expected in [(True,False,1),(False,False,0),(True,True,0)]:
             tracker = self.tracker(full())
             for tick in range(1,21):
-                z = -.05*tick if motion else 0
+                if motion:
+                    z = -0.05 * tick
+                else:
+                    z = 0
                 # either both guys move at the same speed, or just the zombie walks away
-                enemy_z = 2.5+z if motion else 2.5+.04*tick
+                if motion:
+                    enemy_z = 2.5 + z
+                else:
+                    enemy_z = 2.5 + 0.04 * tick
                 tracker.observe(full(z=z,enemies=[(0,enemy_z)],dealt=70 if tick>=10 else 0,
                     taken=10 if hurt and tick==20 else 0),{'back':1,'attack':int(tick in (1,13))})
             summary = aggregate([tracker.finish()])

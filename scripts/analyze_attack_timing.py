@@ -30,8 +30,17 @@ def analyze_episode(rows, *, window=3, cooldown_ticks=12):
             raise ValueError('Expected consecutive ticks starting at one')
         last_tick = tick
         if row['attack']:
-            gap = None if previous is None else tick-previous
-            group = 'first_unknown' if gap is None else 'cooldown_spaced' if gap>=cooldown_ticks else 'early'
+            if previous is None:
+                gap = None
+            else:
+                gap = tick - previous
+            if gap is None:
+                group = 'first_unknown'
+            else:
+                if gap >= cooldown_ticks:
+                    group = 'cooldown_spaced'
+                else:
+                    group = 'early'
             requests.append(dict(tick=tick, interval_ticks=gap, group=group, damage=0., critical_cues=0,
                                  followup_complete=tick+window<=rows[-1]['tick']))
             previous = tick
@@ -47,8 +56,16 @@ def analyze_episode(rows, *, window=3, cooldown_ticks=12):
             unassigned_crits += crit
     groups = {}
     for name in ('cooldown_spaced','early','first_unknown'):
-        selected = [r for r in requests if r['group']==name]
-        complete = [r for r in selected if r['followup_complete']]
+        selected_list = []
+        for r_item in requests:
+            if r_item['group'] == name:
+                selected_list.append(r_item)
+        selected = selected_list
+        complete_list = []
+        for r_item2 in selected:
+            if r_item2['followup_complete']:
+                complete_list.append(r_item2)
+        complete = complete_list
         groups[name] = dict(requests=len(selected), complete_window_requests=len(complete),
                            damage_associated=sum(r['damage']>1e-8 for r in complete),
                            damage=sum(r['damage'] for r in complete),
@@ -89,7 +106,10 @@ def read_trace(path):
 def aggregate(episodes):
     result = dict(episodes=len(episodes))
     for group in ('cooldown_spaced','early','first_unknown'):
-        rows = [episode['groups'][group] for episode in episodes]
+        rows_list = []
+        for episode_item in episodes:
+            rows_list.append(episode_item['groups'][group])
+        rows = rows_list
         totals = {key:sum(r[key] for r in rows) for key in rows[0]}
         denom = totals['complete_window_requests']
         totals.update(damage_association_percent=100*totals['damage_associated']/denom if denom else None,
@@ -111,7 +131,10 @@ def main(output, traces=()):
     output.mkdir(parents=True,exist_ok=True)
     per_episode, per_attack, records, hashes=[],[],[],{}
     for name,path,reader in sources:
-        source=path.resolve().relative_to(ROOT).as_posix() if path.resolve().is_relative_to(ROOT) else str(path.resolve())
+        if path.resolve().is_relative_to(ROOT):
+            source = path.resolve().relative_to(ROOT).as_posix()
+        else:
+            source = str(path.resolve())
         hashes[source]=sha256(path)
         data=reader(path)
         variants={}
@@ -144,21 +167,33 @@ def main(output, traces=()):
     write_json(output/'summary.json',report)
     write_json(output/'episodes.json',per_episode)
     with gzip.open(output/'attacks.csv.gz','wt',newline='') as stream:
-        writer=csv.DictWriter(stream,list(per_attack[0]));writer.writeheader();writer.writerows(per_attack)
+        writer=csv.DictWriter(stream,list(per_attack[0]))
+        writer.writeheader()
+        writer.writerows(per_attack)
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    focus=[record['dataset'] for record in records]
-    labels=['42-kill video' if name=='showcase-42' else name for name in focus]
+    focus_list = []
+    for record_item in records:
+        focus_list.append(record_item['dataset'])
+    focus = focus_list
+    labels_list = []
+    for name_item in focus:
+        labels_list.append('42-kill video' if name_item == 'showcase-42' else name_item)
+    labels = labels_list
     fig,ax=plt.subplots(figsize=(8.5,3.6),layout='constrained')
     for shift,group,color,label in [(-.19,'cooldown_spaced','#315e9b','At least 12 ticks'),(.19,'early','#9a5634','Under 12 ticks')]:
         values=[next(r for r in records if r['dataset']==name)['primary'][group]['damage_association_percent'] or 0 for name in focus]
         bars=ax.bar([i+shift for i in range(len(focus))],values,.36,label=label,color=color)
         ax.bar_label(bars,fmt='%.1f%%',fontsize=8,padding=2)
     ax.set(xticks=range(len(labels)),xticklabels=labels,ylabel='Requests followed by damage (%)',ylim=(0,100))
-    ax.legend(frameon=False,loc='upper right');ax.spines[['top','right']].set_visible(False)
-    ax.grid(axis='y',alpha=.15);ax.set_axisbelow(True)
-    fig.savefig(output/'attack-timing.pdf');fig.savefig(output/'attack-timing.png',dpi=180);plt.close(fig)
+    ax.legend(frameon=False,loc='upper right')
+    ax.spines[['top','right']].set_visible(False)
+    ax.grid(axis='y',alpha=.15)
+    ax.set_axisbelow(True)
+    fig.savefig(output/'attack-timing.pdf')
+    fig.savefig(output/'attack-timing.png',dpi=180)
+    plt.close(fig)
     for record in records:
         if record['dataset'] in focus:
             print(record['dataset'],json.dumps(record['primary']))

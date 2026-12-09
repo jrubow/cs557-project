@@ -18,7 +18,10 @@ METRICS = ["waves_completed", "success", "kills", "damage_dealt", "damage_taken"
 
 def scenario_start(config, split, episodes, override=None):
     """keep practice seeds below the held-out cutoff even when somebody changes the settings"""
-    first = config["evaluation"][split + "_seed"] if override is None else override
+    if override is None:
+        first = config['evaluation'][split + '_seed']
+    else:
+        first = override
     lower = config["evaluation"][split + "_seed"]
     if episodes < 1 or first < lower:
         raise ValueError("Scenario range starts before the configured split or is empty")

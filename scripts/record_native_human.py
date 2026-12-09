@@ -29,18 +29,24 @@ def main():
     save('datapack-hashes.json',{p.relative_to(args.world).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in (args.world/'datapacks').rglob('*') if p.is_file()})
     options=args.game_log.parent.parent/'options.txt'
-    if options.exists():shutil.copyfile(options,args.output/'minecraft-options.txt')
+    if options.exists():
+        shutil.copyfile(options,args.output/'minecraft-options.txt')
     raw=args.output/'full-recording.mkv'
     progress=args.output/'capture-progress.txt'
     command=[str(args.ffmpeg),'-hide_banner','-loglevel','warning','-n','-f','gdigrab','-framerate','30',
              '-draw_mouse','0','-i','title='+args.window_title,'-vf','scale=1920:-2','-c:v','libx264',
              '-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-progress',str(progress),'-stats_period','1',str(raw)]
-    started=time.monotonic(); started_utc=datetime.now(timezone.utc).isoformat()
+    started=time.monotonic()
+    started_utc=datetime.now(timezone.utc).isoformat()
     state=dict(status='starting',recording_started_utc=started_utc,attempt_started=False,
                attempt_complete=False,window_title=args.window_title,video_only=True,wall_timeout=None)
     save('recording-status.json',state)
     offset=args.game_log.stat().st_size
-    buffered=''; result=None; finish_at=None; ready=False; recording_code=None
+    buffered=''
+    result=None
+    finish_at=None
+    ready=False
+    recording_code=None
     with (args.output/'capture.log').open('x',encoding='utf-8') as log:
         process=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=log,stderr=subprocess.STDOUT,
                                  creationflags=subprocess.CREATE_NO_WINDOW)
@@ -52,17 +58,23 @@ def main():
                 if not ready and progress.exists():
                     frames=re.findall(r'^frame=(\d+)',progress.read_text(errors='replace'),re.M)
                     if frames and int(frames[-1])>=5:
-                        ready=True;state.update(status='recording_ready',frames_confirmed=int(frames[-1]))
+                        ready=True
+                        state.update(status='recording_ready',frames_confirmed=int(frames[-1]))
                         save('recording-status.json',state)
                         print('Recording ready. Start gate may now be armed.',flush=True)
                 with args.game_log.open('rb') as source:
-                    source.seek(offset);chunk=source.read();offset=source.tell()
+                    source.seek(offset)
+                    chunk=source.read()
+                    offset=source.tell()
                 if chunk:
                     buffered+=chunk.decode('utf-8',errors='replace')
-                    lines=buffered.split('\n');buffered=lines.pop()
+                    lines=buffered.split('\n')
+                    buffered=lines.pop()
                     for line in lines:
-                        if '[CHAT] CS557_' not in line:continue
-                        with (args.output/'attempt-events.log').open('a',encoding='utf-8') as events:events.write(line+'\n')
+                        if '[CHAT] CS557_' not in line:
+                            continue
+                        with (args.output/'attempt-events.log').open('a',encoding='utf-8') as events:
+                            events.write(line+'\n')
                         if 'CS557_START:' in line:
                             state.update(status='recording_attempt',attempt_started=True,
                                          start_observed_utc=datetime.now(timezone.utc).isoformat(),
@@ -79,18 +91,25 @@ def main():
                             save('result.json',result)
                             state.update(attempt_complete=True,status='recording_postroll',
                                          approximate_end_video_seconds=now-started)
-                            save('recording-status.json',state);finish_at=now+8
+                            save('recording-status.json',state)
+                            finish_at=now+8
                 if (args.output/'STOP_RECORDING').exists() or (finish_at is not None and now>=finish_at):
-                    process.stdin.write(b'q\n');process.stdin.flush();break
+                    process.stdin.write(b'q\n')
+                    process.stdin.flush()
+                    break
                 if not ready and now-started>30:
                     raise RuntimeError('Recorder did not produce frames; do not arm the attempt')
                 time.sleep(.25)
             recording_code=process.wait(timeout=60)
-            if recording_code!=0:raise RuntimeError(f'Video capture exited {recording_code}')
+            if recording_code!=0:
+                raise RuntimeError(f'Video capture exited {recording_code}')
         except BaseException as error:
-            state.update(status='recording_error',error=repr(error));save('recording-status.json',state)
+            state.update(status='recording_error',error=repr(error))
+            save('recording-status.json',state)
             if process.poll() is None:
-                process.stdin.write(b'q\n');process.stdin.flush();process.wait(timeout=60)
+                process.stdin.write(b'q\n')
+                process.stdin.flush()
+                process.wait(timeout=60)
             raise
     mp4=args.output/'full-recording.mp4'
     subprocess.run([str(args.ffmpeg),'-hide_banner','-loglevel','error','-n','-i',str(raw),'-c','copy',
@@ -102,4 +121,5 @@ def main():
     print(json.dumps(state),flush=True)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()

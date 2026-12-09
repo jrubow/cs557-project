@@ -14,7 +14,8 @@ from combat_rl.env import arena_commands
 def build_pack(destination, config, seed=52002, *, qa=False, batches=200):
     destination.mkdir(parents=True, exist_ok=False)
     def json_file(rel, value):
-        path=destination/rel; path.parent.mkdir(parents=True,exist_ok=True)
+        path=destination/rel
+        path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(json.dumps(value,indent=2)+'\n',encoding='utf-8')
     def function(name, commands):
         path=destination/'data/cs557/function'/f'{name}.mcfunction'
@@ -26,7 +27,10 @@ def build_pack(destination, config, seed=52002, *, qa=False, batches=200):
     env=EndlessCombatEnv(copy.deepcopy(config),mode='batch',batch_size=3,max_seconds=300)
     env.np_random=np.random.default_rng(seed)
     yaw=float(env.np_random.uniform(-180,180))
-    spawn_commands=[env._spawn_commands(3) for _ in range(batches)]
+    spawn_commands_list = []
+    for item_item in range(batches):
+        spawn_commands_list.append(env._spawn_commands(3))
+    spawn_commands = spawn_commands_list
     player='@a[limit=1]'
     function('load',[
         'scoreboard objectives add cs_state dummy',
@@ -91,7 +95,8 @@ def build_pack(destination, config, seed=52002, *, qa=False, batches=200):
         *[f'execute if score #next cs_state matches {i} run function cs557:spawn/{i:03}' for i in range(batches)],
         'scoreboard players add #next cs_state 1',
     ])
-    for i,commands in enumerate(spawn_commands):function(f'spawn/{i:03}',commands)
+    for i,commands in enumerate(spawn_commands):
+        function(f'spawn/{i:03}',commands)
     function('clear_batch',[
         'scoreboard players add #batches cs_state 1',
         'scoreboard players add #threshold cs_state 3',
@@ -155,12 +160,16 @@ def main():
     pack=args.output/'datapacks/cs557_human'
     plan=build_pack(pack,demo['model_config'],demo['scenario_seed'],qa=args.qa)
     level=nbtlib.load(args.template)
-    data=level['Data']; data.pop('Player',None)
+    data=level['Data']
+    data.pop('Player',None)
     data['LevelName']=nbtlib.String('CS557 Arena QA' if args.qa else 'CS557 ONE SHOT - Endless Human')
     data['allowCommands']=nbtlib.Byte(1)
-    data['SpawnX']=nbtlib.Int(0);data['SpawnY']=nbtlib.Int(65);data['SpawnZ']=nbtlib.Int(0)
+    data['SpawnX']=nbtlib.Int(0)
+    data['SpawnY']=nbtlib.Int(65)
+    data['SpawnZ']=nbtlib.Int(0)
     data['SpawnAngle']=nbtlib.Float(plan['initial_yaw'])
-    data['DayTime']=nbtlib.Long(18000);data['Time']=nbtlib.Long(0)
+    data['DayTime']=nbtlib.Long(18000)
+    data['Time']=nbtlib.Long(0)
     data['GameRules']['spawnRadius']=nbtlib.String('0')
     data['DataPacks']['Enabled']=nbtlib.List[nbtlib.String](['vanilla','file/cs557_human'])
     data['LastPlayed']=nbtlib.Long(0)
@@ -175,4 +184,5 @@ def main():
     print(args.output)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()

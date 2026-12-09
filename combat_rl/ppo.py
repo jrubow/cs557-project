@@ -51,7 +51,11 @@ class PPOSettings:
         t = config['training']
         if t['n_envs'] != 1:
             raise ValueError("This implementation collects from one environment")
-        return cls(**{key: t[key] for key in cls.__dataclass_fields__ if key in t})
+        settings = {}
+        for key in cls.__dataclass_fields__:
+            if key in t:
+                settings[key] = t[key]
+        return cls(**settings)
 
 
 class ActorCritic(nn.Module):
@@ -60,20 +64,33 @@ class ActorCritic(nn.Module):
         super().__init__()
         self.spec = dict(obs_size=int(obs_size), action_sizes=list(map(int, action_sizes)),
                          hidden_sizes=list(map(int, hidden_sizes)))
-        obs_size, action_sizes, hidden_sizes = [self.spec[k] for k in ('obs_size', 'action_sizes', 'hidden_sizes')]
+        obs_size = self.spec['obs_size']
+        action_sizes = self.spec['action_sizes']
+        hidden_sizes = self.spec['hidden_sizes']
         if obs_size < 1 or not action_sizes or min(action_sizes) < 1 or not hidden_sizes:
             raise ValueError("Invalid network dimensions")
 
-        def mlp():
-            layers, width = [], obs_size
-            for size in hidden_sizes:
-                if size < 1:
-                    raise ValueError("Hidden sizes must be positive")
-                layers.extend([nn.Linear(width, size), nn.Tanh()])
-                width = size
-            return nn.Sequential(*layers)
+        actor_layers = []
+        width = obs_size
+        for size in hidden_sizes:
+            if size < 1:
+                raise ValueError("Hidden sizes must be positive")
+            actor_layers.append(nn.Linear(width, size))
+            actor_layers.append(nn.Tanh())
+            width = size
+        actor = nn.Sequential(*actor_layers)
 
-        self.actor, self.critic = mlp(), mlp()
+        critic_layers = []
+        width = obs_size
+        for size in hidden_sizes:
+            if size < 1:
+                raise ValueError("Hidden sizes must be positive")
+            critic_layers.append(nn.Linear(width, size))
+            critic_layers.append(nn.Tanh())
+            width = size
+        critic = nn.Sequential(*critic_layers)
+        self.actor = actor
+        self.critic = critic
         self.action_head = nn.Linear(hidden_sizes[-1], sum(action_sizes))
         self.value_head = nn.Linear(hidden_sizes[-1], 1)
         for module in (self.actor, self.critic):
@@ -87,22 +104,40 @@ class ActorCritic(nn.Module):
 
     def distributions(self, observation):
         logits = self.action_head(self.actor(observation))
-        return [Categorical(logits=part) for part in logits.split(self.spec['action_sizes'], dim=-1)]
+        result_list = []
+        for part_item in logits.split(self.spec['action_sizes'], dim=-1):
+            result_list.append(Categorical(logits=part_item))
+        return result_list
 
     def value(self, observation):
         return self.value_head(self.critic(observation)).squeeze(-1)
 
     def act(self, observation, deterministic=False):
         distributions = self.distributions(observation)
-        actions = torch.stack([d.logits.argmax(-1) if deterministic else d.sample()
-                               for d in distributions], dim=-1)
-        log_prob = torch.stack([d.log_prob(actions[..., i]) for i, d in enumerate(distributions)], -1).sum(-1)
+        action_list = []
+        for distribution in distributions:
+            if deterministic:
+                action = distribution.logits.argmax(-1)
+            else:
+                action = distribution.sample()
+            action_list.append(action)
+        actions = torch.stack(action_list, dim=-1)
+        log_probs = []
+        for i, distribution in enumerate(distributions):
+            log_probs.append(distribution.log_prob(actions[..., i]))
+        log_prob = torch.stack(log_probs, -1).sum(-1)
         return actions, self.value(observation), log_prob
 
     def evaluate_actions(self, observation, actions):
         distributions = self.distributions(observation)
-        log_prob = torch.stack([d.log_prob(actions[..., i]) for i, d in enumerate(distributions)], -1).sum(-1)
-        entropy = torch.stack([d.entropy() for d in distributions], -1).sum(-1)
+        log_probs = []
+        for i, distribution in enumerate(distributions):
+            log_probs.append(distribution.log_prob(actions[..., i]))
+        log_prob = torch.stack(log_probs, -1).sum(-1)
+        entropies = []
+        for distribution in distributions:
+            entropies.append(distribution.entropy())
+        entropy = torch.stack(entropies, -1).sum(-1)
         return self.value(observation), log_prob, entropy
 
 
@@ -113,8 +148,16 @@ def advantages_and_returns(rewards, values, next_values, terminated, truncated, 
     use a next-state value guess at rollout ends too, a real terminal state gets zero
     dont carry the advantage from one episode into the next one
     """
-    rewards, values, next_values = [np.asarray(x, dtype=np.float32) for x in (rewards, values, next_values)]
-    terminated, truncated = [np.asarray(x, dtype=bool) for x in (terminated, truncated)]
+    reward_array = np.asarray(rewards, dtype=np.float32)
+    value_array = np.asarray(values, dtype=np.float32)
+    next_value_array = np.asarray(next_values, dtype=np.float32)
+    rewards = reward_array
+    values = value_array
+    next_values = next_value_array
+    terminated_array = np.asarray(terminated, dtype=bool)
+    truncated_array = np.asarray(truncated, dtype=bool)
+    terminated = terminated_array
+    truncated = truncated_array
     if not rewards.ndim == 1 or any(x.shape != rewards.shape for x in (values, next_values, terminated, truncated)):
         raise ValueError("Expected matching one-dimensional transition arrays")
     if not all(np.isfinite(x).all() for x in (rewards, values, next_values)):
@@ -122,7 +165,10 @@ def advantages_and_returns(rewards, values, next_values, terminated, truncated, 
     advantages = np.zeros_like(rewards)
     tail = 0.0
     for t in range(len(rewards)-1, -1, -1):
-        bootstrap = 0.0 if terminated[t] else float(next_values[t])
+        if terminated[t]:
+            bootstrap = 0.0
+        else:
+            bootstrap = float(next_values[t])
         delta = float(rewards[t]) + gamma * bootstrap - float(values[t])
         tail = delta + gamma * gae_lambda * (not (terminated[t] or truncated[t])) * tail
         advantages[t] = tail
@@ -168,13 +214,25 @@ class NativePPO:
     def predict(self, observation, deterministic=True):
         x = self.tensor(observation)
         single = x.ndim == 1
-        action, _, _ = self.model.act(x.unsqueeze(0) if single else x, deterministic)
-        return action.cpu().numpy()[0] if single else action.cpu().numpy()
+        if single:
+            model_input = x.unsqueeze(0)
+        else:
+            model_input = x
+        action, _, _ = self.model.act(model_input, deterministic)
+        if single:
+            return action.cpu().numpy()[0]
+        else:
+            return action.cpu().numpy()
 
     def update(self, rollout):
         self.model.train()
-        tensors = {key: self.tensor(rollout[key], torch.long if key == 'actions' else torch.float32)
-                   for key in ('observations', 'actions', 'old_log_probs', 'advantages', 'returns')}
+        tensors = {}
+        for key in ('observations', 'actions', 'old_log_probs', 'advantages', 'returns'):
+            if key == 'actions':
+                dtype = torch.long
+            else:
+                dtype = torch.float32
+            tensors[key] = self.tensor(rollout[key], dtype)
         count = len(tensors['observations'])
         if count != self.settings.n_steps:
             raise ValueError("Update requires a complete rollout")
@@ -183,7 +241,10 @@ class NativePPO:
             order = self.rng.permutation(count)
             for start in range(0, count, self.settings.batch_size):
                 indices = self.tensor(order[start:start+self.settings.batch_size], torch.long)
-                loss, metrics = ppo_loss(self.model, **{k: v[indices] for k, v in tensors.items()}, settings=self.settings)
+                minibatch = {}
+                for key, value in tensors.items():
+                    minibatch[key] = value[indices]
+                loss, metrics = ppo_loss(self.model, **minibatch, settings=self.settings)
                 if not torch.isfinite(loss):
                     raise FloatingPointError("Nonfinite PPO loss")
                 self.optimizer.zero_grad(set_to_none=True)
@@ -194,7 +255,13 @@ class NativePPO:
                 rows.append(dict(metrics, loss=float(loss.detach()), grad_norm=float(norm)))
         self.updates += 1
         self.native_steps += count
-        return {key: float(np.mean([row[key] for row in rows])) for key in rows[0]}
+        average_metrics = {}
+        for key in rows[0]:
+            values = []
+            for row in rows:
+                values.append(row[key])
+            average_metrics[key] = float(np.mean(values))
+        return average_metrics
 
     def save(self, path, metadata):
         path = Path(path)
@@ -222,7 +289,12 @@ class NativePPO:
         agent = cls(ActorCritic(**saved['model_spec']), PPOSettings(**saved['settings']))
         agent.model.load_state_dict(saved['model'], strict=True)
         agent.optimizer.load_state_dict(saved['optimizer'])
-        agent.total_steps, agent.native_steps, agent.updates = [int(saved[k]) for k in ('total_steps', 'native_steps', 'updates')]
+        total_steps = int(saved['total_steps'])
+        native_steps = int(saved['native_steps'])
+        updates = int(saved['updates'])
+        agent.total_steps = total_steps
+        agent.native_steps = native_steps
+        agent.updates = updates
         agent.rng.bit_generator.state = saved['numpy_rng']
         if restore_rng:
             torch.set_rng_state(saved['torch_rng'])
@@ -240,8 +312,10 @@ class RolloutCollector:
     def collect(self):
         agent, env = self.agent, self.env
         agent.model.eval()
-        rows = {key: [] for key in ('observations', 'next_observations', 'actions', 'old_log_probs',
-                                    'values', 'rewards', 'terminated', 'truncated')}
+        rows = {}
+        for key in ('observations', 'next_observations', 'actions', 'old_log_probs',
+                    'values', 'rewards', 'terminated', 'truncated'):
+            rows[key] = []
         for index in range(agent.settings.n_steps):
             observation = np.asarray(self.observation, dtype=np.float32)
             if not np.isfinite(observation).all():
@@ -268,7 +342,9 @@ class RolloutCollector:
             self.observation = next_observation
             if self.progress_callback and index % 128 == 0:
                 self.progress_callback()
-        batch = {key: np.asarray(value) for key, value in rows.items()}
+        batch = {}
+        for key, value in rows.items():
+            batch[key] = np.asarray(value)
         with torch.no_grad():
             next_values = agent.model.value(agent.tensor(batch.pop('next_observations'))).cpu().numpy()
         batch['advantages'], batch['returns'] = advantages_and_returns(

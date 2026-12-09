@@ -51,7 +51,10 @@ def main():
     else:
         config = load_config(args.config)
         torch.set_num_threads(config['training']['torch_threads'])
-        seed = args.seed if args.seed is not None else 0
+        if args.seed is not None:
+            seed = args.seed
+        else:
+            seed = 0
         torch.manual_seed(seed)
         np.random.seed(seed)
         settings = PPOSettings.from_config(config)

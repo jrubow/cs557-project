@@ -31,7 +31,13 @@ def choose_action(observation, step, config):
     pitch_error = pitch - frame[5] * 90
     action[3] = int(np.argmin(np.abs(np.asarray(PITCH_DEGREES) - pitch_error)))
     if abs(bearing) < 60:
-        action[0] = 1 if distance > 2.2 else (2 if distance < 1.5 else 0)
+        if distance > 2.2:
+            action[0] = 1
+        else:
+            if distance < 1.5:
+                action[0] = 2
+            else:
+                action[0] = 0
     repeat = config["environment"]["action_repeat"]
     cooldown = max(1, math.ceil(13 / repeat))
     action[6] = int(distance < 3 and abs(bearing) < 20 and step % cooldown == 0)

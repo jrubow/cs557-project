@@ -40,9 +40,11 @@ def read_state(observation):
         raise RuntimeError("CraftGround did not supply the requested damage statistics")
     if "zombie" not in full.killed_statistics or ENTITY_RANGE not in full.surrounding_entities:
         raise RuntimeError("CraftGround did not supply zombie statistics/entity observations")
-    entities = [Entity(e.unique_name, e.x, e.y, e.z, e.health)
-                for e in full.surrounding_entities[ENTITY_RANGE].entities
-                if e.translation_key == "entity.minecraft.zombie" and e.health > 0]
+    entities_list = []
+    for e_item in full.surrounding_entities[ENTITY_RANGE].entities:
+        if e_item.translation_key == 'entity.minecraft.zombie' and e_item.health > 0:
+            entities_list.append(Entity(e_item.unique_name, e_item.x, e_item.y, e_item.z, e_item.health))
+    entities = entities_list
     return State(x=full.x, y=full.y, z=full.z, yaw=full.yaw, pitch=full.pitch,
                  health=full.health, is_dead=full.is_dead, entities=entities,
                  damage_dealt=full.misc_statistics["damage_dealt"] / 10.0,
@@ -127,11 +129,14 @@ class CombatEnv(gym.Env):
                     break
             else:
                 raise RuntimeError("Could not sample separated enemy spawns")
-        commands = [f'summon minecraft:zombie {x+e["arena_center_x"]:.3f} 65.0 '
-                f'{z+e["arena_center_z"]:.3f} '
-                '{IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,'
-                'HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:["cs557_enemy"]}'
-                for x, z in positions]
+        commands_list = []
+        for (x_item, z_item) in positions:
+            command = f'summon minecraft:zombie {x_item+e["arena_center_x"]:.3f} 65.0 '
+            command += f'{z_item+e["arena_center_z"]:.3f} '
+            command += '{IsBaby:0b,PersistenceRequired:1b,CanPickUpLoot:0b,'
+            command += 'HandItems:[{},{}],ArmorItems:[{},{},{},{}],Tags:["cs557_enemy"]}'
+            commands_list.append(command)
+        commands = commands_list
         if encounter is not None and encounter[3] < 180:
             x, z = positions[0]
             yaw = math.degrees(math.atan2(-x, z)) + self.np_random.uniform(-encounter[3], encounter[3])
@@ -181,7 +186,10 @@ class CombatEnv(gym.Env):
             observation, *_ = self._raw.step(noop)
             setup = read_state(observation)
             counters = (setup.kills, setup.damage_dealt, setup.damage_taken)
-            stable_ticks = stable_ticks + 1 if counters == previous_counters else 0
+            if counters == previous_counters:
+                stable_ticks = stable_ticks + 1
+            else:
+                stable_ticks = 0
             previous_counters = counters
             if stable_ticks >= 5 and not setup.entities and setup.health >= 19.99 and not setup.is_dead:
                 break
@@ -264,7 +272,10 @@ class CombatEnv(gym.Env):
                     terminal_reason=self.terminal_reason)
 
     def render(self):
-        return self._raw.render() if self._raw is not None else None
+        if self._raw is not None:
+            return self._raw.render()
+        else:
+            return None
 
     def close(self):
         if self._raw is not None:

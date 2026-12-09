@@ -123,13 +123,23 @@ def run_checks(config, seed, port, max_decisions):
             f"tp @e[type=minecraft:zombie,limit=1] {float(x)} 65.0 {z + 2.2}",
         ])
         observation, *_ = step(NO_OP_ACTION)
-        previous_enemy_health = {e.uuid: e.health for e in env.state.entities}
+        previous_enemy_health_dict = {}
+        for e_item in env.state.entities:
+            entry_key = e_item.uuid
+            entry_value = e_item.health
+            previous_enemy_health_dict[entry_key] = entry_value
+        previous_enemy_health = previous_enemy_health_dict
         saw_enemy_health_drop = False
         local_step = 0
         while decisions < max_decisions:
             action = choose_action(observation, local_step, config)
             observation, _, _, _, info = step(action)
-            current_health = {e.uuid: e.health for e in env.state.entities}
+            current_health_dict = {}
+            for e_item2 in env.state.entities:
+                entry_key2 = e_item2.uuid
+                entry_value2 = e_item2.health
+                current_health_dict[entry_key2] = entry_value2
+            current_health = current_health_dict
             if (enemy_uuid in current_health and enemy_uuid in previous_enemy_health
                     and current_health[enemy_uuid] < previous_enemy_health[enemy_uuid]):
                 saw_enemy_health_drop = True

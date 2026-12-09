@@ -13,7 +13,12 @@ class CombatTelemetry:
     """
     def begin(self, full):
         self.tick = 0
-        self.births = {s.translate_key: -int(s.age) for s in full.sound_subtitles}
+        new_values_dict = {}
+        for s_item in full.sound_subtitles:
+            entry_key = s_item.translate_key
+            entry_value = -int(s_item.age)
+            new_values_dict[entry_key] = entry_value
+        self.births = new_values_dict
         self.damage = float(full.misc_statistics['damage_dealt'])/10
         self.counts = dict(critical_sound_events=0, attack_pulses=0, damage_events=0,
                            jump_ticks=0, airborne_ticks=0, descending_attack_pulses=0)
@@ -33,7 +38,10 @@ class CombatTelemetry:
             key = sound.translate_key
             birth = self.tick-int(sound.age)
             previous = self.births.get(key)
-            self.births[key] = max(birth, previous) if previous is not None else birth
+            if previous is not None:
+                self.births[key] = max(birth, previous)
+            else:
+                self.births[key] = birth
             # a brand new sound might already have age 1 when we get to look at it
             if birth < 0 or (previous is not None and birth <= previous):
                 continue

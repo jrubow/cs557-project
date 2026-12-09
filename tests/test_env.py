@@ -12,8 +12,10 @@ from combat_rl.task import NO_OP_ACTION
 
 
 def observation(count=0, kills=10, dealt=100, taken=80, health=20):
-    entities = [SimpleNamespace(unique_name=str(i), translation_key="entity.minecraft.zombie",
-                                x=float(i + 5), y=65, z=0, health=20) for i in range(count)]
+    entities_list = []
+    for i_item in range(count):
+        entities_list.append(SimpleNamespace(unique_name=str(i_item), translation_key='entity.minecraft.zombie', x=float(i_item + 5), y=65, z=0, health=20))
+    entities = entities_list
     return {"full": SimpleNamespace(x=0, y=65, z=0, yaw=0, pitch=0, health=health,
                                    is_dead=health <= 0,
                                    misc_statistics={"damage_dealt": dealt, "damage_taken": taken},
@@ -83,7 +85,11 @@ class EnvironmentTests(unittest.TestCase):
         env, backend = self.make_env()
         obs, _ = env.reset(seed=42)
         self.assertTrue(env.observation_space.contains(obs))
-        first_spawn = [c for c in backend.commands if c.startswith("summon")]
+        first_spawn_list = []
+        for c_item in backend.commands:
+            if c_item.startswith('summon'):
+                first_spawn_list.append(c_item)
+        first_spawn = first_spawn_list
         env.reset(seed=42)
         self.assertEqual(first_spawn, [c for c in backend.commands if c.startswith("summon")][-1:])
         backend.script = [observation(kills=11, dealt=300, taken=110, health=17),

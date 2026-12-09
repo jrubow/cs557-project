@@ -84,7 +84,10 @@ def main():
     saved_config = metadata['config']
     config = copy.deepcopy(saved_config)
     config['environment'].update(image_width=args.width, image_height=args.height)
-    seed = args.scenario_seed if args.scenario_seed is not None else config['evaluation']['validation_seed']
+    if args.scenario_seed is not None:
+        seed = args.scenario_seed
+    else:
+        seed = config['evaluation']['validation_seed']
     if not config['evaluation']['validation_seed'] <= seed < config['evaluation']['test_seed']:
         parser.error('Choose a validation seed; held-out test scenarios are not for inspection')
     condition = metadata['condition']
@@ -130,12 +133,18 @@ def main():
         observation, info = env.reset(seed=seed)
         baseline = env.state
         from combat_rl.telemetry import CombatTelemetry
-        tracker = CombatTelemetry() if args.track_crits else None
+        if args.track_crits:
+            tracker = CombatTelemetry()
+        else:
+            tracker = None
         if tracker is not None:
             tracker.begin(env._raw.latest['full'])
         from combat_rl.behavior import BehaviorTracker, aggregate as behavior_aggregate
         behavior_rows = []
-        behavior = BehaviorTracker(config,condition,behavior_rows.append) if args.track_behavior else None
+        if args.track_behavior:
+            behavior = BehaviorTracker(config, condition, behavior_rows.append)
+        else:
+            behavior = None
         if behavior is not None:
             behavior.begin(env._raw.latest['full'])
 
@@ -173,17 +182,19 @@ def main():
             canvas = Image.new('RGB',canvas_size,(16,20,29))
             canvas.paste(Image.fromarray(rgb),(0,32))
             draw = ImageDraw.Draw(canvas)
-            title = (f'ENDLESS DEMO | spawn every {args.spawn_seconds:g}s | scenario {seed}'
-                     if args.mode == 'endless' else
-                     f'PPO {condition} | seed {metadata["seed"]} | validation {seed} | 1x game time')
+            if args.mode == 'endless':
+                title = f'ENDLESS DEMO | spawn every {args.spawn_seconds:g}s | scenario {seed}'
+            else:
+                title = f"PPO {condition} | seed {metadata['seed']} | validation {seed} | 1x game time"
             if args.mode == 'batch':
                 title = f'BATCH SURVIVAL | k={args.batch_size} | scenario {seed} | 1x game time'
             draw.text((12,7),title,
                       font=title_font,fill='white')
             y = args.height + 40
-            metrics_label = (f'{tick/fps:6.2f}s | HP {state.health:.1f}/20 | Kills {kills} | Alive {len(state.entities)}'
-                             if args.mode in ('endless', 'batch') else
-                             f'{tick/fps:6.2f}s | Wave {env.wave}/5 | HP {state.health:.1f}/20 | Kills {kills}')
+            if args.mode in ('endless', 'batch'):
+                metrics_label = f'{tick / fps:6.2f}s | HP {state.health:.1f}/20 | Kills {kills} | Alive {len(state.entities)}'
+            else:
+                metrics_label = f'{tick / fps:6.2f}s | Wave {env.wave}/5 | HP {state.health:.1f}/20 | Kills {kills}'
             draw.text((12,y),metrics_label,
                       font=title_font,fill=(138,225,176))
             line1,line2 = action_label(active_action)
@@ -191,19 +202,28 @@ def main():
             draw.text((12,y+49),line2+' | Actions requested; attack is pulsed',
                       font=font,fill=(195,203,219))
             if tracker is not None:
-                suffix = f' | Batches cleared {row["batches_completed"]}' if args.mode == 'batch' else ''
+                if args.mode == 'batch':
+                    suffix = f" | Batches cleared {row['batches_completed']}"
+                else:
+                    suffix = ''
                 draw.text((12,y+73),f'Critical sound cues {tracker.counts["critical_sound_events"]}'+suffix,
                           font=font,fill=(255,210,110))
             if behavior is not None:
                 retreat_hits = sum(w['group']=='retreat' and not w['partial'] and w['damage_dealt']>0
                                    and w['damage_taken']==0 for w in behavior.windows)
                 turns = behavior.counts['yaw_turns']
-                corrected = f'{100*behavior.counts["yaw_improving_turns"]/turns:.0f}%' if turns else 'n/a'
+                if turns:
+                    corrected = f"{100 * behavior.counts['yaw_improving_turns'] / turns:.0f}%"
+                else:
+                    corrected = 'n/a'
                 draw.text((12,y+97),f'Aim turns improved {corrected} | Unanswered retreat windows {retreat_hits}',
                           font=font,fill=(171,204,255))
             writers[1].send(np.asarray(canvas))
             last_canvas = canvas
-            previous = frame_rows[-2] if len(frame_rows)>1 else row
+            if len(frame_rows) > 1:
+                previous = frame_rows[-2]
+            else:
+                previous = row
             event = initial or kills>previous['kills'] or env.wave!=previous['wave'] or state.is_dead
             if event:
                 path = args.output_dir/f'frame_{frame_count:05d}.png'
@@ -233,9 +253,10 @@ def main():
                 raise RuntimeError(f'Recorded {key} differs from episode metrics')
         draw = ImageDraw.Draw(last_canvas)
         draw.rectangle((0,0,args.width,32),fill=(86,31,38))
-        end_label = (f'ENDLESS: {info["terminal_reason"]} | {info["kills"]} kills'
-                     if args.mode in ('endless', 'batch') else
-                     f'END: {info["terminal_reason"]} | {info["waves_completed"]} waves | {info["kills"]} kills')
+        if args.mode in ('endless', 'batch'):
+            end_label = f"ENDLESS: {info['terminal_reason']} | {info['kills']} kills"
+        else:
+            end_label = f"END: {info['terminal_reason']} | {info['waves_completed']} waves | {info['kills']} kills"
         if args.mode == 'batch':
             end_label = f'BATCH k={args.batch_size}: {info["terminal_reason"]} | {info["kills"]} kills'
         draw.text((12,7),end_label,

@@ -50,7 +50,12 @@ def finetune_changes(previous, proposed):
 def finetune_ppo_kwargs(config):
     # the SB3 code does these before _setup_model, rebuild schedules and rollout-buffer gamma first
     # then put back the saved policy tensors and optimizer tensors, both of them
-    return {key: config["training"][key] for key in FINETUNE_FIELDS}
+    result_dict = {}
+    for key_item in FINETUNE_FIELDS:
+        entry_key = key_item
+        entry_value = config['training'][key_item]
+        result_dict[entry_key] = entry_value
+    return result_dict
 
 
 def save_checkpoint(model, path, metadata):
@@ -78,7 +83,10 @@ def runtime_metadata():
     ):
         try:
             completed = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=15)
-            result[key] = completed.stdout.strip() if completed.returncode == 0 else None
+            if completed.returncode == 0:
+                result[key] = completed.stdout.strip()
+            else:
+                result[key] = None
         except (OSError, subprocess.TimeoutExpired):
             result[key] = None
     return result
@@ -133,7 +141,10 @@ def main():
     else:
         config = load_config(args.config)
         condition = args.condition or "B"
-        seed = args.seed if args.seed is not None else 0
+        if args.seed is not None:
+            seed = args.seed
+        else:
+            seed = 0
         if args.run_dir.exists() and any(args.run_dir.iterdir()):
             parser.error("Run directory is not empty; choose a new directory or use --resume")
     training = config["training"]
@@ -177,7 +188,10 @@ def main():
         return create
 
     count = training["n_envs"]
-    env_fns = [make_env(rank) for rank in range(count)]
+    env_fns_list = []
+    for rank_item in range(count):
+        env_fns_list.append(make_env(rank_item))
+    env_fns = env_fns_list
     vec_env = DummyVecEnv(env_fns)
     model = None
     interrupted = False
@@ -214,7 +228,10 @@ def main():
     try:
         vec_env.seed(seed)
         if args.resume:
-            overrides = finetune_ppo_kwargs(config) if args.finetune_config else {}
+            if args.finetune_config:
+                overrides = finetune_ppo_kwargs(config)
+            else:
+                overrides = {}
             model = PPO.load(checkpoint, env=vec_env, device=args.device, **overrides)
             vec_env.env_method("set_training_step", model.num_timesteps)
         else:

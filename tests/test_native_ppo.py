@@ -115,7 +115,8 @@ class NativePPOTests(unittest.TestCase):
 
     def test_no_nonfinite_or_invalid_budgets(self):
         for kwargs in ({'batch_size':1},{'n_steps':7,'batch_size':4},{'gamma':2},{'learning_rate':float('nan')}):
-            with self.assertRaises(ValueError): PPOSettings(**kwargs)
+            with self.assertRaises(ValueError):
+                PPOSettings(**kwargs)
         with self.assertRaises(ValueError):
             advantages_and_returns([float('nan')],[0],[0],[False],[False],.99,.95)
 
@@ -133,7 +134,8 @@ class NativePPOTests(unittest.TestCase):
         settings=PPOSettings(learning_rate=.003,n_steps=128,batch_size=64,n_epochs=4,ent_coef=.01)
         agent=NativePPO(ActorCritic(2,[2,2],[16,16]),settings,seed=7)
         collector=RolloutCollector(Bandit(),agent,7)
-        for _ in range(24): agent.update(collector.collect())
+        for _ in range(24):
+            agent.update(collector.collect())
         obs=np.array([[-1,-1],[-1,1],[1,-1],[1,1]],np.float32)
         np.testing.assert_array_equal(agent.predict(obs),[[0,0],[0,1],[1,0],[1,1]])
 
