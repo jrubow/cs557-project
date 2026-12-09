@@ -1,4 +1,4 @@
-"""Independent reference checks against saved SB3 checkpoints; no Minecraft."""
+"""compare our PPO with saved SB3 checkpoints, dont start Minecraft for this"""
 import argparse
 from dataclasses import replace
 import json
@@ -32,8 +32,8 @@ def compare(path):
                   log_probability=float((lp-lpr).abs().max()), entropy=float((entropy-entropy_ref).abs().max()))
     assert action_matches==512 and max(errors.values()) < 1e-5, errors
 
-    # Exercise the actual SB3 PPO.train() method as an oracle on exactly one
-    # shared minibatch. NativePPO.update owns its separate implementation.
+    # Ask the real SB3 PPO.train() to do one minibatch so we can compare the answers
+    # give our own NativePPO.update the same minibatch, its update code is separate
     native.settings = replace(native.settings,n_steps=8,batch_size=8,n_epochs=1)
     x=x[:8]
     with torch.no_grad():

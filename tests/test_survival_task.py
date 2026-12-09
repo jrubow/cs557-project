@@ -1,4 +1,4 @@
-"""Real PPO save/load/transfer integration with a simulator-free task backend."""
+"""try real PPO saving, loading and task switching with a fake simulator backend"""
 import argparse
 import contextlib
 import io
@@ -47,7 +47,7 @@ class SurvivalTaskTests(unittest.TestCase):
             env = environment(config, 'C', spec)
             model = PPO('MlpPolicy', env, n_steps=8, batch_size=4, n_epochs=1, seed=0)
             model.learn(16)
-            # Old task episode summaries omit survival-specific keys.
+            # Old task summaries dont have the extra survival keys
             model.ep_info_buffer.append(dict(r=0,l=2,t=1))
             save_checkpoint(model, root/'parent', dict(config=config,condition='C',seed=0,runtime={}))
             parent, previous = read_checkpoint(root/'parent')

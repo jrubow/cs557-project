@@ -1,5 +1,4 @@
 """Record a new five-wave fight or a separate endless demo
-
 install the train and video extras first, only one simulator can use this runtime at a time
 The RGB pictures are for watching, the agent does not see them
 """

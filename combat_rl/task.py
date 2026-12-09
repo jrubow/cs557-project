@@ -42,7 +42,6 @@ class State:
 
 def encode_frame(state, wave, config, restricted=False):
     """player numbers and slots for the nearest five living zombies, keep the numbers bounded
-
     Minecraft yaw zero faces +Z, positive yaw turns toward -X
     Each zombie slot is [right, forward, up, health, present], empty ones get zeros
     the limited view checks how far left or right a guy is, it does not do ray tracing
@@ -102,7 +101,6 @@ def normalize_action(action):
 
 def action_to_craftground(action):
     """turn our little action into the full CraftGround V2 action dict
-
     Choices are move (still/forward/back), strafe (still/left/right), yaw,
     pitch, jump, sprint, attack
     Camera changes are degrees for one game tick, only do them once when repeating an action
@@ -124,7 +122,6 @@ def action_to_craftground(action):
 
 def reward(prev, state, wave_completed, died, config, shaped=True, elapsed_ticks=1):
     """give rewards for changes in player stats, fight outcomes and time spent
-
     If counters reset, dont make up negative damage or negative kills
     setup and respawn observations become the new starting numbers in the environment
     They do not earn rewards, the environment tells us when death happens

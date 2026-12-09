@@ -1,4 +1,4 @@
-"""Check continuous spawning on exact ticks without starting Minecraft."""
+"""check that more zombies show up on the right ticks without starting Minecraft"""
 import copy
 import unittest
 
@@ -30,7 +30,7 @@ class AccumulatingBackend(Backend):
 class EndlessTests(unittest.TestCase):
     def make_env(self, seconds=12):
         config = load_config()
-        config['environment']['max_episode_steps'] = 1  # Demo owns its recording limit.
+        config['environment']['max_episode_steps'] = 1  # The demo has its own recording limit
         backend = AccumulatingBackend()
         env = EndlessCombatEnv(config, backend=backend, max_seconds=seconds)
         obs, info = env.reset(seed=51000)
@@ -118,7 +118,7 @@ class EndlessTests(unittest.TestCase):
         self.assertTrue(all(command.startswith('summon minecraft:zombie ') for command in backend.commands))
         for _ in range(20):
             env.step(NO_OP_ACTION)
-        self.assertEqual(env.spawn_commands_issued, 6)  # Timed arrivals are disabled.
+        self.assertEqual(env.spawn_commands_issued, 6)  # no timer zombies popping in here
 
     def test_empty_or_dead_observation_cannot_double_spawn_a_batch(self):
         for health, seconds in [(0,300), (7,.05)]:
@@ -136,7 +136,7 @@ class EndlessTests(unittest.TestCase):
         env.reset(seed=52000)
         backend.script = [observation(0, kills=10)]
         env.step(NO_OP_ACTION)
-        self.assertEqual(env.batches_completed, 0)  # Empty entity list alone is insufficient.
+        self.assertEqual(env.batches_completed, 0)  # An empty enemy list by itself does not prove everybody died
 
     def test_invalid_batch_size_and_mode_rejected(self):
         for kwargs in (dict(mode='other'),dict(batch_size=0),dict(batch_size=6),dict(batch_size=2.5)):

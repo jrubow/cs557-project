@@ -1,4 +1,4 @@
-"""Windows-only IPC adjustment is explicitly gated by the job supervisor."""
+"""Check the Windows IPC tweak only happens when the job supervisor says so"""
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch

@@ -7,7 +7,6 @@ from .task import NO_OP_ACTION, action_to_craftground, reward
 
 class EndlessCombatEnv(CombatEnv):
     """more zombies show up on a timer, or a whole new group comes after the old group is gone
-
     Keep the same observation and action shapes the agent learned with
     The wave number stays at 5 for timed spawns, or k for groups of k
     still use the nearest five enemies and the view filter, extra zombies get no extra input slots

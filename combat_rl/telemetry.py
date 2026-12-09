@@ -6,7 +6,6 @@ CRIT_KEY = 'subtitles.entity.player.attack.crit'
 
 class CombatTelemetry:
     """Count when a sound age resets, dont count the same hanging-around subtitle every frame
-
     Our CraftGround listener keeps one entry per subtitle key and adds age each tick
     a new sound resets that age, matching sounds in one tick get squished into one entry
     These counts are sound cues, we are not reading a hit counter from the server

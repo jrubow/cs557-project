@@ -1,4 +1,4 @@
-"""Supervisor receipts survive cleanup exceptions and record real child exits."""
+"""the supervisor still saves what happened if cleanup breaks, keep the real child exit results"""
 import os
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ class SupervisorTests(unittest.TestCase):
             root.is_running.return_value=True
             old_child=Mock(pid=456)
             old_child.create_time.return_value=1.0
-            old_child.is_running.return_value=False  # psutil detected exit/PID reuse.
+            old_child.is_running.return_value=False  # psutil says the process is gone or its PID got handed to somebody else
             root.children.return_value=[old_child]
             with patch.object(w.subprocess,'Popen',return_value=process), \
                  patch.object(w.psutil,'Process',return_value=root), \

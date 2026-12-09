@@ -1,4 +1,4 @@
-"""Numerical, checkpoint and learning checks for the project-owned PPO."""
+"""Check our PPO math, saved stuff and whether it can actually learn a thing"""
 import copy
 import math
 from pathlib import Path
@@ -55,7 +55,7 @@ class NativePPOTests(unittest.TestCase):
         model = Fixed()
         loss, _ = ppo_loss(model, torch.zeros(2,1), torch.zeros(2,1,dtype=torch.long), torch.zeros(2),
                            torch.tensor([1.,-1.]), torch.zeros(2), PPOSettings(ent_coef=0))
-        # Sample-SD normalized advantages +/-1/sqrt(2); both ratios exceed the helpful clipping range.
+        # sample SD makes advantages +/-1/sqrt(2), both ratios went too far in the helpful direction so clipping kicks in
         self.assertAlmostEqual(loss.item(), -(1.2-.8)/(2*math.sqrt(2)), places=6)
         loss.backward()
         torch.testing.assert_close(model.logs.grad, torch.zeros(2))

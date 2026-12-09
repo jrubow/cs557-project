@@ -1,4 +1,4 @@
-"""Sound evidence must not count every frame of a lingering subtitle."""
+"""dont count the same subtitle sitting there as a new sound on every frame"""
 from types import SimpleNamespace as NS
 import unittest
 
@@ -38,7 +38,7 @@ class TelemetryTests(unittest.TestCase):
         for _ in range(3):
             tracker.observe(full(0, damage=60, ground=False, vy=-.2), {'attack':1, 'jump':1})
         tracker.observe(full(0, x=20), {})
-        tracker.observe(full(1, x=0), {})  # Moving near a lingering cue is not a new crit.
+        tracker.observe(full(1, x=0), {})  # Walking near an old sound cue does not magically make a new crit
         self.assertEqual(tracker.counts['critical_sound_events'], 3)
         self.assertEqual(tracker.counts['damage_events'], 1)
         self.assertEqual(tracker.counts['descending_attack_pulses'], 3)

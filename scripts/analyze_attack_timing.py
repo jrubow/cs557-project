@@ -1,4 +1,4 @@
-"""Retrospective cooldown analysis of saved ticks; no replay or new training."""
+"""look at saved ticks to check bonk cooldowns, no replaying fights or new training"""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -14,11 +14,11 @@ from combat_rl.native_io import sha256, write_json
 
 
 def analyze_episode(rows, *, window=3, cooldown_ticks=12):
-    """Associate each signal with the latest pulse, without crossing episodes.
-
-    The first interval is unknown. Damage is attributed only through the chosen
-    lag window, and one request counts at most once even if several damage events
-    occur (for example a sweep). Pulses and feedback are client observations.
+    """Match each report to the latest attack button press inside this episode
+    we dont know the gap before the very first press
+    Only link damage to that press if the report is inside the lag window we picked
+    one press counts as at most one success, even when a sweep bonks several guys
+    The presses and reports are what the client saw
     """
     requests = []
     previous = None

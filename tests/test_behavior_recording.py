@@ -1,4 +1,4 @@
-"""Verify optional behavior overlays and encoding without launching Minecraft."""
+"""Check the extra behavior text on the video and the video saving, no Minecraft needed"""
 import contextlib
 import gzip
 import io

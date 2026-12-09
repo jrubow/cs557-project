@@ -1,4 +1,4 @@
-"""Fast correctness checks; these do not start Minecraft or train a model."""
+"""Quick checks for the task bits, no Minecraft and no model training"""
 
 from dataclasses import replace
 import unittest
@@ -30,18 +30,18 @@ class TaskTests(unittest.TestCase):
         )
         self.assertEqual(expected.shape, (FRAME_SIZE,))
         self.assertEqual(expected.dtype, np.float32)
-        self.assertEqual(expected[11], 1)  # first enemy mask
+        self.assertEqual(expected[11], 1)  # first zombie slot says a guy is there
         self.assertTrue(np.all(expected[12:] == 0))
         self.assertEqual(encode_frame(with_hidden, 1, CONFIG)[16], 1)
 
     def test_yaw_rotation_and_wrapping(self):
-        # Looking west (-X), north (-Z) lies to the player's right.
+        # Face west (-X), then north (-Z) is on your right
         state = State(yaw=90, entities=[Entity("right", 0, 0, -6, 20)])
         frame = encode_frame(state, 1, CONFIG)
         self.assertAlmostEqual(frame[7], 0.25)
         self.assertAlmostEqual(frame[8], 0)
         self.assertTrue(np.all(encode_frame(state, 1, CONFIG, True)[7:] == 0))
-        # -179 and +181 degrees describe the same camera direction.
+        # -179 and +181 point the camera the same way, it just went around the circle
         south = State(yaw=-179, entities=[Entity("front", 0, 0, -4, 20)])
         np.testing.assert_allclose(
             encode_frame(south, 1, CONFIG, True),

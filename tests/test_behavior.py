@@ -1,4 +1,4 @@
-"""Test behavioral evidence against confounders, geometry, and censoring."""
+"""Check the behavior counts against geometry and tricky cases where we cant see the whole thing"""
 import math
 from types import SimpleNamespace as NS
 import unittest
@@ -52,14 +52,14 @@ class BehaviorTests(unittest.TestCase):
         self.assertAlmostEqual(row['pitch_rotation_gain'],10)
         summary = aggregate([tracker.finish()])
         self.assertEqual(summary['pitch_correction_fraction'],1)
-        self.assertEqual(summary['aligned_attack_fraction'],0)  # Pre-action aim was above the target.
+        self.assertEqual(summary['aligned_attack_fraction'],0)  # aim was too high before the action
 
     def test_kiting_requires_agent_motion_and_an_unanswered_damage_window(self):
         for motion,hurt,expected in [(True,False,1),(False,False,0),(True,True,0)]:
             tracker = self.tracker(full())
             for tick in range(1,21):
                 z = -.05*tick if motion else 0
-                # Either both pursue/retreat at the same speed, or only the enemy moves away.
+                # Either both guys move at the same speed, or just the zombie walks away
                 enemy_z = 2.5+z if motion else 2.5+.04*tick
                 tracker.observe(full(z=z,enemies=[(0,enemy_z)],dealt=70 if tick>=10 else 0,
                     taken=10 if hurt and tick==20 else 0),{'back':1,'attack':int(tick in (1,13))})
@@ -79,7 +79,7 @@ class BehaviorTests(unittest.TestCase):
         self.assertEqual(score['movement_windows']['retreat']['windows'],0)
         self.assertEqual(score['search_censored'],1)
         self.assertIsNone(score['median_reacquisition_seconds'])
-        self.assertEqual(episode,tracker.finish())  # Finalization is idempotent.
+        self.assertEqual(episode,tracker.finish())  # finishing it again should give the same thing back
         tracker = self.tracker(full(enemies=[(0,-2.5)]))
         tracker.observe(full(yaw=180,enemies=[(0,-2.5)]),{'camera_yaw':180})
         score = aggregate([tracker.finish()])

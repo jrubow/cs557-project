@@ -1,4 +1,4 @@
-"""Exercise task boundaries without launching Minecraft or a training job."""
+"""Check where tasks start and stop, dont launch Minecraft or a training job"""
 
 from types import SimpleNamespace
 import math
@@ -92,7 +92,7 @@ class EnvironmentTests(unittest.TestCase):
         _, _, done, truncated, info = env.step(action)
         self.assertFalse(done or truncated)
         self.assertEqual((info["waves_completed"], info["kills"], info["damage_taken"]), (1, 1, 3))
-        self.assertEqual(env.state.health, 17)  # no between-wave healing/reset
+        self.assertEqual(env.state.health, 17)  # no free healing or reset between zombie waves
         self.assertEqual([a["attack"] for a in backend.actions[-2:]], [1, 0])
         self.assertEqual([a["camera_yaw"] for a in backend.actions[-2:]], [10, 0])
         backend.script = [observation(kills=13, dealt=700, taken=110, health=17)]

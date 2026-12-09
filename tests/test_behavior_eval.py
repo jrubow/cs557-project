@@ -1,4 +1,4 @@
-"""Exercise actual PPO inference and passive tick capture without Minecraft."""
+"""try real PPO action picking and tick watching without starting Minecraft"""
 import argparse
 import contextlib
 import csv

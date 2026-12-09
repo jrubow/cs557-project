@@ -1,4 +1,4 @@
-"""Record the native Minecraft window through one attempt; preserve all footage."""
+"""Film the real Minecraft window for one try and keep all the footage"""
 import argparse
 from datetime import datetime, timezone
 import hashlib

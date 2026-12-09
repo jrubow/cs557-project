@@ -1,4 +1,4 @@
-"""Validate kill clocks, incomplete observations, sweeps and target continuity."""
+"""check kill timers, missing bits, sweep bonks and whether we kept hitting the same guy"""
 from types import SimpleNamespace as NS
 import unittest
 
@@ -22,10 +22,10 @@ class FocusTests(unittest.TestCase):
         t = self.tracker({'a':20})
         for _ in range(60):
             t.observe(snapshot({'a':20}))
-        t.observe(snapshot({'a':12}))  # tick 61
+        t.observe(snapshot({'a':12}))  # now we are at tick 61
         for _ in range(39):
             t.observe(snapshot({'a':12}))
-        t.observe(snapshot({'a':0},1))  # tick 101, exactly two seconds after damage
+        t.observe(snapshot({'a':0},1))  # Tick 101, exactly two seconds since the damage
         for _ in range(20):
             t.observe(snapshot({'a':0},1))
         record = t.finish()
@@ -97,10 +97,10 @@ class FocusTests(unittest.TestCase):
     def test_target_switches_require_an_alive_previous_target(self):
         t = self.tracker({'a':20,'b':20})
         t.observe(snapshot({'a':15,'b':20}))
-        t.observe(snapshot({'a':10,'b':20}))  # same target, one opportunity
-        t.observe(snapshot({'a':10,'b':15}))  # switch while a alive
-        t.observe(snapshot({'a':10,'b':0},1))  # same target until b dies
-        t.observe(snapshot({'a':5},1))  # choosing a after b dies is not a switch-before-kill
+        t.observe(snapshot({'a':10,'b':20}))  # bonk the same guy, one chance to choose
+        t.observe(snapshot({'a':10,'b':15}))  # Pick b while a is still alive
+        t.observe(snapshot({'a':10,'b':0},1))  # keep bonking b until b dies
+        t.observe(snapshot({'a':5},1))  # b is dead already, going back to a does not count as switching before a kill
         score = summarize([t.finish()])
         self.assertEqual(score['counts']['focus_opportunities'],3)
         self.assertEqual(score['switch_before_kill_fraction'],1/3)

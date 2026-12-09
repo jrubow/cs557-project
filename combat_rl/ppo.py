@@ -1,5 +1,4 @@
 """our PPO bits, networks pick buttons and guess values, then GAE and updates do the learning
-
 PPO paper: Schulman et al., PPO (2017), https://arxiv.org/abs/1707.06347
 GAE paper: Schulman et al., GAE, https://arxiv.org/abs/1506.02438
 PyTorch does tensors, gradients and Adam, the RL training bits are ours
@@ -109,7 +108,6 @@ class ActorCritic(nn.Module):
 
 def advantages_and_returns(rewards, values, next_values, terminated, truncated, gamma, gae_lambda):
     """time limit hit, use the last observation's value guess before the reset
-
     delta[t] = r[t] + gamma * V(next[t]) * (1-terminated[t]) - V(obs[t])
     A[t] = delta[t] + gamma * lambda * (1-done[t]) * A[t+1]
     Use a next-state value guess at rollout ends too, a real terminal state gets zero
