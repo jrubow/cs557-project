@@ -1,4 +1,4 @@
-"""Try the gear settings we picked beforehand with saved agents, no training or picking winners here"""
+"""try the gear settings we picked beforehand with saved agents, no training or picking winners here"""
 import argparse
 import copy
 import csv

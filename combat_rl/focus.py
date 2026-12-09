@@ -1,4 +1,4 @@
-"""Watch zombie IDs and health to check who gets bonked, a missing zombie is not automatically dead"""
+"""watch zombie IDs and health to check who gets bonked, a missing zombie is not automatically dead"""
 from collections import Counter
 import statistics
 
@@ -82,7 +82,7 @@ class FocusTracker:
                 self._new(uid, hp)
             record = self.records[uid]
             if record['death_tick'] is not None:
-                continue  # Dead guy still there, count its death once instead of every tick
+                continue  # dead guy still there, count its death once instead of every tick
             if uid not in self.previous and record['first_seen_tick'] != self.tick:
                 record['observation_gap'] = True
             previous_hp = self.previous.get(uid)

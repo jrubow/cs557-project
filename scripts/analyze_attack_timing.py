@@ -14,11 +14,11 @@ from combat_rl.native_io import sha256, write_json
 
 
 def analyze_episode(rows, *, window=3, cooldown_ticks=12):
-    """Match each report to the latest attack button press inside this episode
+    """match each report to the latest attack button press inside this episode
     we dont know the gap before the very first press
-    Only link damage to that press if the report is inside the lag window we picked
+    only link damage to that press if the report is inside the lag window we picked
     one press counts as at most one success, even when a sweep bonks several guys
-    The presses and reports are what the client saw
+    the presses and reports are what the client saw
     """
     requests = []
     previous = None

@@ -1,4 +1,4 @@
-"""Check the behavior counts against geometry and tricky cases where we cant see the whole thing"""
+"""check the behavior counts against geometry and tricky cases where we cant see the whole thing"""
 import math
 from types import SimpleNamespace as NS
 import unittest
@@ -59,7 +59,7 @@ class BehaviorTests(unittest.TestCase):
             tracker = self.tracker(full())
             for tick in range(1,21):
                 z = -.05*tick if motion else 0
-                # Either both guys move at the same speed, or just the zombie walks away
+                # either both guys move at the same speed, or just the zombie walks away
                 enemy_z = 2.5+z if motion else 2.5+.04*tick
                 tracker.observe(full(z=z,enemies=[(0,enemy_z)],dealt=70 if tick>=10 else 0,
                     taken=10 if hurt and tick==20 else 0),{'back':1,'attack':int(tick in (1,13))})

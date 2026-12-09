@@ -1,5 +1,5 @@
 """read episode logs, put them in bins and draw the training squiggles
-Use episodes.csv from our PPO or the converted old logs
+use episodes.csv from our PPO or the converted old logs
 this does not import a trainer or start Minecraft
 """
 import argparse
@@ -39,7 +39,7 @@ def episode_bins(rows, *, width=50_000, end_step=None, overflow='drop'):
     """put finished episodes into equal-size action bins
     drop keeps the poster's exact 1M window, fold keeps the last rollout's little overshoot
     that fold choice is what the paper used
-    Missing numbers stay blank, they do not turn into zeros
+    missing numbers stay blank, they do not turn into zeros
     trim interrupted attempts at the checkpoint we kept before calling this
     """
     if width <= 0 or overflow not in ('drop', 'fold'):

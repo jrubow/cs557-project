@@ -1,4 +1,4 @@
-"""Quick checks for the task bits, no Minecraft and no model training"""
+"""quick checks for the task bits, no Minecraft and no model training"""
 
 from dataclasses import replace
 import unittest
@@ -35,7 +35,7 @@ class TaskTests(unittest.TestCase):
         self.assertEqual(encode_frame(with_hidden, 1, CONFIG)[16], 1)
 
     def test_yaw_rotation_and_wrapping(self):
-        # Face west (-X), then north (-Z) is on your right
+        # face west (-X), then north (-Z) is on your right
         state = State(yaw=90, entities=[Entity("right", 0, 0, -6, 20)])
         frame = encode_frame(state, 1, CONFIG)
         self.assertAlmostEqual(frame[7], 0.25)

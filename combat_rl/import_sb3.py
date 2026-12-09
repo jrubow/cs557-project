@@ -1,7 +1,7 @@
 """put our known SB3 2.7.1 MLP saves into our PPO
-Read tensor state dictionaries with weights_only=True
-No importing SB3, running cloudpickle, or training in this step
-Keep the label saying where the old weights came from
+read tensor state dictionaries with weights_only=True
+no importing SB3, running cloudpickle, or training in this step
+keep the label saying where the old weights came from
 """
 import argparse
 import io

@@ -30,7 +30,7 @@ class AccumulatingBackend(Backend):
 class EndlessTests(unittest.TestCase):
     def make_env(self, seconds=12):
         config = load_config()
-        config['environment']['max_episode_steps'] = 1  # The demo has its own recording limit
+        config['environment']['max_episode_steps'] = 1  # the demo has its own recording limit
         backend = AccumulatingBackend()
         env = EndlessCombatEnv(config, backend=backend, max_seconds=seconds)
         obs, info = env.reset(seed=51000)
@@ -136,7 +136,7 @@ class EndlessTests(unittest.TestCase):
         env.reset(seed=52000)
         backend.script = [observation(0, kills=10)]
         env.step(NO_OP_ACTION)
-        self.assertEqual(env.batches_completed, 0)  # An empty enemy list by itself does not prove everybody died
+        self.assertEqual(env.batches_completed, 0)  # an empty enemy list by itself does not prove everybody died
 
     def test_invalid_batch_size_and_mode_rejected(self):
         for kwargs in (dict(mode='other'),dict(batch_size=0),dict(batch_size=6),dict(batch_size=2.5)):

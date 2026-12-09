@@ -41,7 +41,7 @@ def ratio(numerator, denominator):
 
 
 def aggregate(episodes):
-    """Add up the chances for each behavior, keep each episode too so we can check the spread and what happened"""
+    """add up the chances for each behavior, keep each episode too so we can check the spread and what happened"""
     counts = Counter()
     windows, searches, walls, intervals = [], [], [], []
     for episode in episodes:

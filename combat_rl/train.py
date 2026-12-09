@@ -1,4 +1,4 @@
-"""Train the same small PPO policy with each reward and enemy-info setup"""
+"""train the same small PPO policy with each reward and enemy-info setup"""
 
 import argparse
 import hashlib
@@ -48,8 +48,8 @@ def finetune_changes(previous, proposed):
 
 
 def finetune_ppo_kwargs(config):
-    # SB3 does these before _setup_model, rebuild schedules and rollout-buffer gamma first
-    # Then put back the saved policy tensors and optimizer tensors, both of them
+    # the SB3 code does these before _setup_model, rebuild schedules and rollout-buffer gamma first
+    # then put back the saved policy tensors and optimizer tensors, both of them
     return {key: config["training"][key] for key in FINETUNE_FIELDS}
 
 
@@ -228,7 +228,7 @@ def main():
             if initial_bias:
                 from combat_rl.task import COMPACT_NVECS, NO_OP_ACTION
                 preferred = NO_OP_ACTION.copy()
-                preferred[-1] = 1  # Bonk early on, start with steady aim and movement choices
+                preferred[-1] = 1  # bonk early on, start with steady aim and movement choices
                 with torch.no_grad():
                     offset = 0
                     for choices, selected in zip(COMPACT_NVECS, preferred):

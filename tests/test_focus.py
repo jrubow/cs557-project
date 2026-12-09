@@ -25,7 +25,7 @@ class FocusTests(unittest.TestCase):
         t.observe(snapshot({'a':12}))  # now we are at tick 61
         for _ in range(39):
             t.observe(snapshot({'a':12}))
-        t.observe(snapshot({'a':0},1))  # Tick 101, exactly two seconds since the damage
+        t.observe(snapshot({'a':0},1))  # tick 101, exactly two seconds since the damage
         for _ in range(20):
             t.observe(snapshot({'a':0},1))
         record = t.finish()
@@ -98,7 +98,7 @@ class FocusTests(unittest.TestCase):
         t = self.tracker({'a':20,'b':20})
         t.observe(snapshot({'a':15,'b':20}))
         t.observe(snapshot({'a':10,'b':20}))  # bonk the same guy, one chance to choose
-        t.observe(snapshot({'a':10,'b':15}))  # Pick b while a is still alive
+        t.observe(snapshot({'a':10,'b':15}))  # pick b while a is still alive
         t.observe(snapshot({'a':10,'b':0},1))  # keep bonking b until b dies
         t.observe(snapshot({'a':5},1))  # b is dead already, going back to a does not count as switching before a kill
         score = summarize([t.finish()])

@@ -32,7 +32,7 @@ def compare(path):
                   log_probability=float((lp-lpr).abs().max()), entropy=float((entropy-entropy_ref).abs().max()))
     assert action_matches==512 and max(errors.values()) < 1e-5, errors
 
-    # Ask the real SB3 PPO.train() to do one minibatch so we can compare the answers
+    # ask the real SB3 PPO.train() to do one minibatch so we can compare the answers
     # give our own NativePPO.update the same minibatch, its update code is separate
     native.settings = replace(native.settings,n_steps=8,batch_size=8,n_epochs=1)
     x=x[:8]

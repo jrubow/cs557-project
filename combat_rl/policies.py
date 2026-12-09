@@ -8,7 +8,7 @@ from combat_rl.task import FRAME_SIZE, NO_OP_ACTION, PITCH_DEGREES, YAW_DEGREES
 
 
 def latest_frame(observation):
-    """Old stuff comes first, each history chunk is a frame then an action"""
+    """old stuff comes first, each history chunk is a frame then an action"""
     return np.asarray(observation)[-(FRAME_SIZE + 7):-7]
 
 
@@ -26,7 +26,7 @@ def choose_action(observation, step, config):
     distance = math.hypot(right, forward)
     bearing = math.degrees(math.atan2(right, forward))
     action[2] = int(np.argmin(np.abs(np.asarray(YAW_DEGREES) - bearing)))
-    # Aim around the zombie belly from where the standing player eyes are
+    # aim around the zombie belly from where the standing player eyes are
     pitch = math.degrees(math.atan2(1.62 - (up + 1.0), max(distance, 0.01)))
     pitch_error = pitch - frame[5] * 90
     action[3] = int(np.argmin(np.abs(np.asarray(PITCH_DEGREES) - pitch_error)))

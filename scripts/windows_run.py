@@ -1,5 +1,5 @@
 """run Python in Windows Conda, watch the clock and clean up the child processes
-Example: python scripts/windows_run.py --timeout 1800 --log runs/smoke.log -- -m combat_rl.smoke --timeout-seconds 1800
+example: python scripts/windows_run.py --timeout 1800 --log runs/smoke.log -- -m combat_rl.smoke --timeout-seconds 1800
 needs the project train dependencies and the stuff in environment-windows.yml
 """
 import argparse
@@ -29,7 +29,7 @@ def original_processes_alive(processes):
 
 
 def supervise(command, env, log_path, timeout, *, heartbeat_path=None, stall_seconds=None):
-    """Save what happened to the child processes and cleanup, even if the watching helper broke"""
+    """save what happened to the child processes and cleanup, even if the watching helper broke"""
     started, known, errors = time.monotonic(), {}, []
     last_progress, last_stamp = started, None
     stop_reason = None
@@ -85,14 +85,14 @@ def supervise(command, env, log_path, timeout, *, heartbeat_path=None, stall_sec
                     errors.append(repr(error))
             try:
                 # a long queue can keep going after a child process is gone
-                # Some other app can get that old PID number later, sneaky little number swap
+                # some other app can get that old PID number later, sneaky little number swap
                 # dont wait on that app or call it a child process that survived our cleanup
                 waiting = original_processes_alive(known.values())
                 _, alive = psutil.wait_procs(waiting, timeout=10)
                 alive = original_processes_alive(alive)
             except Exception as error:
                 errors.append(repr(error))
-                alive = list(known.values())  # No idea if cleanup worked, dont call it clean
+                alive = list(known.values())  # no idea if cleanup worked, dont call it clean
             if errors:
                 log.write('\nSUPERVISOR ERRORS: '+json.dumps(errors)+'\n')
                 if code == 0:

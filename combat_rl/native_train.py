@@ -1,4 +1,4 @@
-"""Train our PPO in Minecraft and keep track of where any imported weights came from"""
+"""train our PPO in Minecraft and keep track of where any imported weights came from"""
 import argparse
 import csv
 import json

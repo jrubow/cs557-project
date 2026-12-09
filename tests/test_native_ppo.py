@@ -1,4 +1,4 @@
-"""Check our PPO math, saved stuff and whether it can actually learn a thing"""
+"""check our PPO math, saved stuff and whether it can actually learn a thing"""
 import copy
 import math
 from pathlib import Path

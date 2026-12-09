@@ -1,4 +1,4 @@
-"""Little combat-task bits that work without running the simulator"""
+"""little combat-task bits that work without running the simulator"""
 
 from dataclasses import dataclass, field
 import math
@@ -34,7 +34,7 @@ class State:
     is_dead: bool = False
     entities: list[Entity] = field(default_factory=list)
     # player stats added up so far, damage here is in health points
-    # The simulator adapter divides Minecraft damage stat numbers by ten to get that
+    # the simulator adapter divides Minecraft damage stat numbers by ten to get that
     damage_dealt: float = 0.0
     damage_taken: float = 0.0
     kills: int = 0
@@ -42,10 +42,10 @@ class State:
 
 def encode_frame(state, wave, config, restricted=False):
     """player numbers and slots for the nearest five living zombies, keep the numbers bounded
-    Minecraft yaw zero faces +Z, positive yaw turns toward -X
-    Each zombie slot is [right, forward, up, health, present], empty ones get zeros
+    in Minecraft, yaw zero faces +Z, positive yaw turns toward -X
+    each zombie slot is [right, forward, up, health, present], empty ones get zeros
     the limited view checks how far left or right a guy is, it does not do ray tracing
-    Hide enemies before sorting so hidden guys cannot push visible guys out of slots
+    hide enemies before sorting so hidden guys cannot push visible guys out of slots
     leave enemy counts and the running reward stats out of this
     """
     env = config["environment"]
@@ -94,16 +94,16 @@ def _validated_action(action):
 
 
 def normalize_action(action):
-    """Take the seven choices in the last action and squish each into a bounded history number"""
+    """take the seven choices in the last action and squish each into a bounded history number"""
     values = _validated_action(action)
     return (2.0 * values / (COMPACT_NVECS - 1) - 1.0).astype(np.float32)
 
 
 def action_to_craftground(action):
     """turn our little action into the full CraftGround V2 action dict
-    Choices are move (still/forward/back), strafe (still/left/right), yaw,
+    choices are move (still/forward/back), strafe (still/left/right), yaw,
     pitch, jump, sprint, attack
-    Camera changes are degrees for one game tick, only do them once when repeating an action
+    camera changes are degrees for one game tick, only do them once when repeating an action
     """
     move, strafe, yaw, pitch, jump, sprint, attack = _validated_action(action)
     result = dict.fromkeys(
@@ -122,9 +122,9 @@ def action_to_craftground(action):
 
 def reward(prev, state, wave_completed, died, config, shaped=True, elapsed_ticks=1):
     """give rewards for changes in player stats, fight outcomes and time spent
-    If counters reset, dont make up negative damage or negative kills
+    if counters reset, dont make up negative damage or negative kills
     setup and respawn observations become the new starting numbers in the environment
-    They do not earn rewards, the environment tells us when death happens
+    they do not earn rewards, the environment tells us when death happens
     apply the death penalty just once when the episode ends
     """
     if elapsed_ticks < 0:

@@ -5,10 +5,10 @@ CRIT_KEY = 'subtitles.entity.player.attack.crit'
 
 
 class CombatTelemetry:
-    """Count when a sound age resets, dont count the same hanging-around subtitle every frame
-    Our CraftGround listener keeps one entry per subtitle key and adds age each tick
+    """count when a sound age resets, dont count the same hanging-around subtitle every frame
+    our CraftGround listener keeps one entry per subtitle key and adds age each tick
     a new sound resets that age, matching sounds in one tick get squished into one entry
-    These counts are sound cues, we are not reading a hit counter from the server
+    these counts are sound cues, we are not reading a hit counter from the server
     test with known crit and non-crit controls before deciding what zero means
     """
     def begin(self, full):

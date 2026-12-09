@@ -1,7 +1,7 @@
 """our PPO bits, networks pick buttons and guess values, then GAE and updates do the learning
-PPO paper: Schulman et al., PPO (2017), https://arxiv.org/abs/1707.06347
-GAE paper: Schulman et al., GAE, https://arxiv.org/abs/1506.02438
-PyTorch does tensors, gradients and Adam, the RL training bits are ours
+the PPO paper: Schulman et al., PPO (2017), https://arxiv.org/abs/1707.06347
+the GAE paper: Schulman et al., GAE, https://arxiv.org/abs/1506.02438
+here, PyTorch does tensors, gradients and Adam, the RL training bits are ours
 """
 from dataclasses import asdict, dataclass
 import math
@@ -55,7 +55,7 @@ class PPOSettings:
 
 
 class ActorCritic(nn.Module):
-    """Two separate Tanh MLPs for picking actions and guessing value, with seven action-choice heads"""
+    """two separate Tanh MLPs for picking actions and guessing value, with seven action-choice heads"""
     def __init__(self, obs_size, action_sizes, hidden_sizes=(128, 128)):
         super().__init__()
         self.spec = dict(obs_size=int(obs_size), action_sizes=list(map(int, action_sizes)),
@@ -110,7 +110,7 @@ def advantages_and_returns(rewards, values, next_values, terminated, truncated, 
     """time limit hit, use the last observation's value guess before the reset
     delta[t] = r[t] + gamma * V(next[t]) * (1-terminated[t]) - V(obs[t])
     A[t] = delta[t] + gamma * lambda * (1-done[t]) * A[t+1]
-    Use a next-state value guess at rollout ends too, a real terminal state gets zero
+    use a next-state value guess at rollout ends too, a real terminal state gets zero
     dont carry the advantage from one episode into the next one
     """
     rewards, values, next_values = [np.asarray(x, dtype=np.float32) for x in (rewards, values, next_values)]
@@ -130,7 +130,7 @@ def advantages_and_returns(rewards, values, next_values, terminated, truncated, 
 
 
 def ppo_loss(model, observations, actions, old_log_probs, advantages, returns, settings):
-    """Clip the policy ratio bit, add squared value error, subtract the entropy bonus"""
+    """clip the policy ratio bit, add squared value error, subtract the entropy bonus"""
     values, log_probs, entropy = model.evaluate_actions(observations, actions)
     if advantages.numel() < 2:
         raise ValueError("Advantage normalization needs at least two samples")

@@ -14,7 +14,7 @@ def evaluation_task(saved, task):
 
 
 def apply_recipe(agent, metadata, recipe):
-    """Change settings once when a stage changes, keep the weights and the moving averages Adam remembers"""
+    """change settings once when a stage changes, keep the weights and the moving averages Adam remembers"""
     record = deepcopy(metadata)
     if record['origin']['implementation'] != 'project-owned-ppo' or agent.native_steps != agent.total_steps:
         raise ValueError('These recipes require entirely native training ancestry')

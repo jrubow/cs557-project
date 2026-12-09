@@ -9,7 +9,7 @@ import numpy as np
 from .task import (COMPACT_NVECS, FRAME_SIZE, NO_OP_ACTION, Entity, State,
                    action_to_craftground, encode_frame, normalize_action, reward)
 
-ENTITY_RANGE = 64  # Big enough to see between opposite corners even in the biggest arena we support
+ENTITY_RANGE = 64  # big enough to see between opposite corners even in the biggest arena we support
 FLOOR_Y = 64
 
 
@@ -64,7 +64,7 @@ class CombatEnv(gym.Env):
         self.history = deque(maxlen=self.settings["history"])
         size = self.settings["history"] * (FRAME_SIZE + len(COMPACT_NVECS))
         self.observation_space = gym.spaces.Box(-1.0, 1.0, (size,), dtype=np.float32)
-        self._raw = backend  # The little state-machine test puts its fake backend here
+        self._raw = backend  # the little state-machine test puts its fake backend here
         self.training_step = 0
         self._done = True
         self.state = None
@@ -108,7 +108,7 @@ class CombatEnv(gym.Env):
         e = self.settings
         encounter = None
         # make the first fight easier only during training
-        # Tests still use the whole original spawn range and a random facing direction
+        # tests still use the whole original spawn range and a random facing direction
         if not self.evaluation and wave == 1:
             for stage in e.get("encounter_curriculum", []):
                 if self.training_step >= stage[0]:
@@ -168,12 +168,12 @@ class CombatEnv(gym.Env):
         self.elapsed_steps = self.elapsed_ticks = 0
         self.totals = {"kills": 0, "damage_dealt": 0.0, "damage_taken": 0.0}
         self._raw.reset(options={"fast_reset": True})
-        # CraftGround 2.7.4 ignores reset extra_commands on its first launch, oops
+        # here, CraftGround 2.7.4 ignores reset extra_commands on its first launch, oops
         # send commands the same way for first launch and later fast resets
         yaw = self.np_random.uniform(-180, 180)
         noop = action_to_craftground(NO_OP_ACTION)
         self._raw.add_commands(self._loadout_commands(yaw))
-        # Fast reset kills the player, wait for the stat numbers to catch up first
+        # fast reset kills the player, wait for the stat numbers to catch up first
         # then spawn zombies so the agent does not get blamed for respawn damage
         previous_counters = None
         stable_ticks = 0
@@ -249,7 +249,7 @@ class CombatEnv(gym.Env):
                 break
         self.elapsed_steps += 1
         if not self.evaluation:
-            # DummyVecEnv already resets after step() before our callback gets a turn
+            # the DummyVecEnv wrapper already resets after step() before our callback gets a turn
             self.training_step += 1
         truncated = not terminated and self.elapsed_steps >= self.settings["max_episode_steps"]
         if truncated:

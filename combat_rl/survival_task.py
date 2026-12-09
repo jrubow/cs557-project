@@ -22,7 +22,7 @@ def validate_spec(spec):
         allowed = {'mode', 'batch_size', 'spawn_seconds', 'max_seconds'}
         if set(spec)-allowed:
             raise ValueError('Unknown task settings')
-        # Making this also checks tick timing, bounds and allowed modes
+        # making this also checks tick timing, bounds and allowed modes
         from combat_rl.config import load_config
         EndlessCombatEnv(load_config(), **spec)
     elif spec != {'mode': 'waves'}:

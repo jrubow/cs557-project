@@ -1,4 +1,4 @@
-"""Try one of our saved checkpoints on the scenarios we ask for, no learning here"""
+"""try one of our saved checkpoints on the scenarios we ask for, no learning here"""
 import argparse
 import csv
 from pathlib import Path

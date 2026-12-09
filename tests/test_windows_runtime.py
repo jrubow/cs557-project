@@ -1,4 +1,4 @@
-"""Check the Windows IPC tweak only happens when the job supervisor says so"""
+"""check the Windows IPC tweak only happens when the job supervisor says so"""
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch

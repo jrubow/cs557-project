@@ -1,4 +1,4 @@
-"""The settings live here, a JSON file can swap out whichever defaults we want"""
+"""the settings live here, a JSON file can swap out whichever defaults we want"""
 
 import copy
 import json

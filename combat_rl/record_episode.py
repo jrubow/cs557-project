@@ -1,6 +1,6 @@
-"""Record a new five-wave fight or a separate endless demo
+"""record a new five-wave fight or a separate endless demo
 install the train and video extras first, only one simulator can use this runtime at a time
-The RGB pictures are for watching, the agent does not see them
+the RGB pictures are for watching, the agent does not see them
 """
 import argparse
 import copy
@@ -121,7 +121,7 @@ def main():
     started = time.perf_counter()
     try:
         backend = env._make_backend()
-        # This message has not gone out yet, just change the display for watching
+        # this message has not gone out yet, just change the display for watching
         # keep the saved policy observations, actions and task settings the same
         backend.initial_env.isHudHidden = args.hide_game_hud
         backend.initial_env_message.hudHidden = args.hide_game_hud

@@ -1,4 +1,4 @@
-"""Film the real Minecraft window for one try and keep all the footage"""
+"""film the real Minecraft window for one try and keep all the footage"""
 import argparse
 from datetime import datetime, timezone
 import hashlib

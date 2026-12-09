@@ -1,4 +1,4 @@
-"""Do a short real Minecraft check before spending ages training a broken thing"""
+"""do a short real Minecraft check before spending ages training a broken thing"""
 
 import argparse
 import json
@@ -48,7 +48,7 @@ def run_checks(config, seed, port, max_decisions):
         require(len(env.state.entities) == 1, "Reset did not create exactly one enemy")
         require(info["kills"] == 0 and info["damage_dealt"] == info["damage_taken"] == 0,
                 "Episode metrics were not reset")
-        # Check the seeded spawn spot, give the zombie a little room because it can move
+        # check the seeded spawn spot, give the zombie a little room because it can move
         rng = np.random.default_rng(scenario_seed)
         yaw = rng.uniform(-180, 180)
         max_radius = config["environment"]["arena_radius"] - 2
@@ -114,7 +114,7 @@ def run_checks(config, seed, port, max_decisions):
                                      "statistic_health_points": info["damage_taken"]}
 
         stage("actual_attack_kill_and_wave_transition")
-        # Put a full-health zombie in place and hold it still so this checks combat controls
+        # put a full-health zombie in place and hold it still so this checks combat controls
         # no /damage, /kill, health edits or stronger weapons to make the combat checks pass
         enemy_uuid = env.state.entities[0].uuid
         env._raw.add_commands([

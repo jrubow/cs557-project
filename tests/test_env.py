@@ -1,4 +1,4 @@
-"""Check where tasks start and stop, dont launch Minecraft or a training job"""
+"""check where tasks start and stop, dont launch Minecraft or a training job"""
 
 from types import SimpleNamespace
 import math

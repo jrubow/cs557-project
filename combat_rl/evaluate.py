@@ -17,7 +17,7 @@ METRICS = ["waves_completed", "success", "kills", "damage_dealt", "damage_taken"
 
 
 def scenario_start(config, split, episodes, override=None):
-    """Keep practice seeds below the held-out cutoff even when somebody changes the settings"""
+    """keep practice seeds below the held-out cutoff even when somebody changes the settings"""
     first = config["evaluation"][split + "_seed"] if override is None else override
     lower = config["evaluation"][split + "_seed"]
     if episodes < 1 or first < lower:
@@ -150,7 +150,7 @@ def main():
                                      health=before.health, x=before.x, z=before.z,
                                      yaw=before.yaw, pitch=before.pitch,
                                      nearest_distance="", nearest_bearing="", nearest_pitch_error="")
-                        # These extra true-state numbers are just for checking, the agent does not get them
+                        # these extra true-state numbers are just for checking, the agent does not get them
                         if before.entities:
                             nearest = min(before.entities, key=lambda e: (e.x-before.x)**2 + (e.z-before.z)**2)
                             dx, dz = nearest.x-before.x, nearest.z-before.z
