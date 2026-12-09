@@ -12,5 +12,3 @@ scripts/analyze_attack_timing.py -text
 *.zip binary
 *.gz binary
 *.mp4 binary
-# The original human event log contains CRCRLF lines.
-recordings/human-42-kills.events.txt -whitespace

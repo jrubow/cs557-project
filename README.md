@@ -130,11 +130,12 @@ load files. No saved measurements were relabeled or changed during cleanup.
 | [Human endless: 42 kills](recordings/human-42-kills.mp4) | One experienced player's recorded attempt with normal Minecraft controls |
 
 Both agent videos use the earlier SB3-trained policies. The own-PPO continuation
-checkpoints are separate examples. Both agent videos have episode JSONs; the
-42-kill video also has the per-frame CSV used for attack-timing analysis.
-The human clip has its protocol, result, event log, and video
-verification. The human and agent share arena/equipment rules but use different
-observation and control interfaces.
+checkpoints are separate examples. The `recordings/` folder contains only these
+three MP4 files. The original agent's 42-kill episode configuration and frame log
+are in `sample_runs/showcase_42/`, where the human-arena generator and attack-timing
+analysis can read them. Other recording sidecars remain on the backup branch.
+The human and agent share arena/equipment rules but use different observation
+and control interfaces.
 
 ## Offline checks and analysis
 

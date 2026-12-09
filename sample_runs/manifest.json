@@ -308,50 +308,25 @@
       "sha256": "af3d78b95390fbad8838ca4bcd40a52709002dca83d68927a00f756fab5325a8",
       "bytes": 33749935
     },
-    "recordings/batch-42-kills.episode.json": {
-      "original_path": "reports/meeting-20261125/media/batch-42-kills.episode.json",
-      "sha256": "1a87cf3f032a07faf63b38218405d3d0d416050d2eaa629622f8d55cdd2802b9",
-      "bytes": 15110
-    },
-    "recordings/batch-42-kills.frames.csv": {
-      "original_path": "reports/meeting-20261125/media/batch-42-kills.frames.csv",
-      "sha256": "8303bb460e1cad709005dae974e98140ea230a3187c592903e94f3fa17241bd6",
-      "bytes": 572801
-    },
     "recordings/five-wave-clear.mp4": {
       "original_path": "reports/meeting-20261125/media/five-wave-clear.mp4",
       "sha256": "516f327ce45075798bf2223e9c7f72eb2c460f968d6eae215f103747e2e9f66b",
       "bytes": 11795549
-    },
-    "recordings/five-wave-clear.episode.json": {
-      "original_path": "reports/meeting-20261125/media/five-wave-clear.episode.json",
-      "sha256": "d15e7d5856793daa55e83e13cf312dc674807aef0e4c585ab556c7b0a07f65e8",
-      "bytes": 9751
     },
     "recordings/human-42-kills.mp4": {
       "original_path": "reports/poster-20261129/human-comparison/human-42-kills.mp4",
       "sha256": "09213229ee1ccb6ce774f71ac9df3b107b99406297ede16c66b97197eeb04b0c",
       "bytes": 53411153
     },
-    "recordings/human-42-kills.result.json": {
-      "original_path": "reports/poster-20261129/human-comparison/human-result.json",
-      "sha256": "02739bbf20a51b00ac36a5894fb399e6f96833f9029aaefacda587bac067c954",
-      "bytes": 509
+    "sample_runs/showcase_42/episode.json": {
+      "original_path": "reports/meeting-20261125/media/batch-42-kills.episode.json",
+      "sha256": "1a87cf3f032a07faf63b38218405d3d0d416050d2eaa629622f8d55cdd2802b9",
+      "bytes": 15110
     },
-    "recordings/human-42-kills.protocol.json": {
-      "original_path": "reports/poster-20261129/human-comparison/human-protocol.json",
-      "sha256": "84eb904bd81304b8f68f097226da86a0c9887eccf1d1b133e84ed0a931e44e5a",
-      "bytes": 105422
-    },
-    "recordings/human-42-kills.events.txt": {
-      "original_path": "reports/poster-20261129/human-comparison/human-events.txt",
-      "sha256": "c410b16d69274ab423abd647704a4c28e5643f5834490988000ad6552404010f",
-      "bytes": 377
-    },
-    "recordings/human-42-kills.verification.json": {
-      "original_path": "reports/poster-20261129/human-comparison/video-verification.json",
-      "sha256": "b8f0895174d7cc0347dc2c5f0dcb043f15b846131eea2a265450bdda68101bab",
-      "bytes": 616
+    "sample_runs/showcase_42/frames.csv": {
+      "original_path": "reports/meeting-20261125/media/batch-42-kills.frames.csv",
+      "sha256": "8303bb460e1cad709005dae974e98140ea230a3187c592903e94f3fa17241bd6",
+      "bytes": 572801
     }
   }
 }

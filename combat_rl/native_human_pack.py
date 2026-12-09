@@ -150,7 +150,7 @@ def main():
     args=parser.parse_args()
     import nbtlib
     root=Path(__file__).resolve().parents[1]
-    demo=json.loads((root/'recordings/batch-42-kills.episode.json').read_text())
+    demo=json.loads((root/'sample_runs/showcase_42/episode.json').read_text())
     args.output.mkdir(parents=True,exist_ok=False)
     pack=args.output/'datapacks/cs557_human'
     plan=build_pack(pack,demo['model_config'],demo['scenario_seed'],qa=args.qa)

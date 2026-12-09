@@ -104,7 +104,7 @@ def aggregate(episodes):
 
 
 def main(output, traces=()):
-    sources=[('showcase-42',ROOT/'recordings/batch-42-kills.frames.csv',read_video)]
+    sources=[('showcase-42',ROOT/'sample_runs/showcase_42/frames.csv',read_video)]
     sources += [(p.parent.name,p,read_trace) for p in traces]
     if len({name for name,_,_ in sources}) != len(sources):
         raise ValueError('Use uniquely named parent folders for additional traces')
