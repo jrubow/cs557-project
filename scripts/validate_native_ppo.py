@@ -65,7 +65,7 @@ def main():
     args=parser.parse_args()
     torch.set_num_threads(1)
     root=Path(__file__).resolve().parents[1]
-    folder=root/'reports/meeting-20261125/checkpoints'
+    folder=root/'sample_runs/sb3_reference'
     rows=[compare(folder/name/'final.zip') for name in ('C_1M_seed0','survival10_4M_seed0','batch_plus1M_seed0')]
     result=dict(status='passed',scope='Network conversion and one shared-minibatch optimizer update; no simulator or learning-performance claim',
                 implementation_source_sha256=source_hashes(),records=rows)

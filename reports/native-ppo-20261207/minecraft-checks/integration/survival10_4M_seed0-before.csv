@@ -1,4 +1,0 @@
-scenario_seed,episode_return,waves_completed,kills,success,damage_dealt,damage_taken,elapsed_steps,elapsed_seconds,terminal_reason,batches_completed
-59100,64.843,4,10,False,238.1,21.0,296,59.1,death,
-59101,44.710000000000115,3,7,False,180.29999999999998,21.0,217,43.25,death,
-59102,93.77699999999977,5,15,True,294.1,16.799999999999997,337,67.4,success,

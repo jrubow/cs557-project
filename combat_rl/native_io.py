@@ -31,7 +31,7 @@ def write_json(path, value):
 def source_hashes(root=None):
     root = Path(root or Path(__file__).resolve().parents[1])
     files = list((root/'combat_rl').glob('*.py')) + list((root/'configs').glob('*.json'))
-    files += [root/'scripts'/name for name in ('windows_run.py', 'run_native_study.py')]
+    files += list((root/'scripts').glob('*.py'))
     return {p.relative_to(root).as_posix(): sha256(p) for p in sorted(files) if p.is_file()}
 
 

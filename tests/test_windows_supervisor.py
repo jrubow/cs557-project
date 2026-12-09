@@ -1,5 +1,6 @@
 """Supervisor receipts survive cleanup exceptions and record real child exits."""
 import os
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -7,7 +8,6 @@ import unittest
 from unittest.mock import Mock,patch
 
 from scripts import windows_run as w
-from scripts.queue_optimization_windows import read_json,clean_supervisor
 
 
 class SupervisorTests(unittest.TestCase):
@@ -38,7 +38,7 @@ class SupervisorTests(unittest.TestCase):
                 path=Path(tmp)/f'{code}.log'
                 record=w.supervise([sys.executable,'-c',f'print("child"); raise SystemExit({code})'],
                                    os.environ.copy(),path,30)
-                self.assertEqual(read_json(path.with_suffix('.status.json')),record)
+                self.assertEqual(json.loads(path.with_suffix('.status.json').read_text()),record)
                 self.assertEqual(record['exit_code'],code)
                 self.assertEqual(record['child_exit_code'],code)
                 self.assertEqual(record['remaining_descendant_pids'],[])
@@ -59,8 +59,9 @@ class SupervisorTests(unittest.TestCase):
             self.assertEqual(record['child_exit_code'],0)
             self.assertEqual(record['exit_code'],1)
             self.assertTrue(record['supervisor_errors'])
-            with self.assertRaisesRegex(RuntimeError,'unclean'):
-                clean_supervisor(path.with_suffix('.status.json'))
+            saved=json.loads(path.with_suffix('.status.json').read_text())
+            self.assertEqual(saved['exit_code'],1)
+            self.assertTrue(saved['supervisor_errors'])
 
 
 if __name__=='__main__':

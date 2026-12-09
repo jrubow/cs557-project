@@ -1,9 +1,0 @@
-{
-  "files": {
-    "prepared-protocol.json": "ee0b1de36566271a18365f99646545c5b759c104c56da3044fe03a042d1ae123",
-    "prepared-source.zip": "1ce794339d06ad6b0371280b231418d023e79cd4041a75efc5b573bf32237725",
-    "readiness.json": "f2bb68a6de9bfce86412038f2ecf73c388ed57cb73290bc55359c3bc237eeb68",
-    "runtime-estimate.json": "0b728eb9dd824a8fb3de3bafed4f29183686475a8fe2472021e49a9e0a12f083"
-  },
-  "note": "Prepared five-seed deadline study; no new results yet. All source hashes and copied native checkpoints verified."
-}

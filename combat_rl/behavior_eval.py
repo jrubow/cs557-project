@@ -14,7 +14,7 @@ from .survival_task import make_environment, validate_spec
 from .task import NO_OP_ACTION
 from .telemetry import CombatTelemetry
 from .train import read_checkpoint, runtime_metadata
-from scripts.queue_optimization_windows import sha256, write_json
+from .native_io import sha256, write_json
 
 
 class BehaviorTap:

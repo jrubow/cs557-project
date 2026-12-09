@@ -12,7 +12,7 @@ from combat_rl.config import load_config
 from combat_rl.endless import EndlessCombatEnv
 from combat_rl import survival_task as task
 from combat_rl.train import save_checkpoint, read_checkpoint
-from scripts.queue_optimization_windows import sha256
+from combat_rl.native_io import sha256
 from test_env import Backend
 
 

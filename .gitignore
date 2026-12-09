@@ -8,3 +8,8 @@ videos/
 *.log
 .DS_Store
 build/
+# Local historical artifacts are retained only on the backup branch.
+reports/
+docs/
+native-human/
+playtest/

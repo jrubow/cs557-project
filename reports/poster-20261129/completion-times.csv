@@ -1,8 +1,0 @@
-model,episodes,successes,mean_seconds,median_seconds,q25_seconds,q75_seconds
-batch_plus1M_seed0,50,16,64.471875,63.849999999999994,62.75,66.0
-parent_2M_seed0,50,0,,,,
-parent_2M_seed1,50,0,,,,
-parent_2M_seed2,50,0,,,,
-survival10_4M_seed0,50,14,63.746428571428574,62.975,62.35,65.2
-survival10_4M_seed1,50,8,67.6375,68.2,66.1875,68.9
-survival10_4M_seed2,50,2,70.15,70.15,70.15,70.15

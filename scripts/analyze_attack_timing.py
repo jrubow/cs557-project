@@ -103,15 +103,16 @@ def aggregate(episodes):
     return result
 
 
-def main(output):
-    base=ROOT/'reports/meeting-20261125'
-    sources=[('showcase-42',base/'media/batch-42-kills.frames.csv',read_video)]
-    sources += [(p.name,p/'ticks.csv.gz',read_trace) for p in sorted((base/'evidence/behavior').iterdir())
-                if (p/'ticks.csv.gz').exists()]
+def main(output, traces=()):
+    sources=[('showcase-42',ROOT/'recordings/batch-42-kills.frames.csv',read_video)]
+    sources += [(p.parent.name,p,read_trace) for p in traces]
+    if len({name for name,_,_ in sources}) != len(sources):
+        raise ValueError('Use uniquely named parent folders for additional traces')
     output.mkdir(parents=True,exist_ok=True)
     per_episode, per_attack, records, hashes=[],[],[],{}
     for name,path,reader in sources:
-        hashes[path.relative_to(ROOT).as_posix()]=sha256(path)
+        source=path.resolve().relative_to(ROOT).as_posix() if path.resolve().is_relative_to(ROOT) else str(path.resolve())
+        hashes[source]=sha256(path)
         data=reader(path)
         variants={}
         for window in (2,3,4):
@@ -124,13 +125,13 @@ def main(output):
                     per_episode.append(dict(dataset=name,scenario_seed=seed,**result))
                     per_attack.extend(dict(dataset=name,scenario_seed=seed,**r) for r in requests)
             variants[str(window)]=aggregate(episodes)
-        records.append(dict(dataset=name,source=path.relative_to(ROOT).as_posix(),primary=variants['3'],sensitivity=variants))
+        records.append(dict(dataset=name,source=source,primary=variants['3'],sensitivity=variants))
     showcase=next(r for r in records if r['dataset']=='showcase-42')['primary']
     assert showcase['attack_requests']==353 and showcase['critical_cues']==93
     assert abs(showcase['total_damage']-858.7)<1e-6
-    # The archived behavior set has 170 episodes, plus the one recorded showcase.
-    assert sum(r['primary']['episodes'] for r in records)==171
-    report=dict(date='2026-12-08',design='Retrospective observational analysis; no new simulator runs.',
+    report=dict(design='Retrospective observational analysis; no new simulator runs.',
+        scope='Selected 42-kill recording and any explicitly supplied additional traces.',
+        episodes=sum(r['primary']['episodes'] for r in records),
         method=dict(cooldown_ticks=12,game_ticks_per_second=20,iron_sword_attack_speed=1.6,
           rationale='Cooldown T=20/1.6=12.5 ticks; damage strength uses min(1,(elapsed+0.5)/T), making a 12-tick gap sufficient in the documented formula. The counter itself was not logged.',
           source='https://minecraft.wiki/w/Melee_attack',primary_feedback_window_ticks=[0,3],sensitivity_windows=[2,3,4],
@@ -147,8 +148,8 @@ def main(output):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    focus=['showcase-42','batch-selected','history-c100000','history-c1000000','history-survival10_4000000']
-    labels=['42-kill video','Endless policy\n20 episodes','C at 102k\n10 episodes','C at 1M\n10 episodes','Survival at 4M\n10 episodes']
+    focus=[record['dataset'] for record in records]
+    labels=['42-kill video' if name=='showcase-42' else name for name in focus]
     fig,ax=plt.subplots(figsize=(8.5,3.6),layout='constrained')
     for shift,group,color,label in [(-.19,'cooldown_spaced','#315e9b','At least 12 ticks'),(.19,'early','#9a5634','Under 12 ticks')]:
         values=[next(r for r in records if r['dataset']==name)['primary'][group]['damage_association_percent'] or 0 for name in focus]
@@ -165,5 +166,7 @@ def main(output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=ROOT/'reports/attack-timing-20261208')
-    main(parser.parse_args().output)
+    parser.add_argument('--output',type=Path,default=ROOT/'results/attack-timing')
+    parser.add_argument('--trace',type=Path,action='append',default=[],help='Additional behavior ticks.csv.gz; repeat for multiple datasets')
+    args=parser.parse_args()
+    main(args.output,args.trace)

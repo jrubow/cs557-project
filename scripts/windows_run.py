@@ -15,7 +15,7 @@ import time
 import psutil
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.queue_optimization_windows import write_json
+from combat_rl.native_io import write_json
 
 
 def original_processes_alive(processes):
