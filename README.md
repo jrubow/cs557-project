@@ -53,7 +53,7 @@ The first CraftGround launch downloads/builds its Minecraft runtime and requires
 network access. Only one Minecraft environment should run at a time.
 
 For Linux, use `environment.yml` and the same pip extras. A working X/OpenGL
-session is needed; `scripts/headless.sh` can wrap commands when Xvfb is available.
+session is needed.
 
 ## Run our PPO
 
