@@ -1,4 +1,4 @@
-"""Small persistence/provenance helpers for the project-owned PPO study."""
+"""Save the PPO stuff and remember where it came from"""
 import hashlib
 import importlib.metadata
 import json
@@ -48,8 +48,8 @@ def runtime_metadata():
 
 def save_checkpoint(agent, path, metadata):
     path = Path(path)
-    # Preserve the last valid save across a crash between replacing .pt and .json.
-    # If interrupted while copying this backup, the current latest is still valid.
+    # keep the last good save in case it crashes between saving .pt and .json
+    # If the backup copy gets interrupted, the current latest save is still okay
     sidecar = path.with_suffix('.json')
     if path.name == 'latest.pt' and path.exists() and sidecar.exists():
         previous = json.loads(sidecar.read_text(encoding='utf-8'))

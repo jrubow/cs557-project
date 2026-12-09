@@ -1,7 +1,7 @@
-"""Shared episode reader, binning and plotting for every training implementation.
+"""read episode logs, put them in bins and draw the training squiggles
 
-Input is episodes.csv, as written by our PPO or by the archival log converter.
-No trainer is imported and no environment is started by this module.
+Use episodes.csv from our PPO or the converted old logs
+this does not import a trainer or start Minecraft
 """
 import argparse
 import csv
@@ -37,12 +37,12 @@ def read_episodes(path):
 
 
 def episode_bins(rows, *, width=50_000, end_step=None, overflow='drop'):
-    """Equal-action bins of completed episodes, with explicit endpoint handling.
+    """put finished episodes into equal-size action bins
 
-    drop preserves the poster's exact 1M window; fold preserves the paper's
-    inclusion of the final rollout's small action-budget overshoot.
-    Missing measurements remain blank, never zero. Partial resumed attempts
-    must be filtered at their retained checkpoint before calling this function.
+    drop keeps the poster's exact 1M window, fold keeps the last rollout's little overshoot
+    that fold choice is what the paper used
+    Missing numbers stay blank, they do not turn into zeros
+    trim interrupted attempts at the checkpoint we kept before calling this
     """
     if width <= 0 or overflow not in ('drop', 'fold'):
         raise ValueError('Invalid bin width or overflow policy')
@@ -64,7 +64,7 @@ def episode_bins(rows, *, width=50_000, end_step=None, overflow='drop'):
         record = dict(end_step=end, episodes=len(episodes))
         for source, target in [('waves_completed', 'waves'), ('kills', 'kills')]:
             values = [float(r[source]) for r in episodes if r.get(source, '') != '']
-            # Avoid averaging over a changing subset when a metric is missing.
+            # missing a number, dont quietly average only whichever episodes have it
             record[target] = statistics.mean(values) if len(values) == len(episodes) else ''
         result.append(record)
     return result

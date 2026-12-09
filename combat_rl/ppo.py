@@ -1,8 +1,8 @@
-"""Project-owned PPO: networks, action distributions, GAE, rollout and updates.
+"""our PPO bits, networks pick buttons and guess values, then GAE and updates do the learning
 
-Algorithm: Schulman et al., PPO (2017), https://arxiv.org/abs/1707.06347
-Advantages: Schulman et al., GAE, https://arxiv.org/abs/1506.02438
-Uses PyTorch for tensors/autodiff/Adam; no RL-library training components.
+PPO paper: Schulman et al., PPO (2017), https://arxiv.org/abs/1707.06347
+GAE paper: Schulman et al., GAE, https://arxiv.org/abs/1506.02438
+PyTorch does tensors, gradients and Adam, the RL training bits are ours
 """
 from dataclasses import asdict, dataclass
 import math
@@ -56,7 +56,7 @@ class PPOSettings:
 
 
 class ActorCritic(nn.Module):
-    """Independent Tanh actor/critic MLPs and seven categorical action heads."""
+    """Two separate Tanh MLPs for picking actions and guessing value, with seven action-choice heads"""
     def __init__(self, obs_size, action_sizes, hidden_sizes=(128, 128)):
         super().__init__()
         self.spec = dict(obs_size=int(obs_size), action_sizes=list(map(int, action_sizes)),
@@ -108,11 +108,12 @@ class ActorCritic(nn.Module):
 
 
 def advantages_and_returns(rewards, values, next_values, terminated, truncated, gamma, gae_lambda):
-    """Bootstrap truncations from their final observation; never cross a reset.
+    """time limit hit, use the last observation's value guess before the reset
 
-    delta[t] = r[t] + gamma * V(next[t]) * (1-terminated[t]) - V(obs[t]).
-    A[t] = delta[t] + gamma * lambda * (1-done[t]) * A[t+1].
-    Rollout boundaries bootstrap too. True terminal states always have zero V.
+    delta[t] = r[t] + gamma * V(next[t]) * (1-terminated[t]) - V(obs[t])
+    A[t] = delta[t] + gamma * lambda * (1-done[t]) * A[t+1]
+    Use a next-state value guess at rollout ends too, a real terminal state gets zero
+    dont carry the advantage from one episode into the next one
     """
     rewards, values, next_values = [np.asarray(x, dtype=np.float32) for x in (rewards, values, next_values)]
     terminated, truncated = [np.asarray(x, dtype=bool) for x in (terminated, truncated)]
@@ -131,7 +132,7 @@ def advantages_and_returns(rewards, values, next_values, terminated, truncated, 
 
 
 def ppo_loss(model, observations, actions, old_log_probs, advantages, returns, settings):
-    """Clipped policy surrogate plus squared value error minus entropy bonus."""
+    """Clip the policy ratio bit, add squared value error, subtract the entropy bonus"""
     values, log_probs, entropy = model.evaluate_actions(observations, actions)
     if advantages.numel() < 2:
         raise ValueError("Advantage normalization needs at least two samples")
@@ -231,7 +232,7 @@ class NativePPO:
 
 
 class RolloutCollector:
-    """One Gymnasium environment. Reset observations never enter bootstrap values."""
+    """one Gymnasium environment, dont sneak the reset observation into the end-of-episode value guess"""
     def __init__(self, env, agent, seed, episode_callback=None, progress_callback=None):
         self.env, self.agent = env, agent
         self.episode_callback, self.progress_callback = episode_callback, progress_callback

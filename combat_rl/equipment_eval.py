@@ -1,4 +1,4 @@
-"""Predeclared, frozen-policy equipment transfer experiment; never trains/selects."""
+"""Try the gear settings we picked beforehand with saved agents, no training or picking winners here"""
 import argparse
 import copy
 import csv

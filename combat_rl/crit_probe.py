@@ -1,4 +1,4 @@
-"""Validate critical-sound telemetry with labeled scripted controls, not PPO data."""
+"""make scripted test bonks with known labels and check the crit sounds, this is not PPO data"""
 import argparse
 import copy
 import json

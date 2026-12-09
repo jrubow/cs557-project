@@ -1,4 +1,4 @@
-"""Native Windows startup under our process-tree supervisor."""
+"""start on Windows with our helper watching the child processes"""
 import os
 
 
@@ -6,9 +6,9 @@ def configure_supervised_windows_ipc():
     if os.name != 'nt' or os.environ.get('CS557_SUPERVISED_WINDOWS') != '1':
         return False
     from craftground.environment.socket_ipc import SocketIPC
-    # CraftGround's routine scans open files for Unix /tmp/minecraftrl_ sockets
-    # across every process. Native Windows uses TCP, and open_files() can stall
-    # on unrelated handles. windows_run owns/cleans this job's descendants;
-    # queue workers separately require an idle Minecraft runtime and TCP port.
+    # CraftGround looks through every process for Unix /tmp/minecraftrl_ sockets
+    # Windows uses TCP, open_files() can get stuck poking at unrelated handles
+    # let windows_run clean up this job and its child processes instead
+    # Queue workers checked for a free Minecraft runtime and TCP port before starting
     SocketIPC.remove_orphan_java_processes = lambda self: None
     return True

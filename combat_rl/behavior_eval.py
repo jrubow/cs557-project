@@ -1,4 +1,4 @@
-"""Matched, inference-only behavior traces; never inject diagnostic state into PPO."""
+"""watch saved agents on matching scenarios, the extra checking info never goes into PPO"""
 import argparse
 import csv
 import faulthandler
@@ -91,7 +91,7 @@ def evaluate(args):
                         action = env.action_space.sample()
                     else:
                         action = NO_OP_ACTION.copy()
-                        action[-1] = 1  # Explicit steady-attack reference, not a reconstructed PPO checkpoint.
+                        action[-1] = 1  # this baseline just keeps bonking, it is not a rebuilt PPO checkpoint
                     observation,_,done,truncated,info = env.step(action)
                     if done or truncated:
                         break

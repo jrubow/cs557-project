@@ -1,4 +1,4 @@
-"""Shared experiment settings. A JSON file may override individual defaults."""
+"""The settings live here, a JSON file can swap out whichever defaults we want"""
 
 import copy
 import json

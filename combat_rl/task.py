@@ -1,4 +1,4 @@
-"""Small, simulator-independent pieces of the combat task."""
+"""Little combat-task bits that work without running the simulator"""
 
 from dataclasses import dataclass, field
 import math
@@ -33,21 +33,21 @@ class State:
     health: float = 20.0
     is_dead: bool = False
     entities: list[Entity] = field(default_factory=list)
-    # Cumulative player statistics. Damage is health points, not Minecraft's
-    # integer statistic units (the simulator adapter divides those by ten).
+    # player stats added up so far, damage here is in health points
+    # The simulator adapter divides Minecraft damage stat numbers by ten to get that
     damage_dealt: float = 0.0
     damage_taken: float = 0.0
     kills: int = 0
 
 
 def encode_frame(state, wave, config, restricted=False):
-    """Return bounded player features and five nearest live enemy slots.
+    """player numbers and slots for the nearest five living zombies, keep the numbers bounded
 
-    Minecraft yaw zero faces +Z; positive yaw turns toward -X. Each enemy
-    slot is [right, forward, up, health, present]. Empty slots contain zeros.
-    Restricted observations apply a horizontal field of view, without ray
-    tracing. Hidden entities are removed before sorting and never affect
-    visible slots. Enemy counts and cumulative reward statistics are omitted.
+    Minecraft yaw zero faces +Z, positive yaw turns toward -X
+    Each zombie slot is [right, forward, up, health, present], empty ones get zeros
+    the limited view checks how far left or right a guy is, it does not do ray tracing
+    Hide enemies before sorting so hidden guys cannot push visible guys out of slots
+    leave enemy counts and the running reward stats out of this
     """
     env = config["environment"]
     radius = float(env["arena_radius"])
@@ -95,17 +95,17 @@ def _validated_action(action):
 
 
 def normalize_action(action):
-    """Encode previous categorical choices as seven bounded history features."""
+    """Take the seven choices in the last action and squish each into a bounded history number"""
     values = _validated_action(action)
     return (2.0 * values / (COMPACT_NVECS - 1) - 1.0).astype(np.float32)
 
 
 def action_to_craftground(action):
-    """Translate the compact action into CraftGround's complete V2 action dict.
+    """turn our little action into the full CraftGround V2 action dict
 
-    Dimensions: move (still/forward/back), strafe (still/left/right), yaw,
-    pitch, jump, sprint, attack. Camera changes are degrees for one game tick;
-    the environment applies them only once when repeating an action.
+    Choices are move (still/forward/back), strafe (still/left/right), yaw,
+    pitch, jump, sprint, attack
+    Camera changes are degrees for one game tick, only do them once when repeating an action
     """
     move, strafe, yaw, pitch, jump, sprint, attack = _validated_action(action)
     result = dict.fromkeys(
@@ -123,12 +123,12 @@ def action_to_craftground(action):
 
 
 def reward(prev, state, wave_completed, died, config, shaped=True, elapsed_ticks=1):
-    """Reward player-attributed statistic deltas, outcomes, and elapsed ticks.
+    """give rewards for changes in player stats, fight outcomes and time spent
 
-    Counter resets never produce negative damage or kills. Setup/respawn
-    observations must become the new baseline in the environment, rather than
-    being rewarded. Death is an event supplied by the environment, so its
-    penalty is applied exactly once at termination.
+    If counters reset, dont make up negative damage or negative kills
+    setup and respawn observations become the new starting numbers in the environment
+    They do not earn rewards, the environment tells us when death happens
+    apply the death penalty just once when the episode ends
     """
     if elapsed_ticks < 0:
         raise ValueError("elapsed_ticks must be nonnegative")

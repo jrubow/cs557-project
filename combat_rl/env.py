@@ -1,4 +1,4 @@
-"""A small Gymnasium task wrapper around the real CraftGround simulator."""
+"""hook the Gymnasium task up to real CraftGround Minecraft"""
 
 from collections import deque
 import math
@@ -9,7 +9,7 @@ import numpy as np
 from .task import (COMPACT_NVECS, FRAME_SIZE, NO_OP_ACTION, Entity, State,
                    action_to_craftground, encode_frame, normalize_action, reward)
 
-ENTITY_RANGE = 64  # Covers opposite corners, even at the largest supported arena size.
+ENTITY_RANGE = 64  # Big enough to see between opposite corners even in the biggest arena we support
 FLOOR_Y = 64
 
 
@@ -35,7 +35,7 @@ def arena_commands(config):
 
 def read_state(observation):
     full = observation["full"]
-    # Missing counters are a configuration/integration error, not a zero reward.
+    # missing counters means something broke, dont just pretend the reward is zero
     if not {"damage_dealt", "damage_taken"} <= full.misc_statistics.keys():
         raise RuntimeError("CraftGround did not supply the requested damage statistics")
     if "zombie" not in full.killed_statistics or ENTITY_RANGE not in full.surrounding_entities:
@@ -64,7 +64,7 @@ class CombatEnv(gym.Env):
         self.history = deque(maxlen=self.settings["history"])
         size = self.settings["history"] * (FRAME_SIZE + len(COMPACT_NVECS))
         self.observation_space = gym.spaces.Box(-1.0, 1.0, (size,), dtype=np.float32)
-        self._raw = backend  # Injected only by the lightweight state-machine test.
+        self._raw = backend  # The little state-machine test puts its fake backend here
         self.training_step = 0
         self._done = True
         self.state = None
@@ -107,8 +107,8 @@ class CombatEnv(gym.Env):
     def _spawn_commands(self, wave):
         e = self.settings
         encounter = None
-        # Training-only scaffolding for the first encounter. Evaluation always
-        # retains the original full spawn range and random orientation.
+        # make the first fight easier only during training
+        # Tests still use the whole original spawn range and a random facing direction
         if not self.evaluation and wave == 1:
             for stage in e.get("encounter_curriculum", []):
                 if self.training_step >= stage[0]:
@@ -168,13 +168,13 @@ class CombatEnv(gym.Env):
         self.elapsed_steps = self.elapsed_ticks = 0
         self.totals = {"kills": 0, "damage_dealt": 0.0, "damage_taken": 0.0}
         self._raw.reset(options={"fast_reset": True})
-        # extra_commands on reset are ignored on first launch in CraftGround 2.7.4.
-        # Use the same command path on first launch and subsequent fast resets.
+        # CraftGround 2.7.4 ignores reset extra_commands on its first launch, oops
+        # send commands the same way for first launch and later fast resets
         yaw = self.np_random.uniform(-180, 180)
         noop = action_to_craftground(NO_OP_ACTION)
         self._raw.add_commands(self._loadout_commands(yaw))
-        # Fast reset kills the player. Let asynchronous statistic updates settle
-        # before spawning enemies, so respawn damage never earns a combat penalty.
+        # Fast reset kills the player, wait for the stat numbers to catch up first
+        # then spawn zombies so the agent does not get blamed for respawn damage
         previous_counters = None
         stable_ticks = 0
         for _ in range(40):
@@ -221,7 +221,7 @@ class CombatEnv(gym.Env):
             tick_action = dict(command)
             if tick:
                 tick_action["camera_yaw"] = tick_action["camera_pitch"] = 0.0
-            # CraftGround mouse buttons are edge-triggered: release between clicks.
+            # let go between clicks or CraftGround will not see a new mouse press
             tick_action["attack"] = int(tick == 0 and command["attack"] and not self._attack_held)
             self._attack_held = bool(tick_action["attack"])
             raw, *_ = self._raw.step(tick_action)
@@ -249,7 +249,7 @@ class CombatEnv(gym.Env):
                 break
         self.elapsed_steps += 1
         if not self.evaluation:
-            # DummyVecEnv resets immediately after step(), before the callback.
+            # DummyVecEnv already resets after step() before our callback gets a turn
             self.training_step += 1
         truncated = not terminated and self.elapsed_steps >= self.settings["max_episode_steps"]
         if truncated:

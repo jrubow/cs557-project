@@ -1,7 +1,7 @@
-"""Record a fresh five-wave episode or a separate endless demonstration.
+"""Record a new five-wave fight or a separate endless demo
 
-Run with the train and video extras installed, and only when no other simulator
-is using this runtime. RGB frames are diagnostic output, never policy input.
+install the train and video extras first, only one simulator can use this runtime at a time
+The RGB pictures are for watching, the agent does not see them
 """
 import argparse
 import copy
@@ -19,7 +19,7 @@ from combat_rl.train import read_checkpoint, runtime_metadata
 
 
 class FrameTap:
-    """Observe completed raw ticks without adding actions or changing responses."""
+    """watch finished raw ticks, dont add buttons or change what comes back"""
 
     def __init__(self, backend):
         self.backend = backend
@@ -122,8 +122,8 @@ def main():
     started = time.perf_counter()
     try:
         backend = env._make_backend()
-        # This message has not been sent yet. Only the diagnostic display changes;
-        # policy observations/actions and task settings remain the saved ones.
+        # This message has not gone out yet, just change the display for watching
+        # keep the saved policy observations, actions and task settings the same
         backend.initial_env.isHudHidden = args.hide_game_hud
         backend.initial_env_message.hudHidden = args.hide_game_hud
         assert backend.ipc.initial_environment is backend.initial_env_message
@@ -161,7 +161,7 @@ def main():
             if args.mode in ('endless', 'batch'):
                 row.update(active_enemies=len(state.entities), spawn_commands_issued=env.spawn_commands_issued)
             if args.mode == 'batch':
-                # Callback runs immediately before the task consumes this tick.
+                # the callback goes right before the task reads this tick
                 clear_now = (not state.is_dead and state.health > 0 and not state.entities
                              and state.kills-env._batch_kills_start >= args.batch_size)
                 row['batches_completed'] = env.batches_completed+int(clear_now)

@@ -1,4 +1,4 @@
-"""Build a vanilla-control, single-attempt endless-batch Minecraft 1.21 world."""
+"""make a Minecraft 1.21 world for one endless-group try with normal human controls"""
 import argparse
 import copy
 import hashlib

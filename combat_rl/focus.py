@@ -1,4 +1,4 @@
-"""Passive UUID/health observations of focus fire; never infer death from absence."""
+"""Watch zombie IDs and health to check who gets bonked, a missing zombie is not automatically dead"""
 from collections import Counter
 import statistics
 
@@ -77,12 +77,12 @@ class FocusTracker:
         current, hits, deaths = healths(full), [], []
         for uid, hp in current.items():
             if uid not in self.records:
-                if hp <= 0:  # A previously unobserved corpse has no measurable start.
+                if hp <= 0:  # already dead when we first saw it, so we dont know when its damage started
                     continue
                 self._new(uid, hp)
             record = self.records[uid]
             if record['death_tick'] is not None:
-                continue  # A lingering corpse is one death, not one per tick.
+                continue  # Dead guy still there, count its death once instead of every tick
             if uid not in self.previous and record['first_seen_tick'] != self.tick:
                 record['observation_gap'] = True
             previous_hp = self.previous.get(uid)
@@ -111,7 +111,7 @@ class FocusTracker:
             self.counts['entity_health_loss_events'] += len(hits)
             if len(hits) > 1:
                 self.counts['multi_target_damage_ticks'] += 1
-                self.last_target = None  # No ordering/primary target is observable for a sweep.
+                self.last_target = None  # a sweep hit several guys, we cant tell the order or the main target here
             else:
                 uid = hits[0]
                 previous_still_known = (uid == self.last_target or current.get(self.last_target,0)>0)

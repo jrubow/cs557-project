@@ -1,7 +1,8 @@
-"""Explicitly import our known SB3 2.7.1 MLP checkpoints into native PPO.
+"""put our known SB3 2.7.1 MLP saves into our PPO
 
-Reads tensor state dictionaries with weights_only=True. No SB3 import, cloudpickle
-execution, or training. Imported checkpoints retain their original provenance.
+Read tensor state dictionaries with weights_only=True
+No importing SB3, running cloudpickle, or training in this step
+Keep the label saying where the old weights came from
 """
 import argparse
 import io

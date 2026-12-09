@@ -1,4 +1,4 @@
-"""A simple controller using exactly the same observation as PPO."""
+"""a little rule-following controller, it gets exactly the same observations as PPO"""
 
 import math
 
@@ -8,7 +8,7 @@ from combat_rl.task import FRAME_SIZE, NO_OP_ACTION, PITCH_DEGREES, YAW_DEGREES
 
 
 def latest_frame(observation):
-    """History is oldest first; each chunk is a frame followed by an action."""
+    """Old stuff comes first, each history chunk is a frame then an action"""
     return np.asarray(observation)[-(FRAME_SIZE + 7):-7]
 
 
@@ -18,7 +18,7 @@ def choose_action(observation, step, config):
     enemies = frame[7:].reshape(-1, 5)
     enemies = enemies[enemies[:, 4] > 0.5]
     if len(enemies) == 0:
-        action[2] = 3  # Search by turning ten degrees right.
+        action[2] = 3  # turn ten degrees right and look for a guy
         return action
     radius = config["environment"]["arena_radius"]
     enemy = min(enemies, key=lambda row: row[0] ** 2 + row[1] ** 2)
@@ -26,7 +26,7 @@ def choose_action(observation, step, config):
     distance = math.hypot(right, forward)
     bearing = math.degrees(math.atan2(right, forward))
     action[2] = int(np.argmin(np.abs(np.asarray(YAW_DEGREES) - bearing)))
-    # Aim roughly at a zombie's torso from a standing player's eye height.
+    # Aim around the zombie belly from where the standing player eyes are
     pitch = math.degrees(math.atan2(1.62 - (up + 1.0), max(distance, 0.01)))
     pitch_error = pitch - frame[5] * 90
     action[3] = int(np.argmin(np.abs(np.asarray(PITCH_DEGREES) - pitch_error)))

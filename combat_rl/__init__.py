@@ -1,1 +1,1 @@
-"""Minecraft combat experiments for CS557."""
+"""Minecraft zombie fight stuff for CS557"""

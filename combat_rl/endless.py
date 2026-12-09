@@ -1,4 +1,4 @@
-"""Continuous or cleared-batch survival tasks, separate from five-wave scores."""
+"""Zombies keep coming by timer or by cleared group, count these apart from the five-wave scores"""
 import math
 
 from .env import CombatEnv, read_state
@@ -6,11 +6,11 @@ from .task import NO_OP_ACTION, action_to_craftground, reward
 
 
 class EndlessCombatEnv(CombatEnv):
-    """Timed arrivals or fixed-size batches replenished only after a full clear.
+    """more zombies show up on a timer, or a whole new group comes after the old group is gone
 
-    Keep the trained observation/action spaces. The wave feature is fixed at 5
-    for timed arrivals, or k for batches; the nearest-five/FOV filter applies.
-    Extra enemies never expand the policy's input or become privileged features.
+    Keep the same observation and action shapes the agent learned with
+    The wave number stays at 5 for timed spawns, or k for groups of k
+    still use the nearest five enemies and the view filter, extra zombies get no extra input slots
     """
     def __init__(self, config, condition="C", *, spawn_seconds=2.0, max_seconds=600,
                  port=8000, backend=None, mode='timed', batch_size=1):
@@ -51,7 +51,7 @@ class EndlessCombatEnv(CombatEnv):
         command = action_to_craftground(action)
         total_reward, terminated = 0.0, False
         for tick in range(self.settings["action_repeat"]):
-            # Queue the summon for the tick at the exact interval boundary.
+            # put the spawn on the exact timer tick, zombie delivery time
             if self.mode == 'timed' and (self.elapsed_ticks+1) % self.spawn_ticks == 0:
                 self._raw.add_commands(self._spawn_commands(1))
                 self.spawn_commands_issued += 1

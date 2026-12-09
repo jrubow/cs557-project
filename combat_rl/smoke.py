@@ -1,4 +1,4 @@
-"""Bounded integration check on real Minecraft; run before spending a training budget."""
+"""Do a short real Minecraft check before spending ages training a broken thing"""
 
 import argparse
 import json
@@ -21,7 +21,7 @@ def require(condition, message):
 
 
 def run_checks(config, seed, port, max_decisions):
-    # Two waves are enough to exercise a genuine 1 -> 2 enemy transition.
+    # two waves let us check the real change from one zombie to two zombies
     config["environment"]["max_waves"] = 2
     config["environment"]["max_episode_steps"] = max_decisions
     env = CombatEnv(config, condition="B", evaluation=True, port=port)
@@ -48,7 +48,7 @@ def run_checks(config, seed, port, max_decisions):
         require(len(env.state.entities) == 1, "Reset did not create exactly one enemy")
         require(info["kills"] == 0 and info["damage_dealt"] == info["damage_taken"] == 0,
                 "Episode metrics were not reset")
-        # Compare against the seeded spawn request, allowing a little live mob movement.
+        # Check the seeded spawn spot, give the zombie a little room because it can move
         rng = np.random.default_rng(scenario_seed)
         yaw = rng.uniform(-180, 180)
         max_radius = config["environment"]["arena_radius"] - 2
@@ -70,7 +70,7 @@ def run_checks(config, seed, port, max_decisions):
         checks["seeded_resets"] = {"spawn_errors_blocks": [first_error, second_error]}
 
         stage("movement_and_camera")
-        # Freeze the enemy only while checking controls and reset-counter isolation.
+        # hold the enemy still just for checking controls and the counters after reset
         env._raw.add_commands([
             "execute as @e[type=minecraft:zombie] run data merge entity @s {NoAI:1b}"
         ])
@@ -86,7 +86,7 @@ def run_checks(config, seed, port, max_decisions):
         displacement = math.hypot(env.state.x - x, env.state.z - z)
         require(displacement > 0.05, "Forward action did not move the player")
         action = NO_OP_ACTION.copy()
-        action[2], action[3] = 4, 2  # +30 yaw, +10 pitch, once per decision.
+        action[2], action[3] = 4, 2  # turn +30 yaw and +10 pitch once for this action
         observation, *_ = step(action)
         yaw_change = (env.state.yaw - yaw + 180) % 360 - 180
         pitch_change = env.state.pitch - pitch
@@ -114,8 +114,8 @@ def run_checks(config, seed, port, max_decisions):
                                      "statistic_health_points": info["damage_taken"]}
 
         stage("actual_attack_kill_and_wave_transition")
-        # Position/freeze a full-health target to avoid making this a policy-quality test.
-        # No /damage, /kill, health edits, or weapon buffs are used to pass combat checks.
+        # Put a full-health zombie in place and hold it still so this checks combat controls
+        # no /damage, /kill, health edits or stronger weapons to make the combat checks pass
         enemy_uuid = env.state.entities[0].uuid
         env._raw.add_commands([
             "execute as @e[type=minecraft:zombie] run data merge entity @s {NoAI:1b}",

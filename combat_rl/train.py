@@ -1,4 +1,4 @@
-"""Train the same small PPO policy for each reward/information condition."""
+"""Train the same small PPO policy with each reward and enemy-info setup"""
 
 import argparse
 import hashlib
@@ -24,7 +24,7 @@ FINETUNE_FIELDS = {"learning_rate", "gamma", "ent_coef", "clip_range"}
 
 
 def finetune_changes(previous, proposed):
-    """Allow explicit reward/PPO adaptation while preserving the original task."""
+    """let reward and PPO settings change when asked, keep the original task"""
     changes = {}
     for section in previous.keys() | proposed.keys():
         old, new = previous.get(section, {}), proposed.get(section, {})
@@ -48,8 +48,8 @@ def finetune_changes(previous, proposed):
 
 
 def finetune_ppo_kwargs(config):
-    # SB3 applies these before _setup_model: schedules and rollout-buffer gamma
-    # are rebuilt, then saved policy AND optimizer tensors are restored.
+    # SB3 does these before _setup_model, rebuild schedules and rollout-buffer gamma first
+    # Then put back the saved policy tensors and optimizer tensors, both of them
     return {key: config["training"][key] for key in FINETUNE_FIELDS}
 
 
@@ -201,7 +201,7 @@ def main():
             return True
 
         def _on_rollout_start(self):
-            # At this point the previous rollout has already updated the policy.
+            # the last rollout has already done its policy update by now
             episodes = self.model.ep_info_buffer
             if episodes:
                 for metric in ("waves_completed", "success", "kills", "wave_target"):
@@ -228,7 +228,7 @@ def main():
             if initial_bias:
                 from combat_rl.task import COMPACT_NVECS, NO_OP_ACTION
                 preferred = NO_OP_ACTION.copy()
-                preferred[-1] = 1  # Attack while initially favoring steady aim/movement.
+                preferred[-1] = 1  # Bonk early on, start with steady aim and movement choices
                 with torch.no_grad():
                     offset = 0
                     for choices, selected in zip(COMPACT_NVECS, preferred):

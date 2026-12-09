@@ -1,16 +1,16 @@
-"""Passive per-tick critical-sound diagnostics; never part of policy input."""
+"""listen for crit sounds each tick, the policy does not get these extra ears"""
 import math
 
 CRIT_KEY = 'subtitles.entity.player.attack.crit'
 
 
 class CombatTelemetry:
-    """Count sound age resets, not every frame of a lingering subtitle.
+    """Count when a sound age resets, dont count the same hanging-around subtitle every frame
 
-    The pinned CraftGround listener retains one entry per subtitle key, ages it
-    each tick and resets age on a new sound. Multiple identical sounds in one
-    tick coalesce. These are sound-cue counts, not an instrumented server hit
-    counter. Validate with positive/negative controls before interpreting zeros.
+    Our CraftGround listener keeps one entry per subtitle key and adds age each tick
+    a new sound resets that age, matching sounds in one tick get squished into one entry
+    These counts are sound cues, we are not reading a hit counter from the server
+    test with known crit and non-crit controls before deciding what zero means
     """
     def begin(self, full):
         self.tick = 0
@@ -35,7 +35,7 @@ class CombatTelemetry:
             birth = self.tick-int(sound.age)
             previous = self.births.get(key)
             self.births[key] = max(birth, previous) if previous is not None else birth
-            # The listener may age a just-played sound to 1 before observation.
+            # a brand new sound might already have age 1 when we get to look at it
             if birth < 0 or (previous is not None and birth <= previous):
                 continue
             distance = math.sqrt((sound.x-full.x)**2+(sound.y-full.y)**2+(sound.z-full.z)**2)

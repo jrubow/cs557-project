@@ -1,4 +1,4 @@
-"""Explicit stage changes for the native repeated-seed studies."""
+"""switch training settings at the planned stages for our PPO seed runs"""
 from copy import deepcopy
 from dataclasses import replace
 
@@ -14,7 +14,7 @@ def evaluation_task(saved, task):
 
 
 def apply_recipe(agent, metadata, recipe):
-    """Change settings once at a stage boundary; retain weights and Adam moments."""
+    """Change settings once when a stage changes, keep the weights and the moving averages Adam remembers"""
     record = deepcopy(metadata)
     if record['origin']['implementation'] != 'project-owned-ppo' or agent.native_steps != agent.total_steps:
         raise ValueError('These recipes require entirely native training ancestry')

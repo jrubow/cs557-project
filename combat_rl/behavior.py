@@ -1,4 +1,4 @@
-"""Passive combat behavior measurements, with explicit geometric proxies."""
+"""watch the fight and count stuff, use positions and angles for the rough behavior checks"""
 from collections import Counter
 import json
 import math
@@ -41,7 +41,7 @@ def ratio(numerator, denominator):
 
 
 def aggregate(episodes):
-    """Pool opportunities, retain episode summaries for uncertainty/context checks."""
+    """Add up the chances for each behavior, keep each episode too so we can check the spread and what happened"""
     counts = Counter()
     windows, searches, walls, intervals = [], [], [], []
     for episode in episodes:

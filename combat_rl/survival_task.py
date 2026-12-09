@@ -1,4 +1,4 @@
-"""Explicit task-transfer training/evaluation for the exploratory endless study."""
+"""try training and testing on the changed task for our endless experiment"""
 import argparse
 import copy
 import csv
@@ -22,7 +22,7 @@ def validate_spec(spec):
         allowed = {'mode', 'batch_size', 'spawn_seconds', 'max_seconds'}
         if set(spec)-allowed:
             raise ValueError('Unknown task settings')
-        # Constructor also validates tick precision, bounds and mode values.
+        # Making this also checks tick timing, bounds and allowed modes
         from combat_rl.config import load_config
         EndlessCombatEnv(load_config(), **spec)
     elif spec != {'mode': 'waves'}:
