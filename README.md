@@ -105,7 +105,9 @@ separate learning runs.
 | `continue_batch_plus1M_seed0` | 100,352 own-PPO actions after the original endless policy; before/after endless evaluations |
 
 C seed 0 includes all three sessions because two resets failed and training
-resumed from saved checkpoints. Do not concatenate these session logs as
+resumed from saved checkpoints. Their failure-status snapshots are retained;
+completed-run status snapshots were omitted because the logs and checkpoints
+already contain the completed results. Do not concatenate these session logs as
 independent runs or count discarded work twice. Each session's configuration
 records its starting action count.
 
@@ -128,8 +130,9 @@ load files. No saved measurements were relabeled or changed during cleanup.
 | [Human endless: 42 kills](recordings/human-42-kills.mp4) | One experienced player's recorded attempt with normal Minecraft controls |
 
 Both agent videos use the earlier SB3-trained policies. The own-PPO continuation
-checkpoints are separate examples. Agent episode JSONs and per-frame CSVs sit
-beside the videos; the human clip has its protocol, result, event log, and video
+checkpoints are separate examples. Both agent videos have episode JSONs; the
+42-kill video also has the per-frame CSV used for attack-timing analysis.
+The human clip has its protocol, result, event log, and video
 verification. The human and agent share arena/equipment rules but use different
 observation and control interfaces.
 

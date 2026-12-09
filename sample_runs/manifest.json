@@ -23,11 +23,6 @@
       "sha256": "e076e577043e594647a409e2f00cd2a46226049ed08d372eae3f4c5e04f474cc",
       "bytes": 117466
     },
-    "sample_runs/fresh_A_seed0/training/attempt-1/progress.json": {
-      "original_path": "reports/native-ppo-20261207/study/training/fresh_A_seed0/attempt-1/progress.json",
-      "sha256": "23bc7df41780839f09859d3c113e81dac0e0e455ec16c3f2703a1ef7961607e7",
-      "bytes": 280
-    },
     "sample_runs/fresh_A_seed0/training/attempt-1/updates.csv": {
       "original_path": "reports/native-ppo-20261207/study/training/fresh_A_seed0/attempt-1/updates.csv",
       "sha256": "1f14549cde5635ae954326df5931994b73fb53b500f0b517a2174255ed97db88",
@@ -72,11 +67,6 @@
       "original_path": "reports/native-ppo-20261207/study/training/fresh_B_seed0/attempt-1/episodes.csv",
       "sha256": "f66dcae2963deb144529d37095796a2c4809430669c5d4af1456dda05c3fff2c",
       "bytes": 383875
-    },
-    "sample_runs/fresh_B_seed0/training/attempt-1/progress.json": {
-      "original_path": "reports/native-ppo-20261207/study/training/fresh_B_seed0/attempt-1/progress.json",
-      "sha256": "8c0ad333983f0d419b398743ccc21c5e17dc8f1b79b733a17d1a3e9f8cd42b93",
-      "bytes": 280
     },
     "sample_runs/fresh_B_seed0/training/attempt-1/updates.csv": {
       "original_path": "reports/native-ppo-20261207/study/training/fresh_B_seed0/attempt-1/updates.csv",
@@ -163,11 +153,6 @@
       "sha256": "795ed831573b5b5ca50d66c86a9ca5ff2e81a5647bb55e9cabf18d4ed9ead000",
       "bytes": 294670
     },
-    "sample_runs/fresh_C_seed0/training/attempt-3/progress.json": {
-      "original_path": "reports/native-ppo-20261207/study/training/fresh_C_seed0/attempt-3/progress.json",
-      "sha256": "4cc86ee04e1f222d24415783794918c2d69531715a2689ee0547bf66ab12d3c9",
-      "bytes": 280
-    },
     "sample_runs/fresh_C_seed0/training/attempt-3/updates.csv": {
       "original_path": "reports/native-ppo-20261207/study/training/fresh_C_seed0/attempt-3/updates.csv",
       "sha256": "6f787e0fcb17710efa3e0adbeb21dcd8562149f61d22718244afe206d981decd",
@@ -213,11 +198,6 @@
       "sha256": "96122149be02f4bb47c83ce8c4563bb65b68dac42d12b486f52c5951196d396d",
       "bytes": 26996
     },
-    "sample_runs/continue_survival10_4M_seed0/training/attempt-1/progress.json": {
-      "original_path": "reports/native-ppo-20261207/study/training/continue_survival10_4M_seed0/attempt-1/progress.json",
-      "sha256": "b5042c4cfeb81c0dac35f00f1242a291282e02c216dcbd8bb834fbaff624e8d5",
-      "bytes": 275
-    },
     "sample_runs/continue_survival10_4M_seed0/training/attempt-1/updates.csv": {
       "original_path": "reports/native-ppo-20261207/study/training/continue_survival10_4M_seed0/attempt-1/updates.csv",
       "sha256": "4a311cdaf698793d34f9bce8eb92de6c1f6e052a0bfd5b3dc6e09cbc12baf66a",
@@ -262,11 +242,6 @@
       "original_path": "reports/native-ppo-20261207/study/training/continue_batch_plus1M_seed0/attempt-1/episodes.csv",
       "sha256": "163ea6c3194480bf10395a6af57b19706136f804260eb9f52c13222bd9fd4ac4",
       "bytes": 18794
-    },
-    "sample_runs/continue_batch_plus1M_seed0/training/attempt-1/progress.json": {
-      "original_path": "reports/native-ppo-20261207/study/training/continue_batch_plus1M_seed0/attempt-1/progress.json",
-      "sha256": "dd270d1321a50950433879ae9daea42d0ce339077c9dbf7315d2cf2477466eb7",
-      "bytes": 277
     },
     "sample_runs/continue_batch_plus1M_seed0/training/attempt-1/updates.csv": {
       "original_path": "reports/native-ppo-20261207/study/training/continue_batch_plus1M_seed0/attempt-1/updates.csv",
@@ -352,11 +327,6 @@
       "original_path": "reports/meeting-20261125/media/five-wave-clear.episode.json",
       "sha256": "d15e7d5856793daa55e83e13cf312dc674807aef0e4c585ab556c7b0a07f65e8",
       "bytes": 9751
-    },
-    "recordings/five-wave-clear.frames.csv": {
-      "original_path": "reports/meeting-20261125/media/five-wave-clear.frames.csv",
-      "sha256": "beb1256f68b4abc887ce472d707a6bc1ab3b2a97cc6d0bc6cf1e98b1c402f7c2",
-      "bytes": 177622
     },
     "recordings/human-42-kills.mp4": {
       "original_path": "reports/poster-20261129/human-comparison/human-42-kills.mp4",
