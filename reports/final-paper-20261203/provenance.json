@@ -1,5 +1,5 @@
 {
-  "prepared_on": "2026-12-08",
+  "prepared_on": "2026-12-09",
   "evidence_repository": "https://github.com/jrubow/cs557-project",
   "evidence_branch": "submission-ready",
   "reference_manuscript": {
@@ -44,10 +44,10 @@
   "classroom_note_sha256": "08da6c8820d40ba658c13a141f3ad267179f5f29dc43643eca8e50f578a85cf4",
   "new_training_or_evaluation_for_report": true,
   "report_revision": {
-    "date": "2026-12-08",
-    "purpose": "Completed own-PPO study, honest SB3-to-own-PPO chronology, unchanged recorded human comparison, manual critical-strike review and retrospective attack timing; six pages.",
-    "main_tex_sha256": "d211b6beea0407393f0130a48dc0c48525fbdfafa442f3f3c51605ba40240afa",
-    "submission_todo_sha256": "5a95a5c78a047315312f88996de042d1d8ffc21a2ed4b2787043a3c152752b4d"
+    "date": "2026-12-09",
+    "purpose": "Full-report editorial pass: connected sentences, definitions before use, clearer PPO and evaluation methods, policy labels, and behavior measures; six pages with original typography.",
+    "main_tex_sha256": "c59990768730df7bf66cb778388992d3009f1e3272414d68b435fa18e378202e",
+    "submission_todo_sha256": "b992e0e87632cbb3fae6c6d056729cd53f415cdae60fbb36a1f20d29b45d0a0c"
   },
   "native_validation_evidence": "reports/native-ppo-20261207/",
   "native_study_status": "completed_verified; 21 jobs, 5202944 new training actions, 620 evaluation episodes",
@@ -62,5 +62,15 @@
     "source_generator_sha256": "49f3d05fd38f8b91d4720c226cbb6a0a59059112d1afa82a32c18aad52214990",
     "numerical_results_unchanged": true,
     "pdf_unchanged": true
+  },
+  "editorial_revision": {
+    "date": "2026-12-09",
+    "prior_pdf_sha256": "2eaf97644555260737f2b214d502332afcb6ed44d9b7618cfe9c2563779b8022",
+    "build_assets_sha256": "9cb5436812bd2a636c88d0ad64b9d909cb42159ed2d6dceb50af725e4a3774da",
+    "results_unchanged": true,
+    "training_queue_unchanged": true,
+    "source_zip_updated": false,
+    "no_new_experiments": true,
+    "full_report_review": true
   }
 }

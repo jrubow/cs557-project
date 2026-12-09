@@ -67,7 +67,7 @@ def main():
                            (f'survival10_4M_seed{seed}', f'Survival/4M, seed {seed}')]:
             r = summary['final_test'][key]
             t = times[key]['mean_seconds']
-            time = '--' if t is None else f'{t:.2f}'
+            time = '-' if t is None else f'{t:.2f}'
             rows.append(f"{label} & {r['waves']:.2f} & {r['kills']:.2f} & {r['wins']}/{r['episodes']} & {time} \\\\")
     r = summary['final_test']['batch_plus1M_seed0']
     rows.append(f"Batch +1M, seed 0 & {r['waves']:.2f} & {r['kills']:.2f} & {r['wins']}/{r['episodes']} & {times['batch_plus1M_seed0']['mean_seconds']:.2f} \\\\")

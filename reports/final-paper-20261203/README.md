@@ -1,5 +1,9 @@
 # CS 557 final report
 
+**Working draft:** the current manuscript and PDF are being revised directly.
+Packaging is deferred. The existing source ZIP is an older snapshot and is
+intentionally not being refreshed during these edits.
+
 `CS557_Final_Report.pdf` is the six-page course report. It expands the supplied
 midterm `main.tex`, retaining its title, authors, IEEE journal layout, and plain
 academic style. The paper follows the project's progression from basic
@@ -62,8 +66,8 @@ snapshot before this report was commit
 
 Training curves now use `combat_rl/training_curves.py`, shared with the poster.
 The old SB3 logs were converted to the same columns as our PPO logs, with their
-origin retained. The regenerated figures match the existing figures exactly;
-the six-page report PDF is unchanged. See `docs/experiment-logs.md` in the checkout.
+origin retained. That format-only change reproduced the existing figures exactly
+and left the PDF unchanged. See `docs/experiment-logs.md` in the checkout.
 `provenance.json` additionally identifies the source manuscript, methods and
 protocol files. `verification.json` records the delivered PDF checks.
 
@@ -102,3 +106,28 @@ and margins. Index terms were removed; proposal approval appears once in the
 abstract; policy evaluation uses plain terminology; repeated caveats and
 run-management details were condensed. All main experimental stages remain.
 The earlier draft is retained locally under the ignored `build/` directory.
+
+## December 9 wording revision
+
+The report uses short hyphens in prose and retains IEEE's conventional dash
+after the abstract heading. The abstract refers to the agreed project scope
+without emphasizing approval and describes the policy without an unexplained C label.
+SB3 is named as the implementation reference in the abstract, setup, validation,
+results, and comparison table. The report explains how our own rollout and PPO
+update code was checked against SB3's calculations and training performance,
+while retaining the chronology of the two studies. Numerical checks and similar
+C performance provide complementary evidence that the implementation works.
+The goal now specifies an experienced human player. A/B/C are introduced before
+their observation settings are discussed, and the action-count explanation uses
+plain language. Saturation keeps hunger constant; a separate game rule disables
+health regeneration. The course/date footer has been removed. All measured
+results are unchanged, and the report remains six pages with the same font size
+and margins.
+
+A second pass covers the whole report. It connects short, fragmented sentences,
+defines the actor, critic, rollout, advantage estimate, training seeds, and
+scenario seeds, and explains policy labels and behavior measures before using
+them. Repeated descriptions and numbers already shown in tables were shortened
+to make room. The results tables, figures, and experiment inputs are unchanged.
+All six rebuilt pages were visually checked. The existing source ZIP was left
+byte-for-byte unchanged, including its modification time.
